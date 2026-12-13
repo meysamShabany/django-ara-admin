@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'ara_admin/css/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/dark.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/fonts.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/header.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/sidebar.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/login.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/forms.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/widgets.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/changelist.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/responsive.css' %}">
+{% if LANGUAGE_BIDI %}<link rel="stylesheet" href="{% static 'ara_admin/css/rtl.css' %}">{% endif %}
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script src="{% static 'ara_admin/js/theme.js' %}" defer></script>
+{% endblock %}
