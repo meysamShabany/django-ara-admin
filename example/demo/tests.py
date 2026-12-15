@@ -179,7 +179,7 @@ class FixtureLoadingTests(TestCase):
         self.assertEqual(book.co_authors.count(), 0)
 
     def test_book_with_co_author(self):
-        book = Book.objects.get(pk=2)
+        book = Book.objects.get(pk=4)
         self.assertEqual(book.co_authors.count(), 1)
 
     def test_unicode_preserved(self):

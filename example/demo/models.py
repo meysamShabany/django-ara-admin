@@ -78,6 +78,4 @@ class Review(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        book = self._state.fields_cache.get("book")
-        title = book.title if book is not None else f"book#{self.book_id}"
-        return f"{self.reviewer_name} → {title}"
+        return f"{self.reviewer_name} → {self.book.title}"

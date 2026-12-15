@@ -42,7 +42,7 @@
       "first_name": "صادق",
       "last_name": "هدایت",
       "birth_date": "1903-02-17",
-      "bio": "نویسنده بوف کور"
+      "bio": "نویسنده بوف کور و پیشگام داستان مدرن ایران"
     }
   },
   {
@@ -52,7 +52,7 @@
       "first_name": "سیمین",
       "last_name": "دانشور",
       "birth_date": "1921-04-28",
-      "bio": "نویسنده سووشون"
+      "bio": "نخستین زن رمان‌نویس ایران"
     }
   },
   {
@@ -62,7 +62,7 @@
       "first_name": "جلال",
       "last_name": "آل‌احمد",
       "birth_date": "1923-12-02",
-      "bio": "نویسنده مدیر مدرسه"
+      "bio": "نویسنده و روشنفکر معاصر"
     }
   },
   {
@@ -72,7 +72,7 @@
       "first_name": "هوشنگ",
       "last_name": "مرادی کرمانی",
       "birth_date": "1944-09-07",
-      "bio": "نویسنده قصه‌های مجید"
+      "bio": "نویسنده ادبیات کودک و نوجوان"
     }
   },
   {
@@ -82,7 +82,7 @@
       "first_name": "عباس",
       "last_name": "معروفی",
       "birth_date": "1957-05-17",
-      "bio": "نویسنده سمفونی مردگان"
+      "bio": "رمان‌نویس معاصر"
     }
   },
   {
@@ -92,7 +92,7 @@
       "first_name": "زویا",
       "last_name": "پیرزاد",
       "birth_date": "1952-07-01",
-      "bio": "نویسنده چراغ‌ها را من خاموش می‌کنم"
+      "bio": "رمان‌نویس ارمنی‌تبار ایرانی"
     }
   },
   {
@@ -128,7 +128,7 @@
       "price": "290000.00",
       "is_available": true,
       "status": "published",
-      "description": "رمان کلاسیک فارسی",
+      "description": "رمانی تأثیرگذار درباره تنهایی، اضطراب و جهان پیچیده ذهن انسان.",
       "created_at": "2024-01-01T10:00:00Z"
     }
   },
@@ -136,16 +136,16 @@
     "model": "demo.book",
     "pk": 2,
     "fields": {
-      "title": "سووشون",
-      "slug": "savushun",
-      "author": 2,
-      "co_authors": [3],
-      "publisher": 2,
-      "published_date": "1969-01-01",
-      "price": "320000.00",
+      "title": "سگ ولگرد",
+      "slug": "sag-e-velgard",
+      "author": 1,
+      "co_authors": [],
+      "publisher": 1,
+      "published_date": "1942-01-01",
+      "price": "180000.00",
       "is_available": true,
       "status": "published",
-      "description": "رمان مشهور سیمین دانشور",
+      "description": "مجموعه‌ای از داستان‌های کوتاه با نگاهی تلخ و انتقادی به زندگی انسان.",
       "created_at": "2024-01-02T10:00:00Z"
     }
   },
@@ -153,16 +153,16 @@
     "model": "demo.book",
     "pk": 3,
     "fields": {
-      "title": "مدیر مدرسه",
-      "slug": "modir-e-madrese",
-      "author": 3,
+      "title": "سه قطره خون",
+      "slug": "se-ghatreh-khun",
+      "author": 1,
       "co_authors": [],
-      "publisher": 2,
-      "published_date": "1958-01-01",
-      "price": "180000.00",
-      "is_available": true,
+      "publisher": 1,
+      "published_date": "1932-01-01",
+      "price": "220000.00",
+      "is_available": false,
       "status": "published",
-      "description": "داستان مدیر مدرسه",
+      "description": "مجموعه داستانی با مضامین روان‌شناختی و فضایی رازآلود.",
       "created_at": "2024-01-03T10:00:00Z"
     }
   },
@@ -170,16 +170,16 @@
     "model": "demo.book",
     "pk": 4,
     "fields": {
-      "title": "قصه‌های مجید",
-      "slug": "ghessehay-e-majid",
-      "author": 4,
-      "co_authors": [],
-      "publisher": 1,
-      "published_date": "1980-01-01",
-      "price": "150000.00",
+      "title": "سووشون",
+      "slug": "savushun",
+      "author": 2,
+      "co_authors": [3],
+      "publisher": 2,
+      "published_date": "1969-01-01",
+      "price": "350000.00",
       "is_available": true,
       "status": "published",
-      "description": "مجموعه داستان نوجوان",
+      "description": "روایتی از زندگی خانواده‌ای ایرانی در دوران اشغال و تحولات اجتماعی.",
       "created_at": "2024-01-04T10:00:00Z"
     }
   },
@@ -187,16 +187,16 @@
     "model": "demo.book",
     "pk": 5,
     "fields": {
-      "title": "سمفونی مردگان",
-      "slug": "symphony-of-the-dead",
-      "author": 5,
+      "title": "جزیره سرگردانی",
+      "slug": "jazireh-sargardani",
+      "author": 2,
       "co_authors": [],
-      "publisher": 1,
-      "published_date": "1989-01-01",
-      "price": "350000.00",
-      "is_available": false,
+      "publisher": 2,
+      "published_date": "1992-01-01",
+      "price": "310000.00",
+      "is_available": true,
       "status": "published",
-      "description": "رمان عباس معروفی",
+      "description": "رمانی درباره هویت، عشق و سرگردانی انسان در جامعه معاصر.",
       "created_at": "2024-01-05T10:00:00Z"
     }
   },
@@ -204,16 +204,16 @@
     "model": "demo.book",
     "pk": 6,
     "fields": {
-      "title": "چراغ‌ها را من خاموش می‌کنم",
-      "slug": "cheraghha-ra-man-khamush-mikonam",
-      "author": 6,
+      "title": "آتش خاموش",
+      "slug": "atash-e-khamush",
+      "author": 2,
       "co_authors": [],
-      "publisher": 1,
-      "published_date": "2000-01-01",
-      "price": "280000.00",
+      "publisher": 2,
+      "published_date": "1948-01-01",
+      "price": "160000.00",
       "is_available": true,
       "status": "published",
-      "description": "رمان زویا پیرزاد",
+      "description": "مجموعه‌ای از داستان‌های کوتاه درباره روابط انسانی و زندگی اجتماعی.",
       "created_at": "2024-01-06T10:00:00Z"
     }
   },
@@ -221,16 +221,16 @@
     "model": "demo.book",
     "pk": 7,
     "fields": {
-      "title": "Hamlet",
-      "slug": "hamlet",
-      "author": 7,
+      "title": "مدیر مدرسه",
+      "slug": "modir-e-madrese",
+      "author": 3,
       "co_authors": [],
-      "publisher": 3,
-      "published_date": "1600-01-01",
-      "price": "450000.00",
+      "publisher": 2,
+      "published_date": "1958-01-01",
+      "price": "190000.00",
       "is_available": true,
       "status": "published",
-      "description": "Shakespeare tragedy",
+      "description": "داستان آموزگاری که مدیریت مدرسه‌ای را بر عهده می‌گیرد و با مشکلات اجتماعی روبه‌رو می‌شود.",
       "created_at": "2024-01-07T10:00:00Z"
     }
   },
@@ -238,16 +238,16 @@
     "model": "demo.book",
     "pk": 8,
     "fields": {
-      "title": "1984",
-      "slug": "1984",
-      "author": 8,
+      "title": "زن زیادی",
+      "slug": "zan-e-ziyadi",
+      "author": 3,
       "co_authors": [],
-      "publisher": 3,
-      "published_date": "1949-06-08",
-      "price": "390000.00",
+      "publisher": 2,
+      "published_date": "1952-01-01",
+      "price": "170000.00",
       "is_available": true,
       "status": "published",
-      "description": "Dystopian novel",
+      "description": "مجموعه داستان‌هایی با نگاهی انتقادی به مسائل اجتماعی و فرهنگی.",
       "created_at": "2024-01-08T10:00:00Z"
     }
   },
@@ -255,16 +255,16 @@
     "model": "demo.book",
     "pk": 9,
     "fields": {
-      "title": "Animal Farm",
-      "slug": "animal-farm",
-      "author": 8,
-      "co_authors": [7],
-      "publisher": 3,
-      "published_date": "1945-08-17",
-      "price": "250000.00",
+      "title": "قصه‌های مجید",
+      "slug": "ghessehay-e-majid",
+      "author": 4,
+      "co_authors": [],
+      "publisher": 1,
+      "published_date": "1980-01-01",
+      "price": "240000.00",
       "is_available": true,
       "status": "published",
-      "description": "Allegorical novella",
+      "description": "مجموعه داستان‌های شیرین و طنزآمیز درباره زندگی نوجوانی به نام مجید.",
       "created_at": "2024-01-09T10:00:00Z"
     }
   },
@@ -272,16 +272,16 @@
     "model": "demo.book",
     "pk": 10,
     "fields": {
-      "title": "Macbeth",
-      "slug": "macbeth",
-      "author": 7,
+      "title": "شما که غریبه نیستید",
+      "slug": "shoma-ke-gharibeh-nistid",
+      "author": 4,
       "co_authors": [],
-      "publisher": 4,
-      "published_date": "1606-01-01",
-      "price": "410000.00",
+      "publisher": 1,
+      "published_date": "2005-01-01",
+      "price": "280000.00",
       "is_available": true,
       "status": "published",
-      "description": "Shakespeare tragedy",
+      "description": "روایت خودزندگی‌نامه‌ای نویسنده از دوران کودکی و مسیر زندگی‌اش.",
       "created_at": "2024-01-10T10:00:00Z"
     }
   },
@@ -289,16 +289,16 @@
     "model": "demo.book",
     "pk": 11,
     "fields": {
-      "title": "زن زیادی",
-      "slug": "zan-e-ziyadi",
-      "author": 3,
-      "co_authors": [2],
-      "publisher": 2,
-      "published_date": "1952-01-01",
-      "price": "120000.00",
+      "title": "سمفونی مردگان",
+      "slug": "symphony-of-the-dead",
+      "author": 5,
+      "co_authors": [],
+      "publisher": 1,
+      "published_date": "1989-01-01",
+      "price": "390000.00",
       "is_available": true,
       "status": "published",
-      "description": "مجموعه داستان کوتاه",
+      "description": "رمانی چندصدایی درباره فروپاشی یک خانواده و سرنوشت تلخ اعضای آن.",
       "created_at": "2024-01-11T10:00:00Z"
     }
   },
@@ -306,16 +306,16 @@
     "model": "demo.book",
     "pk": 12,
     "fields": {
-      "title": "سوگ مادر",
-      "slug": "sug-e-madar",
-      "author": 2,
+      "title": "سال بلوا",
+      "slug": "sal-e-balva",
+      "author": 5,
       "co_authors": [],
-      "publisher": 2,
-      "published_date": "1980-01-01",
-      "price": "160000.00",
-      "is_available": true,
+      "publisher": 1,
+      "published_date": "1990-01-01",
+      "price": "330000.00",
+      "is_available": false,
       "status": "published",
-      "description": "داستان کوتاه",
+      "description": "رمانی درباره عشق، خاطره و سرنوشت زنی در جامعه‌ای سنتی.",
       "created_at": "2024-01-12T10:00:00Z"
     }
   },
@@ -323,16 +323,16 @@
     "model": "demo.book",
     "pk": 13,
     "fields": {
-      "title": "خرمالو",
-      "slug": "khormaloo",
-      "author": 4,
+      "title": "پیکر فرهاد",
+      "slug": "peykar-e-farhad",
+      "author": 5,
       "co_authors": [],
       "publisher": 1,
-      "published_date": "1999-01-01",
-      "price": "140000.00",
+      "published_date": "1992-01-01",
+      "price": "260000.00",
       "is_available": true,
       "status": "published",
-      "description": "داستان کودک",
+      "description": "روایتی ادبی و متفاوت با الهام از شخصیت فرهاد و جهان داستانی معاصر.",
       "created_at": "2024-01-13T10:00:00Z"
     }
   },
@@ -340,16 +340,16 @@
     "model": "demo.book",
     "pk": 14,
     "fields": {
-      "title": "پیکر فرهاد",
-      "slug": "peykar-e-farhad",
-      "author": 5,
+      "title": "چراغ‌ها را من خاموش می‌کنم",
+      "slug": "cheraghha-ra-man-khamush-mikonam",
+      "author": 6,
       "co_authors": [],
       "publisher": 1,
-      "published_date": "1992-01-01",
-      "price": "220000.00",
+      "published_date": "2000-01-01",
+      "price": "320000.00",
       "is_available": true,
       "status": "published",
-      "description": "رمان",
+      "description": "روایت زندگی روزمره زنی در آبادان و تغییرات آرام دنیای درونی او.",
       "created_at": "2024-01-14T10:00:00Z"
     }
   },
@@ -363,10 +363,10 @@
       "co_authors": [],
       "publisher": 1,
       "published_date": "2004-01-01",
-      "price": "300000.00",
+      "price": "270000.00",
       "is_available": true,
       "status": "published",
-      "description": "رمان",
+      "description": "رمانی درباره زندگی زنان، روابط خانوادگی و تغییرات اجتماعی.",
       "created_at": "2024-01-15T10:00:00Z"
     }
   },
@@ -374,16 +374,16 @@
     "model": "demo.book",
     "pk": 16,
     "fields": {
-      "title": "Othello",
-      "slug": "othello",
+      "title": "Hamlet",
+      "slug": "hamlet",
       "author": 7,
       "co_authors": [],
-      "publisher": 4,
-      "published_date": "1603-11-01",
-      "price": "420000.00",
+      "publisher": 3,
+      "published_date": "1603-01-01",
+      "price": "450000.00",
       "is_available": true,
-      "status": "published",
-      "description": "Shakespeare tragedy",
+      "status": "archived",
+      "description": "A tragic play about revenge, betrayal, indecision, and the struggle for justice.",
       "created_at": "2024-01-16T10:00:00Z"
     }
   },
@@ -391,16 +391,16 @@
     "model": "demo.book",
     "pk": 17,
     "fields": {
-      "title": "Burmese Days",
-      "slug": "burmese-days",
-      "author": 8,
+      "title": "Macbeth",
+      "slug": "macbeth",
+      "author": 7,
       "co_authors": [],
       "publisher": 3,
-      "published_date": "1934-10-01",
-      "price": "210000.00",
+      "published_date": "1606-01-01",
+      "price": "420000.00",
       "is_available": false,
       "status": "archived",
-      "description": "Novel",
+      "description": "A tragedy exploring ambition, power, guilt, and the consequences of unchecked desire.",
       "created_at": "2024-01-17T10:00:00Z"
     }
   },
@@ -408,16 +408,16 @@
     "model": "demo.book",
     "pk": 18,
     "fields": {
-      "title": "کیمیاگر",
-      "slug": "alchemist",
-      "author": 6,
-      "co_authors": [4],
-      "publisher": 2,
-      "published_date": "1990-01-01",
-      "price": "230000.00",
+      "title": "1984",
+      "slug": "1984",
+      "author": 8,
+      "co_authors": [],
+      "publisher": 3,
+      "published_date": "1949-06-08",
+      "price": "380000.00",
       "is_available": true,
       "status": "published",
-      "description": "رمان",
+      "description": "A dystopian novel depicting a totalitarian society controlled by surveillance and propaganda.",
       "created_at": "2024-01-18T10:00:00Z"
     }
   },
@@ -425,16 +425,16 @@
     "model": "demo.book",
     "pk": 19,
     "fields": {
-      "title": "سه کتاب",
-      "slug": "se-ketab",
-      "author": 6,
+      "title": "Animal Farm",
+      "slug": "animal-farm",
+      "author": 8,
       "co_authors": [],
-      "publisher": 1,
-      "published_date": "2002-01-01",
-      "price": "260000.00",
+      "publisher": 3,
+      "published_date": "1945-08-17",
+      "price": "250000.00",
       "is_available": true,
       "status": "draft",
-      "description": "مجموعه داستان",
+      "description": "An allegorical novella about a group of farm animals who overthrow their human owner.",
       "created_at": "2024-01-19T10:00:00Z"
     }
   },
@@ -442,16 +442,16 @@
     "model": "demo.book",
     "pk": 20,
     "fields": {
-      "title": "سه‌گانه‌ی خلد",
-      "slug": "trilogy-khald",
-      "author": 5,
+      "title": "Burmese Days",
+      "slug": "burmese-days",
+      "author": 8,
       "co_authors": [],
-      "publisher": 1,
-      "published_date": "2010-01-01",
-      "price": "900000.00",
+      "publisher": 3,
+      "published_date": "1934-10-01",
+      "price": "290000.00",
       "is_available": false,
       "status": "draft",
-      "description": "طرح پیش‌نویس",
+      "description": "A novel examining colonial society, prejudice, corruption, and isolation in British Burma.",
       "created_at": "2024-01-20T10:00:00Z"
     }
   },
@@ -462,7 +462,7 @@
       "book": 1,
       "reviewer_name": "علی رضایی",
       "rating": 5,
-      "comment": "شاهکار",
+      "comment": "یکی از تأثیرگذارترین آثار ادبیات مدرن فارسی است.",
       "created_at": "2024-02-01T10:00:00Z"
     }
   },
@@ -470,10 +470,10 @@
     "model": "demo.review",
     "pk": 2,
     "fields": {
-      "book": 2,
+      "book": 4,
       "reviewer_name": "مریم احمدی",
       "rating": 4,
-      "comment": "بسیار خوب",
+      "comment": "روایتی زیبا و عمیق از تاریخ و زندگی اجتماعی ایران.",
       "created_at": "2024-02-02T10:00:00Z"
     }
   },
@@ -481,10 +481,10 @@
     "model": "demo.review",
     "pk": 3,
     "fields": {
-      "book": 8,
+      "book": 18,
       "reviewer_name": "John Doe",
       "rating": 5,
-      "comment": "Classic",
+      "comment": "A brilliant and thought-provoking dystopian novel.",
       "created_at": "2024-02-03T10:00:00Z"
     }
   },
@@ -492,10 +492,10 @@
     "model": "demo.review",
     "pk": 4,
     "fields": {
-      "book": 7,
-      "reviewer_name": "سارا کریمی",
-      "rating": 5,
-      "comment": "Excellent",
+      "book": 16,
+      "reviewer_name": "Sara Karimi",
+      "rating": 4,
+      "comment": "An unforgettable tragedy with complex characters.",
       "created_at": "2024-02-04T10:00:00Z"
     }
   },
@@ -503,10 +503,10 @@
     "model": "demo.review",
     "pk": 5,
     "fields": {
-      "book": 5,
+      "book": 11,
       "reviewer_name": "رضا محمدی",
-      "rating": 4,
-      "comment": "اثری عمیق و تأثیرگذار",
+      "rating": 5,
+      "comment": "داستانی عمیق با شخصیت‌پردازی فوق‌العاده.",
       "created_at": "2024-02-05T10:00:00Z"
     }
   },
@@ -514,10 +514,10 @@
     "model": "demo.review",
     "pk": 6,
     "fields": {
-      "book": 6,
+      "book": 9,
       "reviewer_name": "فاطمه حسینی",
-      "rating": 5,
-      "comment": "یکی از بهترین رمان‌های فارسی",
+      "rating": 3,
+      "comment": "داستان‌های جذاب و خاطره‌انگیز برای نوجوانان.",
       "created_at": "2024-02-06T10:00:00Z"
     }
   },
@@ -525,10 +525,10 @@
     "model": "demo.review",
     "pk": 7,
     "fields": {
-      "book": 3,
+      "book": 7,
       "reviewer_name": "نیما رضوی",
       "rating": 2,
-      "comment": "طنز تلخ اجتماعی",
+      "comment": "نگاهی تلخ و واقع‌گرایانه به مشکلات نظام آموزشی.",
       "created_at": "2024-02-07T10:00:00Z"
     }
   },
@@ -536,10 +536,10 @@
     "model": "demo.review",
     "pk": 8,
     "fields": {
-      "book": 10,
+      "book": 17,
       "reviewer_name": "James Smith",
-      "rating": 3,
-      "comment": "Good tragedy",
+      "rating": 1,
+      "comment": "The story was interesting, but the pacing felt too slow.",
       "created_at": "2024-02-08T10:00:00Z"
     }
   },
@@ -547,10 +547,10 @@
     "model": "demo.review",
     "pk": 9,
     "fields": {
-      "book": 18,
+      "book": 14,
       "reviewer_name": "زهرا موسوی",
-      "rating": 1,
-      "comment": "چندان جذاب نبود",
+      "rating": 4,
+      "comment": "روایتی لطیف و واقع‌گرایانه از زندگی روزمره.",
       "created_at": "2024-02-09T10:00:00Z"
     }
   },
@@ -558,10 +558,10 @@
     "model": "demo.review",
     "pk": 10,
     "fields": {
-      "book": 14,
+      "book": 20,
       "reviewer_name": "Emma Wilson",
-      "rating": 4,
-      "comment": "Interesting novel",
+      "rating": 3,
+      "comment": "A compelling portrayal of colonial life and social inequality.",
       "created_at": "2024-02-10T10:00:00Z"
     }
   }
