@@ -1,7 +1,7 @@
 /* Ara admin: change list, phase 1a (object tools, search box, bulk actions) */
 
 /* Object tools: "Add" is the primary button, other links (e.g. "History") are secondary. */
-#content-main .object-tools {
+#content .object-tools {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -11,16 +11,16 @@
   padding: 0;
   list-style: none;
 }
-#content-main .object-tools li {
+#content .object-tools li {
   display: block;
   float: none;
   height: auto;
   margin: 0;
   padding: 0;
 }
-#content-main .object-tools a,
-#content-main .object-tools a:link,
-#content-main .object-tools a:visited {
+#content .object-tools a,
+#content .object-tools a:link,
+#content .object-tools a:visited {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -41,33 +41,33 @@
   text-decoration: none;
   text-transform: none;
 }
-#content-main .object-tools a:hover,
-#content-main .object-tools a:focus {
+#content .object-tools a:hover,
+#content .object-tools a:focus {
   border-color: var(--ara-primary);
   background: var(--ara-primary-soft);
   color: var(--ara-primary-soft-fg);
 }
-#content-main .object-tools a.addlink,
-#content-main .object-tools a.addlink:link,
-#content-main .object-tools a.addlink:visited {
+#content .object-tools a.addlink,
+#content .object-tools a.addlink:link,
+#content .object-tools a.addlink:visited {
   border-color: var(--ara-primary);
   background: var(--ara-primary);
   color: var(--ara-primary-fg);
 }
-#content-main .object-tools a.addlink::before {
+#content .object-tools a.addlink::before {
   content: "+";
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
 }
-#content-main .object-tools a.addlink:hover,
-#content-main .object-tools a.addlink:focus {
+#content .object-tools a.addlink:hover,
+#content .object-tools a.addlink:focus {
   border-color: var(--ara-primary);
   background: var(--ara-primary);
   color: var(--ara-primary-fg);
   filter: brightness(0.92);
 }
-#content-main .object-tools a:focus-visible {
+#content .object-tools a:focus-visible {
   outline: 2px solid transparent;
   box-shadow: var(--ara-focus);
 }
@@ -109,18 +109,7 @@
   width: 16px;
   height: 16px;
   margin: 12px 0 0;
-  opacity: 0;
-}
-#changelist #toolbar form label::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 12px;
-  inset-inline-start: 0;
-  width: 16px;
-  height: 16px;
-  background-color: var(--ara-text-quiet);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 1;
 }
 #changelist #toolbar #searchbar {
   box-sizing: border-box;
@@ -276,7 +265,7 @@
   font-weight: 600;
   text-align: start;
   vertical-align: middle;
-  white-space: nowrap;
+
 }
 #changelist #result_list thead th .text a,
 #changelist #result_list thead th .text span {
@@ -421,16 +410,3 @@
   font-size: 12px;
   list-style: none;
 }
-
-/* "No results" message */
-#changelist #changelist-form > p:not(.paginator) {
-  margin: 0 0 12px;
-  padding: 24px 16px;
-  border: 1px dashed var(--ara-border);
-  border-radius: var(--ara-radius);
-  background: var(--ara-surface);
-  color: var(--ara-text-quiet);
-  font-size: 14px;
-  text-align: center;
-}
-/* ara:phase1 */
