@@ -28,6 +28,7 @@
 
     /* Status */
     --ara-danger: #B42318;
+    --ara-danger-hover: #8F1D14;
     --ara-danger-soft: #FDE8E6;
 
     /* Selected row */
@@ -64,13 +65,13 @@ html[data-theme="dark"] {
     /* Buttons */
     --button-bg: var(--ara-primary);
     --button-fg: var(--ara-primary-fg);
-    --button-hover-bg: var(--ara-primary-soft);
+    --button-hover-bg: var(--ara-primary-soft-fg);
     --close-button-bg: var(--ara-danger);
-    --close-button-hover-bg: var(--ara-danger);
+    --close-button-hover-bg: var(--ara-danger-hover);
     --default-button-bg: var(--ara-primary);
-    --default-button-hover-bg: var(--ara-primary-soft);
+    --default-button-hover-bg: var(--ara-primary-soft-fg);
     --delete-button-bg: var(--ara-danger);
-    --delete-button-hover-bg: var(--ara-danger);
+    --delete-button-hover-bg: var(--ara-danger-hover);
 
     /* Backgrounds */
     --darkened-bg: var(--ara-surface-alt);
