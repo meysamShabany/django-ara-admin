@@ -265,7 +265,6 @@
   font-weight: 600;
   text-align: start;
   vertical-align: middle;
-
 }
 #changelist #result_list thead th .text a,
 #changelist #result_list thead th .text span {
@@ -409,4 +408,17 @@
   color: var(--ara-danger);
   font-size: 12px;
   list-style: none;
+}
+
+/* CHANGELOG_TABLE_WIDTH_FIX */
+#changelist #result_list thead th {
+    white-space: normal;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+#changelist #result_list tbody th,
+#changelist #result_list tbody td {
+    padding-left: 10px;
+    padding-right: 10px;
 }
