@@ -7,8 +7,10 @@ A modern theme for the Django admin, with dark mode and right-to-left (RTL) supp
 ## Installation
 
 ```bash
-pip install django-ara-admin
+pip install --pre django-ara-admin
 ```
+
+The theme is in early development; only pre-releases are available for now.
 
 Add `ara_admin` to `INSTALLED_APPS`, **before** `django.contrib.admin`:
 
