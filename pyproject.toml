@@ -13,7 +13,7 @@ requires-python = ">=3.10"
 authors = [{ name = "Meisam Shabany", email = "meisam.shabany@gmail.com" }]
 keywords = ["django", "admin", "theme", "skin", "dark mode", "rtl", "persian"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 2 - Pre-Alpha",
     "Environment :: Web Environment",
     "Framework :: Django",
     "Framework :: Django :: 5.2",
