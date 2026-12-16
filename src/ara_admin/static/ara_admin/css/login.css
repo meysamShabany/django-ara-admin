@@ -1,0 +1,595 @@
+/* ==========================================================================
+   Ara Admin — login.css
+   - Preserves Persian ogee arch, gold outline, 6px kashi strip, shamsa
+   - Minimal circular theme toggle inside arch bottom-inline-end
+     (no native button blue square on hover/focus/active)
+   - Fixed form controls, focus ring + subtle gold sweep, errors, responsive
+   All selectors scoped to body.login; tokens/color-mix only; logical props.
+   ========================================================================== */
+
+body.login {
+  position: relative;
+  min-block-size: 100vh;
+  margin: 0;
+  padding: 1.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ara-bg);
+  color: var(--ara-text);
+  font-family: var(--ara-font);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Gireh geometric lattice background */
+body.login::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--ara-primary);
+  opacity: 0.085;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.15'%3E%3Crect x='21' y='21' width='30' height='30'/%3E%3Crect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5.5'/%3E%3Cpath d='M0 36 H21 M51 36 H72 M36 0 V21 M36 51 V72'/%3E%3Cpath d='M0 0 L21 21 M51 51 L72 72 M72 0 L51 21 M21 51 L0 72'/%3E%3Crect x='-9' y='-9' width='18' height='18'/%3E%3Crect x='-9' y='-9' width='18' height='18' transform='rotate(45 0 0)'/%3E%3Crect x='63' y='-9' width='18' height='18'/%3E%3Crect x='63' y='-9' width='18' height='18' transform='rotate(45 72 0)'/%3E%3Crect x='-9' y='63' width='18' height='18'/%3E%3Crect x='-9' y='63' width='18' height='18' transform='rotate(45 0 72)'/%3E%3Crect x='63' y='63' width='18' height='18'/%3E%3Crect x='63' y='63' width='18' height='18' transform='rotate(45 72 72)'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.15'%3E%3Crect x='21' y='21' width='30' height='30'/%3E%3Crect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5.5'/%3E%3Cpath d='M0 36 H21 M51 36 H72 M36 0 V21 M36 51 V72'/%3E%3Cpath d='M0 0 L21 21 M51 51 L72 72 M72 0 L51 21 M21 51 L0 72'/%3E%3Crect x='-9' y='-9' width='18' height='18'/%3E%3Crect x='-9' y='-9' width='18' height='18' transform='rotate(45 0 0)'/%3E%3Crect x='63' y='-9' width='18' height='18'/%3E%3Crect x='63' y='-9' width='18' height='18' transform='rotate(45 72 0)'/%3E%3Crect x='-9' y='63' width='18' height='18'/%3E%3Crect x='-9' y='63' width='18' height='18' transform='rotate(45 0 72)'/%3E%3Crect x='63' y='63' width='18' height='18'/%3E%3Crect x='63' y='63' width='18' height='18' transform='rotate(45 72 72)'/%3E%3C/g%3E%3C/svg%3E");
+  mask-size: 72px 72px;
+  -webkit-mask-size: 72px 72px;
+  mask-repeat: repeat;
+  -webkit-mask-repeat: repeat;
+}
+
+/* Card container */
+body.login #container {
+  position: relative;
+  z-index: 1;
+  inline-size: min(25rem, 93vw);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ================= PERSIAN ARCH HEADER ================= */
+body.login #header {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 9.8rem;
+  margin: 0;
+  padding: 1.2rem 1.2rem 1.25rem;
+  background: var(--ara-frame);
+  color: var(--ara-frame-fg);
+  border: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M 0 150 L 0 88 C 0 68 26 54 64 42 C 110 28 152 16 190 8 C 228 16 270 28 316 42 C 354 54 380 68 380 88 L 380 150 Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M 0 150 L 0 88 C 0 68 26 54 64 42 C 110 28 152 16 190 8 C 228 16 270 28 316 42 C 354 54 380 68 380 88 L 380 150 Z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+/* Inner gold arch outline */
+body.login #header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--ara-gold);
+  opacity: 0.92;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' d='M 13 144 L 13 90 C 13 73 37 60 73 49 C 115 36 154 25 190 17 C 226 25 265 36 307 49 C 343 60 367 73 367 90 L 367 144'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' d='M 13 144 L 13 90 C 13 73 37 60 73 49 C 115 36 154 25 190 17 C 226 25 265 36 307 49 C 343 60 367 73 367 90 L 367 144'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+/* 6px kashi dotted strip */
+body.login #header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 6px;
+  background-color: var(--ara-surface);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ara-gold) 0 3px,
+    transparent 3px 5px,
+    var(--ara-primary) 5px 8px,
+    transparent 8px 10px
+  );
+  opacity: 0.95;
+}
+
+/* Branding centered inside arch */
+body.login #branding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  float: none;
+  inline-size: 100%;
+  text-align: center;
+}
+
+/* Gold 8-point shamsa with dark ring and teal core */
+body.login #branding::before {
+  content: "";
+  display: block;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  flex: 0 0 auto;
+  background: radial-gradient(
+    circle,
+    var(--ara-primary) 0 19%,
+    var(--ara-frame) 20% 44%,
+    var(--ara-gold) 45% 100%
+  );
+  clip-path: polygon(
+    50% 0%, 63% 22%, 88% 15%, 78% 39%,
+    100% 50%, 78% 61%, 88% 85%, 63% 78%,
+    50% 100%, 37% 78%, 12% 85%, 22% 61%,
+    0% 50%, 22% 39%, 12% 15%, 37% 22%
+  );
+}
+
+body.login #branding h1,
+body.login #site-name {
+  margin: 0;
+  padding: 0;
+  font-family: var(--ara-font);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* Localized brand title via CSS */
+body.login #branding h1 a,
+body.login #site-name a,
+body.login #branding h1 a:link,
+body.login #site-name a:link,
+body.login #branding h1 a:visited,
+body.login #site-name a:visited {
+  font-size: 0;
+  color: transparent;
+  text-decoration: none;
+}
+
+body.login #branding h1 a::before,
+body.login #site-name a::before {
+  content: "Ara Admin";
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ara-frame-fg);
+}
+
+[dir="rtl"] body.login #branding h1 a::before,
+[dir="rtl"] body.login #site-name a::before {
+  content: "مدیریت آرا";
+}
+
+body.login #branding .subtitle,
+body.login #branding p {
+  margin: 0;
+  color: color-mix(in srgb, var(--ara-frame-fg) 78%, transparent);
+  font-size: 0.72rem;
+}
+
+/* ================= MINIMAL CIRCULAR THEME TOGGLE ================= */
+/* Inside arch bottom-inline-end; no native button blue square on hover/focus */
+body.login #theme-toggle,
+body.login .theme-toggle,
+body.login button#theme-toggle,
+body.login button.theme-toggle {
+  position: absolute;
+  inset-block-start: auto;
+  inset-block-end: 1.15rem;
+  inset-inline-end: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ara-gold);
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid color-mix(in srgb, var(--ara-gold) 42%, transparent);
+  border-radius: 50%;
+  box-shadow: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: hidden;
+  line-height: 0;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+/* Explicit reset for all interaction states: never blue, never square */
+body.login #theme-toggle:hover,
+body.login #theme-toggle:focus,
+body.login #theme-toggle:active,
+body.login .theme-toggle:hover,
+body.login .theme-toggle:focus,
+body.login .theme-toggle:active,
+body.login button#theme-toggle:hover,
+body.login button#theme-toggle:focus,
+body.login button#theme-toggle:active {
+  outline: none;
+  background-color: color-mix(in srgb, var(--ara-gold) 16%, transparent);
+  background-image: none;
+  border-color: var(--ara-gold);
+  border-radius: 50%;
+  color: var(--ara-gold);
+  box-shadow: none;
+}
+
+body.login #theme-toggle:focus-visible,
+body.login .theme-toggle:focus-visible,
+body.login button#theme-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ara-gold) 55%, transparent);
+}
+
+/* Hide all default Django/browser icon contents */
+body.login #theme-toggle > *,
+body.login .theme-toggle > * {
+  display: none;
+}
+
+/* Minimal line icon: crescent in light, clean sun in dark */
+body.login #theme-toggle::before,
+body.login .theme-toggle::before {
+  content: "";
+  display: block;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M19.5 14.2A7.8 7.8 0 1 1 9.8 4.5a6.2 6.2 0 0 0 9.7 9.7Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M19.5 14.2A7.8 7.8 0 1 1 9.8 4.5a6.2 6.2 0 0 0 9.7 9.7Z'/%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] body.login #theme-toggle::before,
+html[data-theme="dark"] body.login .theme-toggle::before,
+html.dark body.login #theme-toggle::before,
+html.dark body.login .theme-toggle::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body.login #theme-toggle::before,
+  html:not([data-theme="light"]) body.login .theme-toggle::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* ================= FORM CARD BODY ================= */
+body.login #content {
+  margin: 0;
+  padding: 1.45rem 1.5rem 1.6rem;
+  background: var(--ara-surface);
+  border: 1px solid var(--ara-border);
+  border-block-start: 0;
+  border-radius: 0 0 var(--ara-radius) var(--ara-radius);
+  box-shadow: 0 16px 38px color-mix(in srgb, var(--ara-frame) 24%, transparent);
+  box-sizing: border-box;
+}
+
+body.login #content-main {
+  float: none;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body.login #login-form .form-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.38rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0 0 0.95rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body.login #login-form .form-row > .flex-container,
+body.login #login-form .form-row > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.38rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  float: none;
+}
+
+body.login #login-form .form-row label {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: auto;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--ara-text-quiet);
+  font-family: var(--ara-font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+  float: none;
+}
+
+body.login #login-form .form-row input[type="text"],
+body.login #login-form .form-row input[type="password"],
+body.login #login-form .form-row input[type="email"] {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: 2.75rem;
+  min-block-size: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  color: var(--ara-text);
+  background-color: var(--ara-input-bg, var(--ara-bg));
+  border: 1px solid var(--ara-input-border, var(--ara-border));
+  border-radius: var(--ara-radius-sm);
+  box-shadow: none;
+  font-family: var(--ara-font);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+  box-sizing: border-box;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+body.login #login-form .form-row input:-webkit-autofill,
+body.login #login-form .form-row input:-webkit-autofill:hover,
+body.login #login-form .form-row input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ara-text);
+  box-shadow: 0 0 0 1000px var(--ara-input-bg, var(--ara-bg)) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+body.login #login-form .form-row input:hover {
+  border-color: var(--ara-text-quiet);
+}
+
+body.login #login-form .form-row input:focus,
+body.login #login-form .form-row input:focus-visible {
+  outline: none;
+  border-color: var(--ara-primary);
+  box-shadow: var(--ara-focus, 0 0 0 3px var(--ara-gold));
+  background-image: linear-gradient(
+    112deg,
+    transparent 42%,
+    color-mix(in srgb, var(--ara-gold) 28%, transparent) 50%,
+    transparent 58%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  background-position: 180% 0;
+  animation: ara-login-gold-sweep 1s ease-out 1;
+}
+
+@keyframes ara-login-gold-sweep {
+  0%   { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
+}
+
+body.login #login-form .form-row input::placeholder {
+  color: var(--ara-text-quiet);
+  opacity: 0.85;
+}
+
+/* Password reset link */
+body.login .password-reset-link {
+  display: block;
+  margin: -0.15rem 0 1rem;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+body.login .password-reset-link a,
+body.login .password-reset-link a:link,
+body.login .password-reset-link a:visited {
+  color: var(--ara-text-quiet);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+body.login .password-reset-link a:hover {
+  color: var(--ara-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Submit row / primary login button */
+body.login #login-form .submit-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+body.login #login-form .submit-row input[type="submit"],
+body.login #login-form .submit-row button,
+body.login #login-form .submit-row .button {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  color: var(--ara-primary-fg);
+  background: var(--ara-primary);
+  border: 1px solid var(--ara-primary);
+  border-radius: var(--ara-radius-sm);
+  font-family: var(--ara-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    filter 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+body.login #login-form .submit-row input[type="submit"]:hover,
+body.login #login-form .submit-row button:hover {
+  filter: brightness(1.06);
+}
+
+body.login #login-form .submit-row input[type="submit"]:active,
+body.login #login-form .submit-row button:active {
+  transform: translateY(1px);
+}
+
+body.login #login-form .submit-row input[type="submit"]:focus-visible,
+body.login #login-form .submit-row button:focus-visible {
+  outline: none;
+  box-shadow: var(--ara-focus, 0 0 0 3px var(--ara-gold));
+}
+
+/* Login errors */
+body.login .errornote,
+body.login ul.errorlist.nonfield {
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--ara-danger);
+  background: var(--ara-danger-soft);
+  border: 1px solid color-mix(in srgb, var(--ara-danger) 45%, transparent);
+  border-radius: var(--ara-radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+}
+
+body.login #login-form .form-row .errorlist {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  color: var(--ara-danger);
+  background: transparent;
+  border: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  list-style: none;
+}
+
+body.login #login-form .form-row:has(.errorlist) input {
+  border-color: var(--ara-danger);
+}
+
+body.login #footer {
+  margin-block-start: 1rem;
+  padding: 0;
+  color: var(--ara-text-quiet);
+  font-size: 0.7rem;
+  text-align: center;
+  background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  body.login {
+    padding: 0.75rem;
+  }
+
+  body.login #container {
+    inline-size: 94vw;
+  }
+
+  body.login #header {
+    min-block-size: 8.6rem;
+    padding: 1rem 0.85rem 1rem;
+  }
+
+  body.login #branding::before {
+    inline-size: 1.85rem;
+    block-size: 1.85rem;
+  }
+
+  body.login #branding h1,
+  body.login #site-name,
+  body.login #branding h1 a::before,
+  body.login #site-name a::before {
+    font-size: 1.08rem;
+  }
+
+  body.login #content {
+    padding: 1.15rem 1.05rem 1.3rem;
+  }
+
+  body.login #theme-toggle,
+  body.login .theme-toggle,
+  body.login button#theme-toggle,
+  body.login button.theme-toggle {
+    inset-block-end: 1rem;
+    inset-inline-end: 0.85rem;
+    inline-size: 1.85rem;
+    block-size: 1.85rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body.login #theme-toggle,
+  body.login .theme-toggle,
+  body.login #login-form .form-row input,
+  body.login .password-reset-link a,
+  body.login #login-form .submit-row input,
+  body.login #login-form .submit-row button {
+    transition: none;
+    animation: none;
+  }
+
+  body.login #login-form .submit-row input[type="submit"]:active,
+  body.login #login-form .submit-row button:active {
+    transform: none;
+  }
+}
