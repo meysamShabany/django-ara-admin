@@ -256,6 +256,7 @@
 
 /* Column headers */
 #changelist #result_list thead th {
+  white-space: normal;
   padding: 0;
   border: 0;
   border-bottom: 1px solid var(--ara-border);
@@ -269,7 +270,7 @@
 #changelist #result_list thead th .text a,
 #changelist #result_list thead th .text span {
   display: block;
-  padding: 12px 14px;
+  padding: 12px 10px;
   color: inherit;
   text-decoration: none;
 }
@@ -320,7 +321,7 @@
 }
 #changelist #result_list tbody td,
 #changelist #result_list tbody th {
-  padding: 12px 14px;
+  padding: 12px 10px;
   border: 0;
   border-bottom: 1px solid var(--ara-hairline);
   background: none;
@@ -408,17 +409,4 @@
   color: var(--ara-danger);
   font-size: 12px;
   list-style: none;
-}
-
-/* CHANGELOG_TABLE_WIDTH_FIX */
-#changelist #result_list thead th {
-    white-space: normal;
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
-#changelist #result_list tbody th,
-#changelist #result_list tbody td {
-    padding-left: 10px;
-    padding-right: 10px;
 }
