@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="{% static 'ara_admin/css/forms.css' %}">
 <link rel="stylesheet" href="{% static 'ara_admin/css/widgets.css' %}">
 <link rel="stylesheet" href="{% static 'ara_admin/css/changelist.css' %}">
+<link rel="stylesheet" href="{% static 'ara_admin/css/footer.css' %}">
 <link rel="stylesheet" href="{% static 'ara_admin/css/responsive.css' %}">
 {% if LANGUAGE_BIDI %}<link rel="stylesheet" href="{% static 'ara_admin/css/rtl.css' %}">{% endif %}
 {% endblock %}
@@ -20,4 +21,26 @@
 {% block extrahead %}
 {{ block.super }}
 <script src="{% static 'ara_admin/js/theme.js' %}" defer></script>
+{% endblock %}
+
+{% block footer %}
+{{ block.super }}
+{% if not is_popup %}
+<div class="ara-footer" aria-hidden="true">
+  <div class="ara-footer__scene">
+    <div class="ara-footer__panel">
+      <span class="ara-footer__lattice ara-footer__lattice--start"></span>
+      <span class="ara-footer__lattice ara-footer__lattice--end"></span>
+      <span class="ara-footer__arch"></span>
+      <span class="ara-footer__arch-line"></span>
+      <span class="ara-footer__gold"></span>
+    </div>
+    <div class="ara-footer__city">
+      <span class="ara-footer__far"></span>
+      <span class="ara-footer__near"></span>
+    </div>
+  </div>
+  <div class="ara-footer__band"><span class="ara-footer__ornament"></span></div>
+</div>
+{% endif %}
 {% endblock %}
