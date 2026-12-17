@@ -608,10 +608,15 @@ body:not(.login) #content div.form-row:has(.selector) .selector-chosen h2 {
   font-weight: 600;
   line-height: 1.35;
   white-space: normal;
-  color: var(--ara-text-quiet);
+  color: var(--ara-primary-soft-fg);
+  -webkit-text-fill-color: #0B3B45;
   background: var(--ara-surface-alt);
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector-chosen h2 {
+  color: var(--ara-primary-soft-fg);
 }
 
 /* Filter row */
@@ -676,7 +681,7 @@ body:not(.login) #content div.form-row:has(.selector) .selector select[multiple]
   block-size: 14rem;
   min-block-size: 14rem;
   padding: 0.35rem 0.45rem;
-  color: var(--ara-text);
+  color: var(--ara-text) !important;
   background-color: var(--ara-form-control-bg);
   border: 1px solid var(--ara-form-control-border);
   border-radius: var(--ara-radius-sm);
@@ -784,7 +789,7 @@ body:not(.login) #content div.form-row:has(.selector) .selector .selector-choose
 /* Choose all / clear all links */
 body:not(.login) #content div.form-row:has(.selector) .selector-chooseall,
 body:not(.login) #content div.form-row:has(.selector) .selector-clearall {
-  color: var(--ara-link);
+  color: white !important;
   font-size: 0.74rem;
   font-weight: 600;
   text-decoration: none;
@@ -1478,10 +1483,84 @@ body:not(.login).delete-confirmation #content .submit-row .cancel-link {
     min-inline-size: 34rem;
   }
 
-  /* Selector stacks on mobile: columns full width, chooser horizontal */
+  /* Django 6.1 selector: stack the chooser and put the related (+) action
+     on its own row so it cannot cover the first selector column heading. */
   body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0.5rem;
+    align-items: start;
+    inline-size: 100%;
+    max-inline-size: none;
+    min-inline-size: 0;
+    box-sizing: border-box;
   }
+
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper > .selector {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: start;
+    inline-size: 100%;
+    max-inline-size: none;
+    min-inline-size: 0;
+    box-sizing: border-box;
+  }
+
+  /* The + / edit link is a separate row below the complete selector. */
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper > :not(.selector) {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    justify-self: start;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    min-inline-size: 2.1rem;
+    max-inline-size: 2.1rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Reliable square look for the + / edit link button */
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper > :not(.selector):is(a, button, .related-widget-wrapper-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ara-primary-soft-fg);
+    background: var(--ara-primary-soft);
+    border: 1px solid var(--ara-border);
+    border-radius: var(--ara-radius-sm);
+    text-decoration: none;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper > :not(.selector):is(a, button, .related-widget-wrapper-link):hover {
+    color: var(--ara-primary-fg);
+    background: var(--ara-primary);
+    border-color: var(--ara-primary);
+  }
+
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper > :not(.selector):is(a, button, .related-widget-wrapper-link):focus-visible {
+    outline: none;
+    box-shadow: var(--ara-form-focus-ring);
+  }
+
+  /* Hide any text label inside the button that might wrap; keep icon/svg */
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper > :not(.selector):is(a, button, .related-widget-wrapper-link) img,
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper > :not(.selector):is(a, button, .related-widget-wrapper-link) svg {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    max-inline-size: 0.95rem;
+    max-block-size: 0.95rem;
+  }
+
+
+
 
   body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper .selector {
     grid-column: 1;
@@ -1499,11 +1578,6 @@ body:not(.login).delete-confirmation #content .submit-row .cancel-link {
   body:not(.login) #content div.form-row:has(.selector) .selector select[multiple] {
     block-size: 11rem;
     min-block-size: 11rem;
-  }
-
-  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper-link {
-    grid-column: 1;
-    grid-row: 2;
   }
 
   body:not(.login) #content .submit-row {
