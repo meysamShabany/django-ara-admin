@@ -1,6 +1,7 @@
 /* ============================================================
    Ara Admin — Footer
-   A Persian city skyline at the bottom of every admin page.
+   A Persian city skyline at the bottom of every admin page,
+   with Persepolis (Takht-e Jamshid) as its centrepiece.
    Under the open sidebar an arch panel lines up with the menu,
    and a turquoise band with a gold medallion closes the page.
    Every layer is a single-colour SVG used as a mask, so the
@@ -135,9 +136,24 @@ body.popup .ara-footer {
 }
 
 .ara-footer__near {
-  opacity: 0.13;
+  opacity: 0.12;
   -webkit-mask: url("../img/skyline.svg") repeat-x center bottom / auto 82%;
   mask: url("../img/skyline.svg") repeat-x center bottom / auto 82%;
+}
+
+/* Persepolis: the largest and strongest shape, in the empty gap kept
+   in the middle of skyline.svg (both are centred). */
+.ara-footer__persepolis {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  block-size: calc(var(--ara-footer-scene) * 0.875);
+  inline-size: calc(var(--ara-footer-scene) * 0.875 * 500 / 110);
+  background: var(--ara-primary);
+  opacity: 0.22;
+  -webkit-mask: url("../img/persepolis.svg") no-repeat center bottom / 100% 100%;
+  mask: url("../img/persepolis.svg") no-repeat center bottom / 100% 100%;
 }
 
 /* ---------- turquoise band with gold medallion ---------- */
