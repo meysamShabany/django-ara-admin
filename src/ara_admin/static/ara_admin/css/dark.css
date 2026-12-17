@@ -1,0 +1,11 @@
+/* Dark theme */
+html[data-theme="dark"] {
+    --ara-danger-hover: #F4A39B;
+}
+
+/* Automatic dark theme */
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --ara-danger-hover: #F4A39B;
+    }
+}
