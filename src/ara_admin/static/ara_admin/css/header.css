@@ -1,0 +1,296 @@
+
+/* ========================================
+   ARA Admin - Header and Breadcrumbs
+   ======================================== */
+
+/* Main header */
+#header {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: 12px 18px;
+    padding-inline: clamp(16px, 3vw, 40px);
+    background-color: var(--ara-frame);
+    color: var(--ara-frame-fg);
+    border-bottom: 0;
+}
+
+/* Subtle Girih pattern */
+#header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: var(--ara-gold);
+    -webkit-mask-image: url("../img/girih.svg");
+    mask-image: url("../img/girih.svg");
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    -webkit-mask-size: 48px 48px;
+    mask-size: 48px 48px;
+    opacity: 0.09;
+}
+
+/* Keep header content above the pattern */
+#branding,
+#user-tools,
+#nav-global {
+    position: relative;
+    z-index: 1;
+}
+
+#branding {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+/* Site name */
+#site-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* Shamseh beside site name */
+#site-name::before {
+    content: "";
+    display: inline-block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    background-color: var(--ara-gold);
+    -webkit-mask-image: url("../img/shamseh.svg");
+    mask-image: url("../img/shamseh.svg");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+/* Header links */
+#header a {
+    color: var(--ara-frame-fg);
+    text-decoration: none;
+}
+
+#header a:hover {
+    text-decoration: underline;
+}
+
+/* User tools */
+#user-tools {
+    flex: 0 1 auto;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline-start: auto;
+    color: var(--ara-frame-fg);
+    font-size: 13px;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+#user-tools a {
+    display: inline-block;
+    margin-inline-start: 12px;
+    color: var(--ara-frame-fg);
+}
+
+#user-tools form {
+    display: inline-block;
+    margin: 0;
+    vertical-align: middle;
+}
+
+#user-tools form button,
+#user-tools form input[type="submit"] {
+    padding: 0;
+    border: 0;
+    background-color: var(--ara-frame);
+    color: var(--ara-frame-fg);
+    font: inherit;
+    cursor: pointer;
+}
+
+#user-tools form button:hover,
+#user-tools form input[type="submit"]:hover {
+    text-decoration: underline;
+}
+
+/* Django theme toggle */
+#header .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+    border: 1px solid var(--ara-frame-fg);
+    border-radius: 50%;
+    background-color: var(--ara-frame);
+    color: var(--ara-frame-fg);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+#header .theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    color: var(--ara-frame-fg);
+}
+
+#header .theme-toggle:hover {
+    background-color: var(--ara-primary);
+    color: var(--ara-primary-fg);
+}
+
+#header .theme-toggle:focus-visible {
+    outline: 2px solid var(--ara-frame-fg);
+    outline-offset: 3px;
+}
+
+/* Six-pixel Tile strip */
+#header::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 6px;
+    background-color: var(--ara-gold);
+    -webkit-mask-image: url("../img/tile.svg");
+    mask-image: url("../img/tile.svg");
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-size: 18px 6px;
+    mask-size: 18px 6px;
+    pointer-events: none;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+    box-sizing: border-box;
+    width: 100%;
+    padding-block: 12px;
+    padding-inline: clamp(16px, 3vw, 40px);
+    background-color: var(--ara-surface-alt);
+    color: var(--ara-text);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Support ordered-list breadcrumbs */
+.breadcrumbs ol,
+ol.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+ol.breadcrumbs {
+    padding-block: 12px;
+    padding-inline: clamp(16px, 3vw, 40px);
+}
+
+.breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+}
+
+.breadcrumbs li + li::before {
+    content: "›";
+    margin-inline: 7px;
+    color: var(--ara-text-quiet);
+}
+
+.breadcrumbs a {
+    color: var(--ara-link);
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 767px) {
+    #header {
+        align-items: flex-start;
+        padding-block: 12px 18px;
+        padding-inline: 16px;
+    }
+
+    #branding {
+        flex-basis: 100%;
+    }
+
+    #site-name {
+        font-size: 18px;
+    }
+
+    #user-tools {
+        flex-basis: 100%;
+        max-width: 100%;
+        margin-inline-start: 0;
+        font-size: 13px;
+        text-align: start;
+    }
+
+    #user-tools a {
+        max-width: 100%;
+        margin-block: 6px;
+        margin-inline-start: 0;
+    }
+
+    #user-tools form {
+        margin-block: 6px;
+    }
+
+    #user-tools .theme-toggle {
+        margin-block: 6px;
+    }
+
+    .breadcrumbs {
+        padding-block: 10px;
+        padding-inline: 16px;
+        font-size: 13px;
+    }
+
+    ol.breadcrumbs {
+        padding-block: 10px;
+        padding-inline: 16px;
+    }
+}
+/* User Avatar */
+.ara-user-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background-color: var(--ara-primary);
+    color: var(--ara-primary-fg);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+    text-align: center;
+}
