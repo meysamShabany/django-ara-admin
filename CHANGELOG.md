@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Footer: a Persian city skyline with Persepolis (Takht-e Jamshid) at its centre, at the bottom of every admin page, an arch panel under the open sidebar, and a turquoise band with a gold medallion. It follows light and dark mode and right-to-left pages, and is hidden on the login page and in popups.
+
 ## [0.1.0] - 2026-12-17
 
 First release.
