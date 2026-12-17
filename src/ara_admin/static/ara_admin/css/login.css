@@ -1,10 +1,14 @@
 /* ==========================================================================
    Ara Admin — login.css
-   - Preserves Persian ogee arch, gold outline, 6px kashi strip, shamsa
+   - CSP-safe: no data: URIs (gireh from ../img/girih.svg, pure-CSS arch)
+   - Persian ogee arch + 2px gold outline + 6px kashi strip + shamsa
    - Minimal circular theme toggle inside arch bottom-inline-end
-     (no native button blue square on hover/focus/active)
-   - Fixed form controls, focus ring + subtle gold sweep, errors, responsive
-   All selectors scoped to body.login; tokens/color-mix only; logical props.
+     (pure-CSS crescent/sun icons, no native blue square on hover/focus)
+   - Works with official tokens.css + dark.css:
+       [data-theme="dark"] and @media (prefers-color-scheme: dark)
+       :root:not([data-theme="light"])
+   - Fixed inputs, focus ring + gold sweep, errors, responsive, reduced motion
+   All selectors scoped to body.login; logical properties; no !important.
    ========================================================================== */
 
 body.login {
@@ -22,7 +26,7 @@ body.login {
   overflow-x: hidden;
 }
 
-/* Gireh geometric lattice background */
+/* Gireh geometric lattice from static SVG (no data: URI) */
 body.login::before {
   content: "";
   position: fixed;
@@ -31,8 +35,8 @@ body.login::before {
   pointer-events: none;
   background-color: var(--ara-primary);
   opacity: 0.085;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.15'%3E%3Crect x='21' y='21' width='30' height='30'/%3E%3Crect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5.5'/%3E%3Cpath d='M0 36 H21 M51 36 H72 M36 0 V21 M36 51 V72'/%3E%3Cpath d='M0 0 L21 21 M51 51 L72 72 M72 0 L51 21 M21 51 L0 72'/%3E%3Crect x='-9' y='-9' width='18' height='18'/%3E%3Crect x='-9' y='-9' width='18' height='18' transform='rotate(45 0 0)'/%3E%3Crect x='63' y='-9' width='18' height='18'/%3E%3Crect x='63' y='-9' width='18' height='18' transform='rotate(45 72 0)'/%3E%3Crect x='-9' y='63' width='18' height='18'/%3E%3Crect x='-9' y='63' width='18' height='18' transform='rotate(45 0 72)'/%3E%3Crect x='63' y='63' width='18' height='18'/%3E%3Crect x='63' y='63' width='18' height='18' transform='rotate(45 72 72)'/%3E%3C/g%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.15'%3E%3Crect x='21' y='21' width='30' height='30'/%3E%3Crect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5.5'/%3E%3Cpath d='M0 36 H21 M51 36 H72 M36 0 V21 M36 51 V72'/%3E%3Cpath d='M0 0 L21 21 M51 51 L72 72 M72 0 L51 21 M21 51 L0 72'/%3E%3Crect x='-9' y='-9' width='18' height='18'/%3E%3Crect x='-9' y='-9' width='18' height='18' transform='rotate(45 0 0)'/%3E%3Crect x='63' y='-9' width='18' height='18'/%3E%3Crect x='63' y='-9' width='18' height='18' transform='rotate(45 72 0)'/%3E%3Crect x='-9' y='63' width='18' height='18'/%3E%3Crect x='-9' y='63' width='18' height='18' transform='rotate(45 0 72)'/%3E%3Crect x='63' y='63' width='18' height='18'/%3E%3Crect x='63' y='63' width='18' height='18' transform='rotate(45 72 72)'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("../img/girih.svg");
+  -webkit-mask-image: url("../img/girih.svg");
   mask-size: 72px 72px;
   -webkit-mask-size: 72px 72px;
   mask-repeat: repeat;
@@ -52,7 +56,7 @@ body.login #container {
   box-shadow: none;
 }
 
-/* ================= PERSIAN ARCH HEADER ================= */
+/* ================= PERSIAN ARCH HEADER (uses arch.svg, CSP-safe) ================= */
 body.login #header {
   position: relative;
   display: flex;
@@ -62,41 +66,43 @@ body.login #header {
   min-block-size: 9.8rem;
   margin: 0;
   padding: 1.2rem 1.2rem 1.25rem;
-  background: var(--ara-frame);
+  background: var(--ara-gold);
   color: var(--ara-frame-fg);
   border: 0;
   box-shadow: none;
   box-sizing: border-box;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M 0 150 L 0 88 C 0 68 26 54 64 42 C 110 28 152 16 190 8 C 228 16 270 28 316 42 C 354 54 380 68 380 88 L 380 150 Z'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M 0 150 L 0 88 C 0 68 26 54 64 42 C 110 28 152 16 190 8 C 228 16 270 28 316 42 C 354 54 380 68 380 88 L 380 150 Z'/%3E%3C/svg%3E");
+  mask-image: url("../img/arch.svg");
+  -webkit-mask-image: url("../img/arch.svg");
   mask-size: 100% 100%;
   -webkit-mask-size: 100% 100%;
   mask-repeat: no-repeat;
   -webkit-mask-repeat: no-repeat;
 }
 
-/* Inner gold arch outline */
+/* Inner lajvardi arch: same arch.svg inset by 2px -> gold outer border */
 body.login #header::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset-block-start: 2px;
+  inset-block-end: 0;
+  inset-inline: 2px;
+  z-index: 0;
   pointer-events: none;
-  background-color: var(--ara-gold);
-  opacity: 0.92;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' d='M 13 144 L 13 90 C 13 73 37 60 73 49 C 115 36 154 25 190 17 C 226 25 265 36 307 49 C 343 60 367 73 367 90 L 367 144'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 150' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='white' stroke-width='1.7' d='M 13 144 L 13 90 C 13 73 37 60 73 49 C 115 36 154 25 190 17 C 226 25 265 36 307 49 C 343 60 367 73 367 90 L 367 144'/%3E%3C/svg%3E");
+  background: var(--ara-frame);
+  mask-image: url("../img/arch.svg");
+  -webkit-mask-image: url("../img/arch.svg");
   mask-size: 100% 100%;
   -webkit-mask-size: 100% 100%;
   mask-repeat: no-repeat;
   -webkit-mask-repeat: no-repeat;
 }
-
 /* 6px kashi dotted strip */
 body.login #header::after {
   content: "";
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
+  z-index: 2;
   block-size: 6px;
   background-color: var(--ara-surface);
   background-image: repeating-linear-gradient(
@@ -111,6 +117,8 @@ body.login #header::after {
 
 /* Branding centered inside arch */
 body.login #branding {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -118,10 +126,11 @@ body.login #branding {
   gap: 0.5rem;
   float: none;
   inline-size: 100%;
+  padding-block-end: 0.35rem;
   text-align: center;
 }
 
-/* Gold 8-point shamsa with dark ring and teal core */
+/* Repo shamsa asset via mask (gold star + teal center dot) */
 body.login #branding::before {
   content: "";
   display: block;
@@ -130,16 +139,19 @@ body.login #branding::before {
   flex: 0 0 auto;
   background: radial-gradient(
     circle,
-    var(--ara-primary) 0 19%,
-    var(--ara-frame) 20% 44%,
-    var(--ara-gold) 45% 100%
+    var(--ara-primary) 0 22%,
+    var(--ara-gold) 24% 100%
   );
-  clip-path: polygon(
-    50% 0%, 63% 22%, 88% 15%, 78% 39%,
-    100% 50%, 78% 61%, 88% 85%, 63% 78%,
-    50% 100%, 37% 78%, 12% 85%, 22% 61%,
-    0% 50%, 22% 39%, 12% 15%, 37% 22%
-  );
+  mask-image: url("../img/shamseh.svg");
+  -webkit-mask-image: url("../img/shamseh.svg");
+  mask-mode: alpha;
+  -webkit-mask-mode: alpha;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
 }
 
 body.login #branding h1,
@@ -153,7 +165,7 @@ body.login #site-name {
   letter-spacing: 0;
 }
 
-/* Localized brand title via CSS */
+/* Localized brand title via CSS (no HTML edits) */
 body.login #branding h1 a,
 body.login #site-name a,
 body.login #branding h1 a:link,
@@ -185,12 +197,10 @@ body.login #branding p {
   font-size: 0.72rem;
 }
 
-/* ================= MINIMAL CIRCULAR THEME TOGGLE ================= */
-/* Inside arch bottom-inline-end; no native button blue square on hover/focus */
-body.login #theme-toggle,
-body.login .theme-toggle,
-body.login button#theme-toggle,
-body.login button.theme-toggle {
+/* ================= MINIMAL CIRCULAR THEME TOGGLE (bulletproof) ================= */
+/* Double-ID specificity beats Django's default theme icon without !important */
+body.login #theme-toggle#theme-toggle,
+body.login .theme-toggle#theme-toggle {
   position: absolute;
   inset-block-start: auto;
   inset-block-end: 1.15rem;
@@ -206,7 +216,7 @@ body.login button.theme-toggle {
   margin: 0;
   padding: 0;
   color: var(--ara-gold);
-  background-color: transparent;
+  background: transparent;
   background-image: none;
   border: 1px solid color-mix(in srgb, var(--ara-gold) 42%, transparent);
   border-radius: 50%;
@@ -223,16 +233,9 @@ body.login button.theme-toggle {
     box-shadow 140ms ease;
 }
 
-/* Explicit reset for all interaction states: never blue, never square */
-body.login #theme-toggle:hover,
-body.login #theme-toggle:focus,
-body.login #theme-toggle:active,
-body.login .theme-toggle:hover,
-body.login .theme-toggle:focus,
-body.login .theme-toggle:active,
-body.login button#theme-toggle:hover,
-body.login button#theme-toggle:focus,
-body.login button#theme-toggle:active {
+body.login #theme-toggle#theme-toggle:hover,
+body.login #theme-toggle#theme-toggle:focus,
+body.login #theme-toggle#theme-toggle:active {
   outline: none;
   background-color: color-mix(in srgb, var(--ara-gold) 16%, transparent);
   background-image: none;
@@ -242,53 +245,80 @@ body.login button#theme-toggle:active {
   box-shadow: none;
 }
 
-body.login #theme-toggle:focus-visible,
-body.login .theme-toggle:focus-visible,
-body.login button#theme-toggle:focus-visible {
+body.login #theme-toggle#theme-toggle:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--ara-gold) 55%, transparent);
 }
 
-/* Hide all default Django/browser icon contents */
-body.login #theme-toggle > *,
-body.login .theme-toggle > * {
+/* Hide any default child icons/text from Django */
+body.login #theme-toggle#theme-toggle > * {
   display: none;
 }
 
-/* Minimal line icon: crescent in light, clean sun in dark */
-body.login #theme-toggle::before,
-body.login .theme-toggle::before {
+/* Reset both pseudo-elements to clear Django's default SVG/background-image */
+body.login #theme-toggle#theme-toggle::before,
+body.login #theme-toggle#theme-toggle::after {
   content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
   display: block;
-  inline-size: 0.95rem;
-  block-size: 0.95rem;
-  background-color: currentColor;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M19.5 14.2A7.8 7.8 0 1 1 9.8 4.5a6.2 6.2 0 0 0 9.7 9.7Z'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M19.5 14.2A7.8 7.8 0 1 1 9.8 4.5a6.2 6.2 0 0 0 9.7 9.7Z'/%3E%3C/svg%3E");
+  background: transparent;
+  background-image: none;
+  border-radius: 50%;
+  box-shadow: none;
+  mask-image: none;
+  -webkit-mask-image: none;
 }
 
-html[data-theme="dark"] body.login #theme-toggle::before,
-html[data-theme="dark"] body.login .theme-toggle::before,
-html.dark body.login #theme-toggle::before,
-html.dark body.login .theme-toggle::before {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3'/%3E%3C/g%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3'/%3E%3C/g%3E%3C/svg%3E");
+/* Light mode: clean minimal crescent (no mask, no data URI) */
+body.login #theme-toggle#theme-toggle::before {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  background-color: transparent;
+  box-shadow: inset -0.32rem -0.08rem 0 0 currentColor;
+}
+
+/* Dark mode: clean minimal sun (small disc + 8 short rays) */
+[data-theme="dark"] body.login #theme-toggle#theme-toggle::before {
+  inline-size: 0.46rem;
+  block-size: 0.46rem;
+  background-color: currentColor;
+  box-shadow: none;
+}
+
+[data-theme="dark"] body.login #theme-toggle#theme-toggle::after {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  background: repeating-conic-gradient(
+    from 0deg,
+    currentColor 0deg 14deg,
+    transparent 14deg 45deg
+  );
+  mask-image: radial-gradient(circle, transparent 0 48%, black 50% 72%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 48%, black 50% 72%, transparent 74%);
 }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) body.login #theme-toggle::before,
-  html:not([data-theme="light"]) body.login .theme-toggle::before {
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3'/%3E%3C/g%3E%3C/svg%3E");
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 4v1.8M12 18.2V20M4 12h1.8M18.2 12H20M6.4 6.4l1.3 1.3M16.3 16.3l1.3 1.3M17.6 6.4l-1.3 1.3M7.7 16.3l-1.3 1.3'/%3E%3C/g%3E%3C/svg%3E");
+  :root:not([data-theme="light"]) body.login #theme-toggle#theme-toggle::before {
+    inline-size: 0.46rem;
+    block-size: 0.46rem;
+    background-color: currentColor;
+    box-shadow: none;
+  }
+
+  :root:not([data-theme="light"]) body.login #theme-toggle#theme-toggle::after {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    background: repeating-conic-gradient(
+      from 0deg,
+      currentColor 0deg 14deg,
+      transparent 14deg 45deg
+    );
+    mask-image: radial-gradient(circle, transparent 0 48%, black 50% 72%, transparent 74%);
+    -webkit-mask-image: radial-gradient(circle, transparent 0 48%, black 50% 72%, transparent 74%);
   }
 }
-
 /* ================= FORM CARD BODY ================= */
 body.login #content {
   margin: 0;
