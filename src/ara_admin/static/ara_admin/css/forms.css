@@ -1,24 +1,16 @@
 /* ==========================================================================
-   Ara Admin — forms.css (Phase 1: Fieldsets & Form Fields)
-   --------------------------------------------------------------------------
-   Layout strategy:
-   - .form-row uses CSS Grid (label col 1 | control col 2) with explicit
-     grid-row placement for controls (row 1), help (row 2) and errors (row 3).
-     This fixes Django 5.2/6.x markup where help_text may precede the input
-     inside .flex-container (which previously broke Password/confirmation rows).
-   - .flex-container is flattened with display: contents (except checkbox-first
-     rows) so DOM wrappers do not create huge vertical gaps or column layouts.
-   - Control wrappers inside .flex-container become col 2 / row 1, and stack
-     control -> help -> errors via flex order regardless of DOM order.
-   - Checkbox/radio groups (.radiolist/.checkboxlist) sit in the control column;
-     single boolean checkboxes align with the control column.
-   - Consistent input width across all admin URLs (max ~22rem), shorter widths
-     for date/integer/time fields.
-   - Kept Persian accents: larger gold shamsa (1.3em) beside focused field
-     label + pure-CSS saffron sweep on focus. Reduced-motion disables animation.
-   - Scoped to body:not(.login) #content so login and changelist are untouched.
-   - Only var(--ara-*) tokens, logical properties, no !important.
-   - Buttons and delete confirmation are handled in a separate phase.
+   Ara Admin — forms.css
+   Unified form system for Django Admin Add/Change/Delete pages.
+   - Scoped to body:not(.login) #content (dashboard/sidebar/changelist untouched)
+   - Row layout constrained to div.form-row so tr.form-row (tabular inline) keeps its table layout
+   - .selector (filter_horizontal/filter_vertical) uses CSS Grid: full width of column 2,
+     two equal wide columns (minmax(14rem, 1fr) each), compact square chooser buttons
+   - Phase 1: fieldsets, labels, inputs, select, textarea, checkbox/radio, file,
+     help/errors, inline groups (tabular & stacked), RTL/LTR
+   - Phase 2: submit-row (primary/secondary/delete) + delete-confirmation card
+   - Kept Persian accents: gold shamsa beside focused field label + pure-CSS
+     saffron sweep on focus. Reduced-motion disables animations.
+   - Only var(--ara-*) tokens; logical properties; no !important
    ========================================================================== */
 
 :root {
@@ -122,10 +114,11 @@ body:not(.login) #content details.module > .description {
 }
 
 /* --------------------------------------------------------------------------
-   2. FORM ROW — GRID (LABEL COL 1 | CONTROL COL 2)
+   2. FORM ROW — GRID ON div.form-row ONLY
+      (leaves tr.form-row inside tabular inline untouched)
    -------------------------------------------------------------------------- */
 
-body:not(.login) #content .form-row {
+body:not(.login) #content div.form-row {
   display: grid;
   grid-template-columns: var(--ara-form-label-width) minmax(0, 1fr);
   column-gap: var(--ara-form-column-gap);
@@ -139,26 +132,26 @@ body:not(.login) #content .form-row {
   border-block-end: 1px solid var(--ara-hairline);
 }
 
-body:not(.login) #content .form-row:last-child {
+body:not(.login) #content div.form-row:last-child {
   border-block-end: 0;
 }
 
 /* Flatten structural wrappers so label/control/help become grid items */
-body:not(.login) #content .form-row > .flex-container:not(:has(> input[type="checkbox"]:first-child)):not(:has(> input[type="radio"]:first-child)),
-body:not(.login) #content .form-row > div > .flex-container:not(:has(> input[type="checkbox"]:first-child)):not(:has(> input[type="radio"]:first-child)),
-body:not(.login) #content .form-row > div:has(> .flex-container) {
+body:not(.login) #content div.form-row > .flex-container:not(:has(> input[type="checkbox"]:first-child)):not(:has(> input[type="radio"]:first-child)),
+body:not(.login) #content div.form-row > div > .flex-container:not(:has(> input[type="checkbox"]:first-child)):not(:has(> input[type="radio"]:first-child)),
+body:not(.login) #content div.form-row > div:has(> .flex-container) {
   display: contents;
 }
 
 /* Multi-field rows (line with multiple fieldBoxes) */
-body:not(.login) #content .form-row:has(> .fieldBox) {
+body:not(.login) #content div.form-row:has(> .fieldBox) {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   gap: 0.75rem 1.25rem;
 }
 
-body:not(.login) #content .form-row > .fieldBox {
+body:not(.login) #content div.form-row > .fieldBox {
   flex: 1 1 20rem;
   display: grid;
   grid-template-columns: var(--ara-form-label-width) minmax(0, 1fr);
@@ -168,7 +161,7 @@ body:not(.login) #content .form-row > .fieldBox {
   min-inline-size: 0;
 }
 
-body:not(.login) #content .form-row > .fieldBox > .flex-container {
+body:not(.login) #content div.form-row > .fieldBox > .flex-container {
   display: contents;
 }
 
@@ -176,10 +169,10 @@ body:not(.login) #content .form-row > .fieldBox > .flex-container {
    3. LABELS + REQUIRED + SHAMSA (1.3em) ON FOCUSED ROW
    -------------------------------------------------------------------------- */
 
-body:not(.login) #content .form-row > label:not(:has(> input)):not(input + label),
-body:not(.login) #content .form-row .flex-container > label:not(:has(> input)):not(input + label),
-body:not(.login) #content .form-row > div > .flex-container > label:not(:has(> input)):not(input + label),
-body:not(.login) #content .form-row > .fieldBox > label:not(:has(> input)):not(input + label) {
+body:not(.login) #content div.form-row > label:not(:has(> input)):not(input + label),
+body:not(.login) #content div.form-row .flex-container > label:not(:has(> input)):not(input + label),
+body:not(.login) #content div.form-row > div > .flex-container > label:not(:has(> input)):not(input + label),
+body:not(.login) #content div.form-row > .fieldBox > label:not(:has(> input)):not(input + label) {
   grid-column: 1;
   grid-row: 1;
   display: block;
@@ -196,19 +189,19 @@ body:not(.login) #content .form-row > .fieldBox > label:not(:has(> input)):not(i
   text-align: start;
 }
 
-body:not(.login) #content .form-row label.required {
+body:not(.login) #content div.form-row label.required {
   font-weight: 700;
 }
 
-body:not(.login) #content .form-row label.required::after {
+body:not(.login) #content div.form-row label.required::after {
   content: " *";
   margin-inline-start: 0.15em;
   color: var(--ara-danger);
   font-weight: 700;
 }
 
-/* Larger gold shamsa beside active field label (kept, pure CSS) */
-body:not(.login) #content .form-row:focus-within label:not(:has(> input)):not(input + label):not(input ~ label)::before {
+/* Gold shamsa beside active field label (pure CSS, no JS) */
+body:not(.login) #content div.form-row:focus-within label:not(:has(> input)):not(input + label):not(input ~ label)::before {
   content: "۞ ";
   color: var(--ara-gold);
   font-size: 1.3em;
@@ -218,12 +211,12 @@ body:not(.login) #content .form-row:focus-within label:not(:has(> input)):not(in
 }
 
 /* Inline checkbox/radio labels */
-body:not(.login) #content .form-row input[type="checkbox"] + label,
-body:not(.login) #content .form-row input[type="radio"] + label,
-body:not(.login) #content .form-row input[type="checkbox"] ~ label,
-body:not(.login) #content .form-row input[type="radio"] ~ label,
-body:not(.login) #content .form-row label:has(> input[type="checkbox"]),
-body:not(.login) #content .form-row label:has(> input[type="radio"]) {
+body:not(.login) #content div.form-row input[type="checkbox"] + label,
+body:not(.login) #content div.form-row input[type="radio"] + label,
+body:not(.login) #content div.form-row input[type="checkbox"] ~ label,
+body:not(.login) #content div.form-row input[type="radio"] ~ label,
+body:not(.login) #content div.form-row label:has(> input[type="checkbox"]),
+body:not(.login) #content div.form-row label:has(> input[type="radio"]) {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -238,18 +231,18 @@ body:not(.login) #content .form-row label:has(> input[type="radio"]) {
    4. CONTROLS PLACEMENT IN GRID (COL 2 / ROW 1)
    -------------------------------------------------------------------------- */
 
-body:not(.login) #content .form-row > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
-body:not(.login) #content .form-row .flex-container > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
-body:not(.login) #content .form-row > div > .flex-container > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
-body:not(.login) #content .form-row > .fieldBox > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly) {
+body:not(.login) #content div.form-row > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
+body:not(.login) #content div.form-row .flex-container > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
+body:not(.login) #content div.form-row > div > .flex-container > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
+body:not(.login) #content div.form-row > .fieldBox > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly) {
   grid-column: 2;
   grid-row: 1;
   min-inline-size: 0;
 }
 
 /* Control wrapper div inside .flex-container (e.g. input + help grouped) */
-body:not(.login) #content .form-row > div:not(.flex-container):not(.fieldBox):not(.help):not(.helptext):not(.errorlist):not(.related-widget-wrapper):not(.radiolist):not(.checkboxlist):not(.readonly):not(:has(> .flex-container)),
-body:not(.login) #content .form-row .flex-container > div:not(.help):not(.helptext):not(.errorlist):not(.related-widget-wrapper):not(.radiolist):not(.checkboxlist):not(.readonly) {
+body:not(.login) #content div.form-row > div:not(.flex-container):not(.fieldBox):not(.help):not(.helptext):not(.errorlist):not(.related-widget-wrapper):not(.radiolist):not(.checkboxlist):not(.readonly):not(:has(> .flex-container)),
+body:not(.login) #content div.form-row .flex-container > div:not(.help):not(.helptext):not(.errorlist):not(.related-widget-wrapper):not(.radiolist):not(.checkboxlist):not(.readonly) {
   grid-column: 2;
   grid-row: 1;
   display: flex;
@@ -259,33 +252,32 @@ body:not(.login) #content .form-row .flex-container > div:not(.help):not(.helpte
   max-inline-size: min(var(--ara-form-control-max-width), 100%);
 }
 
-/* Ensure wrapper containing textarea can be wider */
-body:not(.login) #content .form-row > div:not(.flex-container):not(.fieldBox):has(textarea),
-body:not(.login) #content .form-row .flex-container > div:has(textarea) {
+body:not(.login) #content div.form-row > div:not(.flex-container):not(.fieldBox):has(textarea),
+body:not(.login) #content div.form-row .flex-container > div:has(textarea) {
   max-inline-size: min(34rem, 100%);
 }
 
-/* Order inside control wrapper: input -> help -> errors (even if DOM is reversed) */
-body:not(.login) #content .form-row > div:not(.flex-container):not(.fieldBox) > :is(input, select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
-body:not(.login) #content .form-row .flex-container > div > :is(input, select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly) {
+/* Order inside control wrapper: input -> help -> errors */
+body:not(.login) #content div.form-row > div:not(.flex-container):not(.fieldBox) > :is(input, select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
+body:not(.login) #content div.form-row .flex-container > div > :is(input, select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly) {
   order: 1;
 }
-body:not(.login) #content .form-row > div:not(.flex-container):not(.fieldBox) > :is(.help, .helptext),
-body:not(.login) #content .form-row .flex-container > div > :is(.help, .helptext) {
+body:not(.login) #content div.form-row > div:not(.flex-container):not(.fieldBox) > :is(.help, .helptext),
+body:not(.login) #content div.form-row .flex-container > div > :is(.help, .helptext) {
   order: 2;
 }
-body:not(.login) #content .form-row > div:not(.flex-container):not(.fieldBox) > :is(ul.errorlist, .errorlist),
-body:not(.login) #content .form-row .flex-container > div > :is(ul.errorlist, .errorlist) {
+body:not(.login) #content div.form-row > div:not(.flex-container):not(.fieldBox) > :is(ul.errorlist, .errorlist),
+body:not(.login) #content div.form-row .flex-container > div > :is(ul.errorlist, .errorlist) {
   order: 3;
 }
 
 /* Checkbox/radio single-row (input first): align in control column */
-body:not(.login) #content .form-row > .flex-container:has(> input[type="checkbox"]:first-child),
-body:not(.login) #content .form-row > .flex-container:has(> input[type="radio"]:first-child),
-body:not(.login) #content .form-row > div > .flex-container:has(> input[type="checkbox"]:first-child),
-body:not(.login) #content .form-row > div > .flex-container:has(> input[type="radio"]:first-child),
-body:not(.login) #content .form-row > div:has(> input[type="checkbox"]:first-child),
-body:not(.login) #content .form-row > div:has(> input[type="radio"]:first-child) {
+body:not(.login) #content div.form-row > .flex-container:has(> input[type="checkbox"]:first-child),
+body:not(.login) #content div.form-row > .flex-container:has(> input[type="radio"]:first-child),
+body:not(.login) #content div.form-row > div > .flex-container:has(> input[type="checkbox"]:first-child),
+body:not(.login) #content div.form-row > div > .flex-container:has(> input[type="radio"]:first-child),
+body:not(.login) #content div.form-row > div:has(> input[type="checkbox"]:first-child),
+body:not(.login) #content div.form-row > div:has(> input[type="radio"]:first-child) {
   grid-column: 2;
   grid-row: 1;
   display: flex;
@@ -301,20 +293,20 @@ body:not(.login) #content .form-row > div:has(> input[type="radio"]:first-child)
    5. CONTROL VISUALS — INPUT / SELECT / TEXTAREA / READONLY
    -------------------------------------------------------------------------- */
 
-body:not(.login) #content .form-row input[type="text"],
-body:not(.login) #content .form-row input[type="password"],
-body:not(.login) #content .form-row input[type="email"],
-body:not(.login) #content .form-row input[type="url"],
-body:not(.login) #content .form-row input[type="number"],
-body:not(.login) #content .form-row input[type="search"],
-body:not(.login) #content .form-row input[type="tel"],
-body:not(.login) #content .form-row input[type="date"],
-body:not(.login) #content .form-row input[type="time"],
-body:not(.login) #content .form-row input[type="datetime-local"],
-body:not(.login) #content .form-row input[type="month"],
-body:not(.login) #content .form-row input[type="week"],
-body:not(.login) #content .form-row select,
-body:not(.login) #content .form-row textarea {
+body:not(.login) #content div.form-row input[type="text"],
+body:not(.login) #content div.form-row input[type="password"],
+body:not(.login) #content div.form-row input[type="email"],
+body:not(.login) #content div.form-row input[type="url"],
+body:not(.login) #content div.form-row input[type="number"],
+body:not(.login) #content div.form-row input[type="search"],
+body:not(.login) #content div.form-row input[type="tel"],
+body:not(.login) #content div.form-row input[type="date"],
+body:not(.login) #content div.form-row input[type="time"],
+body:not(.login) #content div.form-row input[type="datetime-local"],
+body:not(.login) #content div.form-row input[type="month"],
+body:not(.login) #content div.form-row input[type="week"],
+body:not(.login) #content div.form-row select,
+body:not(.login) #content div.form-row textarea {
   display: block;
   inline-size: 100%;
   max-inline-size: min(var(--ara-form-control-max-width), 100%);
@@ -338,14 +330,13 @@ body:not(.login) #content .form-row textarea {
     box-shadow 140ms ease;
 }
 
-/* Inside wrapper, input fills wrapper width (already constrained by wrapper) */
-body:not(.login) #content .form-row > div:not(.flex-container):not(.fieldBox) > :is(input, select, textarea),
-body:not(.login) #content .form-row .flex-container > div > :is(input, select, textarea) {
+body:not(.login) #content div.form-row > div:not(.flex-container):not(.fieldBox) > :is(input, select, textarea),
+body:not(.login) #content div.form-row .flex-container > div > :is(input, select, textarea) {
   inline-size: 100%;
   max-inline-size: 100%;
 }
 
-body:not(.login) #content .form-row textarea {
+body:not(.login) #content div.form-row textarea {
   block-size: auto;
   min-block-size: 6rem;
   padding-block: 0.55rem;
@@ -354,27 +345,25 @@ body:not(.login) #content .form-row textarea {
   max-inline-size: min(34rem, 100%);
 }
 
-/* Field-specific width hints */
-body:not(.login) #content .form-row input.vDateField,
-body:not(.login) #content .form-row input.vDateTimeField {
+body:not(.login) #content div.form-row input.vDateField,
+body:not(.login) #content div.form-row input.vDateTimeField {
   inline-size: 9rem;
   max-inline-size: 9.5rem;
 }
 
-body:not(.login) #content .form-row input.vIntegerField,
-body:not(.login) #content .form-row input.vSmallTextField,
-body:not(.login) #content .form-row input.vTimeField {
+body:not(.login) #content div.form-row input.vIntegerField,
+body:not(.login) #content div.form-row input.vSmallTextField,
+body:not(.login) #content div.form-row input.vTimeField {
   inline-size: 9.5rem;
   max-inline-size: 10.5rem;
 }
 
-body:not(.login) #content .form-row input.vURLField,
-body:not(.login) #content .form-row input.vEmailField {
+body:not(.login) #content div.form-row input.vURLField,
+body:not(.login) #content div.form-row input.vEmailField {
   max-inline-size: min(26rem, 100%);
 }
 
-/* Select custom arrow, logical mirrored in RTL */
-body:not(.login) #content .form-row select {
+body:not(.login) #content div.form-row select {
   padding-inline-end: 2rem;
   appearance: none;
   -webkit-appearance: none;
@@ -388,27 +377,27 @@ body:not(.login) #content .form-row select {
     calc(100% - 0.74rem) center;
 }
 
-[dir="rtl"] body:not(.login) #content .form-row select {
+[dir="rtl"] body:not(.login) #content div.form-row select {
   background-position:
     0.9rem center,
     0.74rem center;
 }
 
-body:not(.login) #content .form-row select[multiple],
-body:not(.login) #content .form-row select[size]:not([size="1"]) {
+body:not(.login) #content div.form-row select[multiple],
+body:not(.login) #content div.form-row select[size]:not([size="1"]) {
   block-size: auto;
   min-block-size: 6.5rem;
   padding: 0.4rem 0.5rem;
   background-image: none;
 }
 
-body:not(.login) #content .form-row select option {
+body:not(.login) #content div.form-row select option {
   color: var(--ara-text);
   background: var(--ara-surface);
 }
 
-body:not(.login) #content .form-row .readonly,
-body:not(.login) #content .form-row p.readonly {
+body:not(.login) #content div.form-row .readonly,
+body:not(.login) #content div.form-row p.readonly {
   display: block;
   inline-size: 100%;
   max-inline-size: min(var(--ara-form-control-max-width), 100%);
@@ -422,27 +411,86 @@ body:not(.login) #content .form-row p.readonly {
   line-height: 1.4;
 }
 
-/* Related FK/M2M select wrapper (widget links untouched) */
-body:not(.login) #content .form-row .related-widget-wrapper {
+/* Related FK/M2M wrapper — constrained unless it contains .selector */
+body:not(.login) #content div.form-row .related-widget-wrapper {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
   inline-size: 100%;
-  max-inline-size: min(26rem, 100%);
+  max-inline-size: min(var(--ara-form-control-max-width), 100%);
   min-inline-size: 0;
 }
 
-body:not(.login) #content .form-row .related-widget-wrapper select {
+body:not(.login) #content div.form-row .related-widget-wrapper select:not([multiple]) {
   flex: 1 1 12rem;
   inline-size: auto;
   max-inline-size: 100%;
 }
 
+/* Related widget link buttons (+ / edit) */
+body:not(.login) #content div.form-row .related-widget-wrapper-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  margin-block-start: 0.15rem;
+  padding: 0;
+  color: var(--ara-primary-soft-fg);
+  background: var(--ara-primary-soft);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
+  text-decoration: none;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+body:not(.login) #content div.form-row .related-widget-wrapper-link:hover {
+  color: var(--ara-primary-fg);
+  background: var(--ara-primary);
+  border-color: var(--ara-primary);
+}
+
+body:not(.login) #content div.form-row .related-widget-wrapper-link:focus-visible {
+  outline: none;
+  box-shadow: var(--ara-form-focus-ring);
+}
+
+body:not(.login) #content div.form-row .related-widget-wrapper-link img,
+body:not(.login) #content div.form-row .related-widget-wrapper-link svg {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  max-inline-size: 0.95rem;
+  max-block-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Checkbox/Radio */
+body:not(.login) #content div.form-row input[type="checkbox"],
+body:not(.login) #content div.form-row input[type="radio"] {
+  flex: 0 0 auto;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  margin: 0;
+  accent-color: var(--ara-primary);
+  cursor: pointer;
+}
+
+body:not(.login) #content div.form-row input[type="checkbox"]:focus-visible,
+body:not(.login) #content div.form-row input[type="radio"]:focus-visible {
+  outline: 2px solid var(--ara-primary);
+  outline-offset: 3px;
+}
+
 /* Radio / checkbox groups */
-body:not(.login) #content .form-row .radiolist,
-body:not(.login) #content .form-row .checkboxlist {
+body:not(.login) #content div.form-row .radiolist,
+body:not(.login) #content div.form-row .checkboxlist {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -452,38 +500,22 @@ body:not(.login) #content .form-row .checkboxlist {
   padding-block-start: 0.15rem;
 }
 
-body:not(.login) #content .form-row .radiolist > div,
-body:not(.login) #content .form-row .checkboxlist > div {
+body:not(.login) #content div.form-row .radiolist > div,
+body:not(.login) #content div.form-row .checkboxlist > div {
   display: flex;
   align-items: center;
   gap: 0.45rem;
   min-inline-size: 0;
 }
 
-body:not(.login) #content .form-row .radiolist input,
-body:not(.login) #content .form-row .checkboxlist input {
+body:not(.login) #content div.form-row .radiolist input,
+body:not(.login) #content div.form-row .checkboxlist input {
   margin: 0;
   flex: 0 0 auto;
-}
-
-body:not(.login) #content .form-row input[type="checkbox"],
-body:not(.login) #content .form-row input[type="radio"] {
-  flex: 0 0 auto;
-  inline-size: 1.05rem;
-  block-size: 1.05rem;
-  margin: 0;
-  accent-color: var(--ara-primary);
-  cursor: pointer;
-}
-
-body:not(.login) #content .form-row input[type="checkbox"]:focus-visible,
-body:not(.login) #content .form-row input[type="radio"]:focus-visible {
-  outline: 2px solid var(--ara-primary);
-  outline-offset: 3px;
 }
 
 /* File input */
-body:not(.login) #content .form-row input[type="file"] {
+body:not(.login) #content div.form-row input[type="file"] {
   inline-size: 100%;
   max-inline-size: min(var(--ara-form-control-max-width), 100%);
   min-block-size: var(--ara-form-control-height);
@@ -496,7 +528,7 @@ body:not(.login) #content .form-row input[type="file"] {
   font-size: 0.82rem;
 }
 
-body:not(.login) #content .form-row input[type="file"]::file-selector-button {
+body:not(.login) #content div.form-row input[type="file"]::file-selector-button {
   min-block-size: 1.85rem;
   margin-inline-end: 0.55rem;
   padding: 0.25rem 0.7rem;
@@ -510,29 +542,313 @@ body:not(.login) #content .form-row input[type="file"]::file-selector-button {
 }
 
 /* --------------------------------------------------------------------------
-   6. HOVER / FOCUS / GOLDEN SWEEP / DISABLED / AUTOFILL
+   6. .selector (filter_horizontal / filter_vertical) — CSS GRID, full width
+      Two equal columns with explicit minmax(14rem, 1fr), compact square
+      chooser buttons with CSS arrows (no wrapped Django aria text).
+      NO display:flex on .selector (was conflicting with grid).
    -------------------------------------------------------------------------- */
 
-body:not(.login) #content .form-row input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):hover,
-body:not(.login) #content .form-row select:hover,
-body:not(.login) #content .form-row textarea:hover {
-  border-color: var(--ara-text-quiet);
+/* Row containing selector: 2-col grid same as other rows */
+body:not(.login) #content div.form-row:has(.selector) {
+  grid-template-columns: var(--ara-form-label-width) minmax(0, 1fr);
 }
 
-body:not(.login) #content .form-row input:focus,
-body:not(.login) #content .form-row select:focus,
-body:not(.login) #content .form-row textarea:focus,
-body:not(.login) #content .form-row input:focus-visible,
-body:not(.login) #content .form-row select:focus-visible,
-body:not(.login) #content .form-row textarea:focus-visible {
+/* Flatten wrappers between form-row and related-widget-wrapper */
+body:not(.login) #content div.form-row:has(.selector) > div,
+body:not(.login) #content div.form-row:has(.selector) > div > div,
+body:not(.login) #content div.form-row:has(.selector) > div > div > div,
+body:not(.login) #content div.form-row:has(.selector) .flex-container {
+  display: contents;
+}
+
+/* .related-widget-wrapper: grid [selector | + button], fills column 2 */
+body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.1rem;
+  gap: 0.5rem;
+  align-items: start;
+  inline-size: 100%;
+  max-inline-size: none;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+/* .selector: 3-column grid (available | chooser | chosen), wide columns */
+body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper .selector {
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) 2.4rem minmax(14rem, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+  inline-size: 100%;
+  max-inline-size: none;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+/* Available and Chosen fill their grid cells */
+body:not(.login) #content div.form-row:has(.selector) .selector-available,
+body:not(.login) #content div.form-row:has(.selector) .selector-chosen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  inline-size: 100%;
+  max-inline-size: none;
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector-available h2,
+body:not(.login) #content div.form-row:has(.selector) .selector-chosen h2 {
+  margin: 0;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+  color: var(--ara-text-quiet);
+  background: var(--ara-surface-alt);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
+}
+
+/* Filter row */
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-filter label {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  inline-size: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-filter label img {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  opacity: 0.7;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-filter input {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2rem;
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  color: var(--ara-text);
+  background: var(--ara-form-control-bg);
+  border: 1px solid var(--ara-form-control-border);
+  border-radius: var(--ara-radius-sm);
+  font-family: var(--ara-font);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-filter input:focus {
   outline: none;
   border-color: var(--ara-primary);
   box-shadow: var(--ara-form-focus-ring);
 }
 
-/* Saffron light sweep on focus (kept) */
-body:not(.login) #content .form-row input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):focus,
-body:not(.login) #content .form-row textarea:focus {
+/* Multi-select fills its column, stays readable */
+body:not(.login) #content div.form-row:has(.selector) .selector select[multiple] {
+  inline-size: 100%;
+  max-inline-size: none;
+  min-inline-size: 0;
+  block-size: 14rem;
+  min-block-size: 14rem;
+  padding: 0.35rem 0.45rem;
+  color: var(--ara-text);
+  background-color: var(--ara-form-control-bg);
+  border: 1px solid var(--ara-form-control-border);
+  border-radius: var(--ara-radius-sm);
+  font-family: var(--ara-font);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector select[multiple]:focus {
+  outline: none;
+  border-color: var(--ara-primary);
+  box-shadow: var(--ara-form-focus-ring);
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector select[multiple] option {
+  padding: 0.2rem 0.35rem;
+  color: var(--ara-text);
+  background: var(--ara-surface);
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector select[multiple] option:checked {
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+}
+
+/* Chooser column: compact square arrow buttons */
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  inline-size: 2.4rem;
+  min-inline-size: 2.4rem;
+  max-inline-size: 2.4rem;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser li {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ara-text);
+  background: var(--ara-surface-alt);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
+  font-size: 0;
+  line-height: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a img,
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a svg {
+  display: none;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a:hover {
+  color: var(--ara-primary);
+  background: var(--ara-primary-soft);
+  border-color: var(--ara-primary);
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a:focus-visible {
+  outline: none;
+  box-shadow: var(--ara-form-focus-ring);
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a::before {
+  content: "→";
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a.selector-remove::before,
+body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser li:last-child a::before {
+  content: "←";
+}
+
+[dir="rtl"] body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a::before {
+  content: "←";
+}
+
+[dir="rtl"] body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser a.selector-remove::before,
+[dir="rtl"] body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser li:last-child a::before {
+  content: "→";
+}
+
+/* Choose all / clear all links */
+body:not(.login) #content div.form-row:has(.selector) .selector-chooseall,
+body:not(.login) #content div.form-row:has(.selector) .selector-clearall {
+  color: var(--ara-link);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .selector-chooseall:hover,
+body:not(.login) #content div.form-row:has(.selector) .selector-clearall:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Related + / edit link */
+body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper-link {
+  grid-column: 2;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  padding: 0;
+  color: var(--ara-primary-soft-fg);
+  background: var(--ara-primary-soft);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
+  text-decoration: none;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper-link:hover {
+  color: var(--ara-primary-fg);
+  background: var(--ara-primary);
+  border-color: var(--ara-primary);
+}
+
+body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper-link:focus-visible {
+  outline: none;
+  box-shadow: var(--ara-form-focus-ring);
+}
+
+/* --------------------------------------------------------------------------
+   7. HOVER / FOCUS / GOLDEN SWEEP / DISABLED / AUTOFILL
+   -------------------------------------------------------------------------- */
+
+body:not(.login) #content div.form-row input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):hover,
+body:not(.login) #content div.form-row select:hover,
+body:not(.login) #content div.form-row textarea:hover {
+  border-color: var(--ara-text-quiet);
+}
+
+body:not(.login) #content div.form-row input:focus,
+body:not(.login) #content div.form-row select:focus,
+body:not(.login) #content div.form-row textarea:focus,
+body:not(.login) #content div.form-row input:focus-visible,
+body:not(.login) #content div.form-row select:focus-visible,
+body:not(.login) #content div.form-row textarea:focus-visible {
+  outline: none;
+  border-color: var(--ara-primary);
+  box-shadow: var(--ara-form-focus-ring);
+}
+
+/* Saffron light sweep on focus */
+body:not(.login) #content div.form-row input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):focus,
+body:not(.login) #content div.form-row textarea:focus {
   background-image: linear-gradient(
     112deg,
     transparent 42%,
@@ -545,7 +861,7 @@ body:not(.login) #content .form-row textarea:focus {
   animation: ara-form-gold-sweep 1s ease-out 1;
 }
 
-body:not(.login) #content .form-row select:focus {
+body:not(.login) #content div.form-row select:focus {
   background-image:
     linear-gradient(
       112deg,
@@ -564,7 +880,7 @@ body:not(.login) #content .form-row select:focus {
   animation: ara-form-gold-sweep-select-ltr 1s ease-out 1;
 }
 
-[dir="rtl"] body:not(.login) #content .form-row select:focus {
+[dir="rtl"] body:not(.login) #content div.form-row select:focus {
   background-position:
     -80% center,
     0.9rem center,
@@ -607,9 +923,9 @@ body:not(.login) #content .form-row select:focus {
   }
 }
 
-body:not(.login) #content .form-row input:disabled,
-body:not(.login) #content .form-row select:disabled,
-body:not(.login) #content .form-row textarea:disabled {
+body:not(.login) #content div.form-row input:disabled,
+body:not(.login) #content div.form-row select:disabled,
+body:not(.login) #content div.form-row textarea:disabled {
   color: var(--ara-text-quiet);
   background: var(--ara-form-disabled-bg);
   border-color: var(--ara-hairline);
@@ -617,37 +933,36 @@ body:not(.login) #content .form-row textarea:disabled {
   opacity: 0.82;
 }
 
-body:not(.login) #content .form-row input[readonly],
-body:not(.login) #content .form-row textarea[readonly] {
+body:not(.login) #content div.form-row input[readonly],
+body:not(.login) #content div.form-row textarea[readonly] {
   background: var(--ara-surface-alt);
   cursor: default;
 }
 
-body:not(.login) #content .form-row input::placeholder,
-body:not(.login) #content .form-row textarea::placeholder {
+body:not(.login) #content div.form-row input::placeholder,
+body:not(.login) #content div.form-row textarea::placeholder {
   color: var(--ara-text-quiet);
   opacity: 0.85;
 }
 
-/* Chrome autofill harmony in dark/light */
-body:not(.login) #content .form-row input:-webkit-autofill,
-body:not(.login) #content .form-row input:-webkit-autofill:hover,
-body:not(.login) #content .form-row input:-webkit-autofill:focus {
+body:not(.login) #content div.form-row input:-webkit-autofill,
+body:not(.login) #content div.form-row input:-webkit-autofill:hover,
+body:not(.login) #content div.form-row input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--ara-text);
   box-shadow: 0 0 0 1000px var(--ara-form-control-bg) inset;
   transition: background-color 5000s ease-in-out 0s;
 }
 
 /* --------------------------------------------------------------------------
-   7. HELP TEXT & VALIDATION ERRORS
+   8. HELP TEXT & VALIDATION ERRORS
    -------------------------------------------------------------------------- */
 
-body:not(.login) #content .form-row > .help,
-body:not(.login) #content .form-row > .helptext,
-body:not(.login) #content .form-row .flex-container > .help,
-body:not(.login) #content .form-row .flex-container > .helptext,
-body:not(.login) #content .form-row > div > .flex-container > .help,
-body:not(.login) #content .form-row > div > .flex-container > .helptext {
+body:not(.login) #content div.form-row > .help,
+body:not(.login) #content div.form-row > .helptext,
+body:not(.login) #content div.form-row .flex-container > .help,
+body:not(.login) #content div.form-row .flex-container > .helptext,
+body:not(.login) #content div.form-row > div > .flex-container > .help,
+body:not(.login) #content div.form-row > div > .flex-container > .helptext {
   grid-column: 2;
   grid-row: 2;
   display: block;
@@ -661,12 +976,12 @@ body:not(.login) #content .form-row > div > .flex-container > .helptext {
   line-height: 1.45;
 }
 
-body:not(.login) #content .form-row > ul.errorlist,
-body:not(.login) #content .form-row > .errorlist,
-body:not(.login) #content .form-row .flex-container > ul.errorlist,
-body:not(.login) #content .form-row .flex-container > .errorlist,
-body:not(.login) #content .form-row > div > .flex-container > ul.errorlist,
-body:not(.login) #content .form-row > div > .flex-container > .errorlist {
+body:not(.login) #content div.form-row > ul.errorlist,
+body:not(.login) #content div.form-row > .errorlist,
+body:not(.login) #content div.form-row .flex-container > ul.errorlist,
+body:not(.login) #content div.form-row .flex-container > .errorlist,
+body:not(.login) #content div.form-row > div > .flex-container > ul.errorlist,
+body:not(.login) #content div.form-row > div > .flex-container > .errorlist {
   grid-column: 2;
   grid-row: 3;
   display: block;
@@ -684,41 +999,40 @@ body:not(.login) #content .form-row > div > .flex-container > .errorlist {
   list-style: none;
 }
 
-/* Help links */
-body:not(.login) #content .form-row .help a,
-body:not(.login) #content .form-row .helptext a {
+body:not(.login) #content div.form-row .help a,
+body:not(.login) #content div.form-row .helptext a {
   color: var(--ara-link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
 
-body:not(.login) #content .form-row .help a:hover,
-body:not(.login) #content .form-row .helptext a:hover {
+body:not(.login) #content div.form-row .help a:hover,
+body:not(.login) #content div.form-row .helptext a:hover {
   text-decoration: underline;
 }
 
 /* Error state */
-body:not(.login) #content .form-row.error input:not([type="checkbox"]):not([type="radio"]),
-body:not(.login) #content .form-row.errors input:not([type="checkbox"]):not([type="radio"]),
-body:not(.login) #content .form-row:has(.errorlist) input:not([type="checkbox"]):not([type="radio"]),
-body:not(.login) #content .form-row.error select,
-body:not(.login) #content .form-row.errors select,
-body:not(.login) #content .form-row:has(.errorlist) select,
-body:not(.login) #content .form-row.error textarea,
-body:not(.login) #content .form-row.errors textarea,
-body:not(.login) #content .form-row:has(.errorlist) textarea {
+body:not(.login) #content div.form-row.error input:not([type="checkbox"]):not([type="radio"]),
+body:not(.login) #content div.form-row.errors input:not([type="checkbox"]):not([type="radio"]),
+body:not(.login) #content div.form-row:has(.errorlist) input:not([type="checkbox"]):not([type="radio"]),
+body:not(.login) #content div.form-row.error select,
+body:not(.login) #content div.form-row.errors select,
+body:not(.login) #content div.form-row:has(.errorlist) select,
+body:not(.login) #content div.form-row.error textarea,
+body:not(.login) #content div.form-row.errors textarea,
+body:not(.login) #content div.form-row:has(.errorlist) textarea {
   border-color: var(--ara-danger);
 }
 
-body:not(.login) #content .form-row.error input:focus,
-body:not(.login) #content .form-row.errors input:focus,
-body:not(.login) #content .form-row:has(.errorlist) input:focus,
-body:not(.login) #content .form-row.error select:focus,
-body:not(.login) #content .form-row.errors select:focus,
-body:not(.login) #content .form-row:has(.errorlist) select:focus,
-body:not(.login) #content .form-row.error textarea:focus,
-body:not(.login) #content .form-row.errors textarea:focus,
-body:not(.login) #content .form-row:has(.errorlist) textarea:focus {
+body:not(.login) #content div.form-row.error input:focus,
+body:not(.login) #content div.form-row.errors input:focus,
+body:not(.login) #content div.form-row:has(.errorlist) input:focus,
+body:not(.login) #content div.form-row.error select:focus,
+body:not(.login) #content div.form-row.errors select:focus,
+body:not(.login) #content div.form-row:has(.errorlist) select:focus,
+body:not(.login) #content div.form-row.error textarea:focus,
+body:not(.login) #content div.form-row.errors textarea:focus,
+body:not(.login) #content div.form-row:has(.errorlist) textarea:focus {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ara-danger) 32%, transparent);
 }
 
@@ -741,7 +1055,7 @@ body:not(.login) #content-main > ul.errorlist.nonfield {
 }
 
 /* --------------------------------------------------------------------------
-   8. INLINE GROUPS (TABULAR & STACKED)
+   9. INLINE GROUPS (TABULAR & STACKED)
    -------------------------------------------------------------------------- */
 
 body:not(.login) #content .inline-group {
@@ -805,7 +1119,6 @@ body:not(.login) #content .inline-group .tabular td.delete {
   text-align: center;
 }
 
-/* Controls directly inside tabular <td> */
 body:not(.login) #content .inline-group .tabular input[type="text"],
 body:not(.login) #content .inline-group .tabular input[type="password"],
 body:not(.login) #content .inline-group .tabular input[type="email"],
@@ -852,7 +1165,6 @@ body:not(.login) #content .inline-group .tabular input[type="radio"] {
   accent-color: var(--ara-primary);
 }
 
-/* Stacked inline layout */
 body:not(.login) #content .inline-group .stacked .form-row {
   padding: 0.55rem 0.25rem;
 }
@@ -875,7 +1187,188 @@ body:not(.login) #content .inline-group .add-row a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   9. RESPONSIVE — MOBILE SINGLE COLUMN (EXPLICIT ROWS)
+   10. PHASE 2 — SUBMIT ROW & DELETE CONFIRMATION
+   -------------------------------------------------------------------------- */
+
+body:not(.login) #content .submit-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-block: 0.85rem 0;
+  margin-inline: 0;
+  padding: 0.65rem 0.8rem;
+  background: var(--ara-surface);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-form-card-radius);
+  box-shadow: none;
+}
+
+body:not(.login) #content .submit-row .deletelink-box {
+  order: 0;
+  margin: 0;
+  margin-inline-end: auto;
+}
+
+body:not(.login) #content .submit-row input[type="submit"],
+body:not(.login) #content .submit-row button,
+body:not(.login) #content .submit-row a,
+body:not(.login) #content .submit-row .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.2rem;
+  margin: 0;
+  padding: 0 0.8rem;
+  color: var(--ara-text);
+  background: var(--ara-surface-alt);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
+  font-family: var(--ara-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+body:not(.login) #content .submit-row input[type="submit"]:hover,
+body:not(.login) #content .submit-row button:hover,
+body:not(.login) #content .submit-row a:hover,
+body:not(.login) #content .submit-row .button:hover {
+  color: var(--ara-primary-soft-fg);
+  background: var(--ara-primary-soft);
+  border-color: var(--ara-primary);
+}
+
+body:not(.login) #content .submit-row input[type="submit"]:focus-visible,
+body:not(.login) #content .submit-row button:focus-visible,
+body:not(.login) #content .submit-row a:focus-visible,
+body:not(.login) #content .submit-row .button:focus-visible {
+  outline: none;
+  box-shadow: var(--ara-form-focus-ring);
+}
+
+body:not(.login) #content .submit-row input[type="submit"][name="_addanother"] {
+  order: 1;
+  color: var(--ara-text);
+  background: var(--ara-surface-alt);
+  border-color: var(--ara-border);
+}
+
+body:not(.login) #content .submit-row input[type="submit"][name="_continue"] {
+  order: 2;
+  color: var(--ara-text);
+  background: var(--ara-surface-alt);
+  border-color: var(--ara-border);
+}
+
+body:not(.login) #content .submit-row input[type="submit"].default,
+body:not(.login) #content .submit-row input[type="submit"][name="_save"],
+body:not(.login) #content .submit-row input.default {
+  order: 3;
+  color: var(--ara-primary-fg);
+  background: var(--ara-primary);
+  border-color: var(--ara-primary);
+  font-weight: 700;
+}
+
+body:not(.login) #content .submit-row input[type="submit"].default:hover,
+body:not(.login) #content .submit-row input[type="submit"][name="_save"]:hover,
+body:not(.login) #content .submit-row input.default:hover {
+  color: var(--ara-primary-fg);
+  background: var(--ara-primary);
+  border-color: var(--ara-primary);
+  filter: brightness(1.06);
+}
+
+body:not(.login) #content .submit-row a.deletelink,
+body:not(.login) #content .submit-row .deletelink {
+  order: 0;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  color: var(--ara-danger);
+  background: transparent;
+  border: 1px solid var(--ara-danger);
+  border-radius: var(--ara-radius-sm);
+  font-weight: 600;
+}
+
+body:not(.login) #content .submit-row .deletelink-box .deletelink {
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+}
+
+body:not(.login) #content .submit-row a.deletelink:hover,
+body:not(.login) #content .submit-row .deletelink:hover {
+  color: var(--ara-danger);
+  background: var(--ara-danger-soft);
+  border-color: var(--ara-danger);
+}
+
+/* Global delete link override from base.css */
+body:not(.login) a.deletelink,
+body:not(.login) a.deletelink:link,
+body:not(.login) a.deletelink:visited,
+body:not(.login) a.deletelink:hover,
+body:not(.login) a.deletelink:focus {
+  color: var(--ara-danger);
+}
+
+/* Delete confirmation page */
+body:not(.login).delete-confirmation #content {
+  max-inline-size: 52rem;
+}
+
+body:not(.login).delete-confirmation #content > h1 {
+  margin-block-end: 0.35rem;
+  font-size: 1.3rem;
+}
+
+body:not(.login).delete-confirmation #content > p,
+body:not(.login).delete-confirmation #content > ul {
+  max-inline-size: 46rem;
+  color: var(--ara-text);
+}
+
+body:not(.login).delete-confirmation #content .submit-row {
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+body:not(.login).delete-confirmation #content .submit-row input[type="submit"],
+body:not(.login).delete-confirmation #content .submit-row input.default {
+  color: var(--ara-danger-fg, var(--ara-primary-fg));
+  background: var(--ara-danger);
+  border-color: var(--ara-danger);
+}
+
+body:not(.login).delete-confirmation #content .submit-row input[type="submit"]:hover,
+body:not(.login).delete-confirmation #content .submit-row input.default:hover {
+  color: var(--ara-danger-fg, var(--ara-primary-fg));
+  background: var(--ara-danger);
+  border-color: var(--ara-danger);
+  filter: brightness(1.05);
+}
+
+body:not(.login).delete-confirmation #content .submit-row a,
+body:not(.login).delete-confirmation #content .submit-row .cancel-link {
+  color: var(--ara-text);
+  background: var(--ara-surface-alt);
+  border-color: var(--ara-border);
+}
+
+/* --------------------------------------------------------------------------
+   11. RESPONSIVE
    -------------------------------------------------------------------------- */
 
 @media (max-width: 900px) {
@@ -886,34 +1379,34 @@ body:not(.login) #content .inline-group .add-row a:hover {
 }
 
 @media (max-width: 768px) {
-  body:not(.login) #content .form-row {
+  body:not(.login) #content div.form-row {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0.3rem;
     padding: 0.62rem 0.72rem;
   }
 
-  body:not(.login) #content .form-row:has(> .fieldBox) {
+  body:not(.login) #content div.form-row:has(> .fieldBox) {
     flex-direction: column;
   }
 
-  body:not(.login) #content .form-row > .fieldBox {
+  body:not(.login) #content div.form-row > .fieldBox {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  body:not(.login) #content .form-row > label:not(:has(> input)):not(input + label),
-  body:not(.login) #content .form-row .flex-container > label:not(:has(> input)):not(input + label),
-  body:not(.login) #content .form-row > div > .flex-container > label:not(:has(> input)):not(input + label),
-  body:not(.login) #content .form-row > .fieldBox > label:not(:has(> input)):not(input + label) {
+  body:not(.login) #content div.form-row > label:not(:has(> input)):not(input + label),
+  body:not(.login) #content div.form-row .flex-container > label:not(:has(> input)):not(input + label),
+  body:not(.login) #content div.form-row > div > .flex-container > label:not(:has(> input)):not(input + label),
+  body:not(.login) #content div.form-row > .fieldBox > label:not(:has(> input)):not(input + label) {
     grid-column: 1;
     grid-row: 1;
     inline-size: 100%;
     padding-block: 0;
   }
 
-  body:not(.login) #content .form-row > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
-  body:not(.login) #content .form-row .flex-container > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
-  body:not(.login) #content .form-row > div > .flex-container > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
-  body:not(.login) #content .form-row > .fieldBox > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly) {
+  body:not(.login) #content div.form-row > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
+  body:not(.login) #content div.form-row .flex-container > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
+  body:not(.login) #content div.form-row > div > .flex-container > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly),
+  body:not(.login) #content div.form-row > .fieldBox > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), select, textarea, .related-widget-wrapper, .radiolist, .checkboxlist, .readonly) {
     grid-column: 1;
     grid-row: 2;
     inline-size: 100%;
@@ -921,57 +1414,57 @@ body:not(.login) #content .inline-group .add-row a:hover {
     min-inline-size: 0;
   }
 
-  body:not(.login) #content .form-row > div:not(.flex-container):not(.fieldBox):not(.help):not(.helptext):not(.errorlist):not(.related-widget-wrapper):not(.radiolist):not(.checkboxlist):not(.readonly):not(:has(> .flex-container)),
-  body:not(.login) #content .form-row .flex-container > div:not(.help):not(.helptext):not(.errorlist):not(.related-widget-wrapper):not(.radiolist):not(.checkboxlist):not(.readonly) {
+  body:not(.login) #content div.form-row > div:not(.flex-container):not(.fieldBox):not(.help):not(.helptext):not(.errorlist):not(.related-widget-wrapper):not(.radiolist):not(.checkboxlist):not(.readonly):not(:has(> .flex-container)),
+  body:not(.login) #content div.form-row .flex-container > div:not(.help):not(.helptext):not(.errorlist):not(.related-widget-wrapper):not(.radiolist):not(.checkboxlist):not(.readonly) {
     grid-column: 1;
     grid-row: 2;
     max-inline-size: 100%;
   }
 
-  body:not(.login) #content .form-row > .flex-container:has(> input[type="checkbox"]:first-child),
-  body:not(.login) #content .form-row > .flex-container:has(> input[type="radio"]:first-child),
-  body:not(.login) #content .form-row > div > .flex-container:has(> input[type="checkbox"]:first-child),
-  body:not(.login) #content .form-row > div > .flex-container:has(> input[type="radio"]:first-child),
-  body:not(.login) #content .form-row > div:has(> input[type="checkbox"]:first-child),
-  body:not(.login) #content .form-row > div:has(> input[type="radio"]:first-child) {
+  body:not(.login) #content div.form-row > .flex-container:has(> input[type="checkbox"]:first-child),
+  body:not(.login) #content div.form-row > .flex-container:has(> input[type="radio"]:first-child),
+  body:not(.login) #content div.form-row > div > .flex-container:has(> input[type="checkbox"]:first-child),
+  body:not(.login) #content div.form-row > div > .flex-container:has(> input[type="radio"]:first-child),
+  body:not(.login) #content div.form-row > div:has(> input[type="checkbox"]:first-child),
+  body:not(.login) #content div.form-row > div:has(> input[type="radio"]:first-child) {
     grid-column: 1;
     grid-row: 2;
   }
 
-  body:not(.login) #content .form-row > .help,
-  body:not(.login) #content .form-row > .helptext,
-  body:not(.login) #content .form-row .flex-container > .help,
-  body:not(.login) #content .form-row .flex-container > .helptext,
-  body:not(.login) #content .form-row > div > .flex-container > .help,
-  body:not(.login) #content .form-row > div > .flex-container > .helptext {
+  body:not(.login) #content div.form-row > .help,
+  body:not(.login) #content div.form-row > .helptext,
+  body:not(.login) #content div.form-row .flex-container > .help,
+  body:not(.login) #content div.form-row .flex-container > .helptext,
+  body:not(.login) #content div.form-row > div > .flex-container > .help,
+  body:not(.login) #content div.form-row > div > .flex-container > .helptext {
     grid-column: 1;
     grid-row: 3;
     max-inline-size: 100%;
   }
 
-  body:not(.login) #content .form-row > ul.errorlist,
-  body:not(.login) #content .form-row > .errorlist,
-  body:not(.login) #content .form-row .flex-container > ul.errorlist,
-  body:not(.login) #content .form-row .flex-container > .errorlist,
-  body:not(.login) #content .form-row > div > .flex-container > ul.errorlist,
-  body:not(.login) #content .form-row > div > .flex-container > .errorlist {
+  body:not(.login) #content div.form-row > ul.errorlist,
+  body:not(.login) #content div.form-row > .errorlist,
+  body:not(.login) #content div.form-row .flex-container > ul.errorlist,
+  body:not(.login) #content div.form-row .flex-container > .errorlist,
+  body:not(.login) #content div.form-row > div > .flex-container > ul.errorlist,
+  body:not(.login) #content div.form-row > div > .flex-container > .errorlist {
     grid-column: 1;
     grid-row: 4;
     max-inline-size: 100%;
   }
 
-  body:not(.login) #content .form-row .related-widget-wrapper select {
+  body:not(.login) #content div.form-row .related-widget-wrapper select:not([multiple]) {
     flex: 1 1 auto;
     inline-size: auto;
   }
 
-  body:not(.login) #content .form-row input.vDateField,
-  body:not(.login) #content .form-row input.vDateTimeField,
-  body:not(.login) #content .form-row input.vIntegerField,
-  body:not(.login) #content .form-row input.vSmallTextField,
-  body:not(.login) #content .form-row input.vTimeField,
-  body:not(.login) #content .form-row input.vURLField,
-  body:not(.login) #content .form-row input.vEmailField {
+  body:not(.login) #content div.form-row input.vDateField,
+  body:not(.login) #content div.form-row input.vDateTimeField,
+  body:not(.login) #content div.form-row input.vIntegerField,
+  body:not(.login) #content div.form-row input.vSmallTextField,
+  body:not(.login) #content div.form-row input.vTimeField,
+  body:not(.login) #content div.form-row input.vURLField,
+  body:not(.login) #content div.form-row input.vEmailField {
     inline-size: 100%;
     max-inline-size: 100%;
   }
@@ -984,17 +1477,66 @@ body:not(.login) #content .inline-group .add-row a:hover {
   body:not(.login) #content .inline-group .tabular {
     min-inline-size: 34rem;
   }
+
+  /* Selector stacks on mobile: columns full width, chooser horizontal */
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper .selector {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:not(.login) #content div.form-row:has(.selector) .selector .selector-chooser {
+    flex-direction: row;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin-block: 0.25rem;
+  }
+
+  body:not(.login) #content div.form-row:has(.selector) .selector select[multiple] {
+    block-size: 11rem;
+    min-block-size: 11rem;
+  }
+
+  body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper-link {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  body:not(.login) #content .submit-row {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  body:not(.login) #content .submit-row input[type="submit"],
+  body:not(.login) #content .submit-row button,
+  body:not(.login) #content .submit-row a,
+  body:not(.login) #content .submit-row .button {
+    inline-size: 100%;
+  }
+
+  body:not(.login) #content .submit-row a.deletelink,
+  body:not(.login) #content .submit-row .deletelink,
+  body:not(.login) #content .submit-row .deletelink-box {
+    order: 9;
+    margin-inline-start: 0;
+    inline-size: 100%;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   10. REDUCED MOTION
+   12. REDUCED MOTION
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  body:not(.login) #content .form-row input,
-  body:not(.login) #content .form-row select,
-  body:not(.login) #content .form-row textarea,
-  body:not(.login) #content .form-row input[type="file"]::file-selector-button,
+  body:not(.login) #content div.form-row input,
+  body:not(.login) #content div.form-row select,
+  body:not(.login) #content div.form-row textarea,
+  body:not(.login) #content div.form-row input[type="file"]::file-selector-button,
   body:not(.login) #content details.module > summary,
   body:not(.login) #content details.module > summary::after {
     scroll-behavior: auto;
