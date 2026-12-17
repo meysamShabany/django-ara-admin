@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.2] - 2026-12-18
+
+- Fix: the title of the chosen column in the two-column selector was white on a light background and could not be read.
+
 ## [0.1.1] - 2026-12-18
 
 - Form widgets: date and time pickers, the buttons next to related fields, and the two-column selector, in light and dark mode.
