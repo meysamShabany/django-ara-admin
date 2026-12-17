@@ -1,3 +1,8 @@
+/* ============================================================
+   Ara Admin — Dark Theme
+   Dark theme values for all --ara-* variables
+   ============================================================ */
+
 [data-theme="dark"] {
   --ara-primary: #2EC4B6;
   --ara-primary-fg: #062B2E;
@@ -15,6 +20,7 @@
   --ara-text-quiet: #9DB5B8;
   --ara-link: #5FD6CF;
   --ara-danger: #F08A80;
+  --ara-danger-hover: #F4A39B;
   --ara-danger-soft: #3D1A18;
   --ara-danger-hover: #F4A39B;
   --ara-selected: #3A2F14;
@@ -38,6 +44,7 @@
     --ara-text-quiet: #9DB5B8;
     --ara-link: #5FD6CF;
     --ara-danger: #F08A80;
+    --ara-danger-hover: #F4A39B;
     --ara-danger-soft: #3D1A18;
     --ara-danger-hover: #F4A39B;
     --ara-selected: #3A2F14;

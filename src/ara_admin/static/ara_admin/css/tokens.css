@@ -1,0 +1,117 @@
+:root {
+    /* Primary colors */
+    --ara-primary: #0E7C7B;
+    --ara-primary-fg: #FFFFFF;
+    --ara-primary-soft: #E8F4F3;
+    --ara-primary-soft-fg: #0B5E5F;
+
+    /* Header و Frame */
+    --ara-frame: #0B3B45;
+    --ara-frame-fg: #FFFFFF;
+
+    /* Accent */
+    --ara-gold: #D9A441;
+
+    /* Backgrounds */
+    --ara-bg: #F3F7F7;
+    --ara-surface: #FFFFFF;
+    --ara-surface-alt: #FFFFFF;
+
+    /* Borders */
+    --ara-border: #D9E6E6;
+    --ara-hairline: #EEF4F4;
+
+    /* Text */
+    --ara-text: #13272C;
+    --ara-text-quiet: #54686C;
+    --ara-link: #0B6B70;
+
+    /* Status */
+    --ara-danger: #B42318;
+    --ara-danger-hover: #8F1D14;
+    --ara-danger-soft: #FDE8E6;
+
+    /* Selected row */
+    --ara-selected: #FFF8E8;
+
+    /* Non-color tokens */
+    --ara-radius: 12px;
+    --ara-radius-sm: 8px;
+    --ara-focus: 0 0 0 3px rgb(217 164 65 / 45%);
+    --ara-font: "Vazirmatn", system-ui, sans-serif;
+}
+
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+
+    /* General */
+    --accent: var(--ara-gold);
+    --body-bg: var(--ara-bg);
+    --body-fg: var(--ara-text);
+    --body-loud-color: var(--ara-text);
+    --body-medium-color: var(--ara-text-quiet);
+    --body-quiet-color: var(--ara-text-quiet);
+
+    /* Borders */
+    --border-color: var(--ara-border);
+    --hairline-color: var(--ara-hairline);
+
+    /* Breadcrumbs */
+    --breadcrumbs-bg: var(--ara-surface-alt);
+    --breadcrumbs-fg: var(--ara-text-quiet);
+    --breadcrumbs-link-fg: var(--ara-link);
+
+    /* Buttons */
+    --button-bg: var(--ara-primary);
+    --button-fg: var(--ara-primary-fg);
+    --button-hover-bg: var(--ara-primary-soft-fg);
+    --close-button-bg: var(--ara-danger);
+    --close-button-hover-bg: var(--ara-danger-hover);
+    --default-button-bg: var(--ara-primary);
+    --default-button-hover-bg: var(--ara-primary-soft-fg);
+    --delete-button-bg: var(--ara-danger);
+    --delete-button-hover-bg: var(--ara-danger-hover);
+
+    /* Backgrounds */
+    --darkened-bg: var(--ara-surface-alt);
+    --selected-bg: var(--ara-selected);
+    --selected-row: var(--ara-selected);
+
+    /* Text and links */
+    --error-fg: var(--ara-danger);
+    --link-fg: var(--ara-link);
+    --link-hover-color: var(--ara-primary);
+    --link-selected-fg: var(--ara-primary);
+
+    /* Header */
+    --header-bg: var(--ara-frame);
+    --header-branding-color: var(--ara-frame-fg);
+    --header-color: var(--ara-frame-fg);
+    --header-link-color: var(--ara-frame-fg);
+
+    /* Messages */
+    --message-debug-bg: var(--ara-surface-alt);
+    --message-debug-icon: var(--ara-text-quiet);
+    --message-error-bg: var(--ara-danger-soft);
+    --message-error-icon: var(--ara-danger);
+    --message-info-bg: var(--ara-primary-soft);
+    --message-info-icon: var(--ara-primary);
+    --message-success-bg: var(--ara-primary-soft);
+    --message-success-icon: var(--ara-primary);
+    --message-warning-bg: var(--ara-selected);
+    --message-warning-icon: var(--ara-gold);
+
+    /* Object tools */
+    --object-tools-bg: var(--ara-frame);
+    --object-tools-fg: var(--ara-frame-fg);
+    --object-tools-hover-bg: var(--ara-primary);
+
+    /* Primary and secondary */
+    --primary: var(--ara-primary);
+    --primary-fg: var(--ara-primary-fg);
+    --secondary: var(--ara-primary-soft);
+
+    /* Font */
+    --font-family-primary: var(--ara-font);
+}
