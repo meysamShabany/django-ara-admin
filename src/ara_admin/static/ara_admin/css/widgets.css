@@ -49,7 +49,12 @@
   color: var(--ara-text-quiet);
 }
 
-.selector-chosen-title {
+/* Django's widgets.css comes with the form media, after this file, and
+   paints the title and its label in the header link colour (white).
+   The extra .selector gives these rules the higher specificity they
+   need to win, so the title stays readable on the light background. */
+.selector .selector-chosen-title,
+.selector .selector-chosen-title label {
   background: var(--ara-primary-soft);
   color: var(--ara-primary-soft-fg);
 }
