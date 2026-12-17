@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.0] - 2026-12-17
+
+First release.
+
+- Light and dark colour tokens: turquoise and lapis palette for every admin page, in light, dark and automatic modes.
+- Change list: toolbar, search, bulk actions, results table, filters, date hierarchy and pagination.
+- Persian geometric images: shamseh, girih and tile.
+- Example project with a demo app and fixture data.
+
+Not styled yet: fonts, header, sidebar, dashboard, forms, form widgets and the login page.
+
 ## [0.1.0a1] - 2026-12-16
 
 First pre-release, for testing. Install it with `pip install --pre django-ara-admin`.
