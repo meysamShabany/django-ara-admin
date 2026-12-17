@@ -1,12 +1,14 @@
 /* ==========================================================================
    Ara Admin — login.css
-   - CSP-safe: no data: URIs (gireh from ../img/girih.svg, pure-CSS arch)
+   - CSP-safe: no data: URIs
+     (gireh from ../img/girih.svg, arch from ../img/arch.svg, shamsa from ../img/shamseh.svg)
    - Persian ogee arch + 2px gold outline + 6px kashi strip + shamsa
    - Minimal circular theme toggle inside arch bottom-inline-end
      (pure-CSS crescent/sun icons, no native blue square on hover/focus)
    - Works with official tokens.css + dark.css:
        [data-theme="dark"] and @media (prefers-color-scheme: dark)
        :root:not([data-theme="light"])
+   - Real site name from Django is shown as-is (no CSS content override)
    - Fixed inputs, focus ring + gold sweep, errors, responsive, reduced motion
    All selectors scoped to body.login; logical properties; no !important.
    ========================================================================== */
@@ -96,6 +98,7 @@ body.login #header::before {
   mask-repeat: no-repeat;
   -webkit-mask-repeat: no-repeat;
 }
+
 /* 6px kashi dotted strip */
 body.login #header::after {
   content: "";
@@ -154,6 +157,7 @@ body.login #branding::before {
   -webkit-mask-position: center;
 }
 
+/* Real site name from Django (no text replacement) */
 body.login #branding h1,
 body.login #site-name {
   margin: 0;
@@ -163,31 +167,20 @@ body.login #site-name {
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0;
-}
-
-/* Localized brand title via CSS (no HTML edits) */
-body.login #branding h1 a,
-body.login #site-name a,
-body.login #branding h1 a:link,
-body.login #site-name a:link,
-body.login #branding h1 a:visited,
-body.login #site-name a:visited {
-  font-size: 0;
-  color: transparent;
-  text-decoration: none;
-}
-
-body.login #branding h1 a::before,
-body.login #site-name a::before {
-  content: "Ara Admin";
-  font-size: 1.24rem;
-  font-weight: 700;
   color: var(--ara-frame-fg);
+  text-align: center;
 }
 
-[dir="rtl"] body.login #branding h1 a::before,
-[dir="rtl"] body.login #site-name a::before {
-  content: "مدیریت آرا";
+body.login #branding h1 a,
+body.login #branding h1 a:link,
+body.login #branding h1 a:visited,
+body.login #site-name a,
+body.login #site-name a:link,
+body.login #site-name a:visited {
+  color: var(--ara-frame-fg);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none;
 }
 
 body.login #branding .subtitle,
@@ -319,6 +312,7 @@ body.login #theme-toggle#theme-toggle::before {
     -webkit-mask-image: radial-gradient(circle, transparent 0 48%, black 50% 72%, transparent 74%);
   }
 }
+
 /* ================= FORM CARD BODY ================= */
 body.login #content {
   margin: 0;
@@ -585,9 +579,7 @@ body.login #footer {
   }
 
   body.login #branding h1,
-  body.login #site-name,
-  body.login #branding h1 a::before,
-  body.login #site-name a::before {
+  body.login #site-name {
     font-size: 1.08rem;
   }
 
