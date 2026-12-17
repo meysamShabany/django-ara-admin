@@ -1,11 +1,51 @@
-/* Dark theme */
-html[data-theme="dark"] {
-    --ara-danger-hover: #F4A39B;
+
+/* ============================================================
+   Ara Admin — Dark Theme
+   Dark theme values for all --ara-* variables
+   ============================================================ */
+
+[data-theme="dark"] {
+  --ara-primary: #2EC4B6;
+  --ara-primary-fg: #062B2E;
+  --ara-primary-soft: #12403F;
+  --ara-primary-soft-fg: #7FE3DC;
+  --ara-frame: #071A1F;
+  --ara-frame-fg: #FFFFFF;
+  --ara-gold: #E3B75A;
+  --ara-bg: #0B161A;
+  --ara-surface: #10232A;
+  --ara-surface-alt: #0E1E23;
+  --ara-border: #1D3840;
+  --ara-hairline: #16303A;
+  --ara-text: #E6F1F1;
+  --ara-text-quiet: #9DB5B8;
+  --ara-link: #5FD6CF;
+  --ara-danger: #F08A80;
+  --ara-danger-hover: #F4A39B;
+  --ara-danger-soft: #3D1A18;
+  --ara-selected: #3A2F14;
 }
 
-/* Automatic dark theme */
 @media (prefers-color-scheme: dark) {
-    html:not([data-theme="light"]) {
-        --ara-danger-hover: #F4A39B;
-    }
+  :root:not([data-theme="light"]) {
+    --ara-primary: #2EC4B6;
+    --ara-primary-fg: #062B2E;
+    --ara-primary-soft: #12403F;
+    --ara-primary-soft-fg: #7FE3DC;
+    --ara-frame: #071A1F;
+    --ara-frame-fg: #FFFFFF;
+    --ara-gold: #E3B75A;
+    --ara-bg: #0B161A;
+    --ara-surface: #10232A;
+    --ara-surface-alt: #0E1E23;
+    --ara-border: #1D3840;
+    --ara-hairline: #16303A;
+    --ara-text: #E6F1F1;
+    --ara-text-quiet: #9DB5B8;
+    --ara-link: #5FD6CF;
+    --ara-danger: #F08A80;
+    --ara-danger-hover: #F4A39B;
+    --ara-danger-soft: #3D1A18;
+    --ara-selected: #3A2F14;
+  }
 }
