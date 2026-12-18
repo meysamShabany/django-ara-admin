@@ -4,13 +4,13 @@
    - Scoped to body:not(.login) #content (dashboard/sidebar/changelist untouched)
    - Row layout constrained to div.form-row so tr.form-row (tabular inline) keeps its table layout
    - .selector (filter_horizontal/filter_vertical) uses CSS Grid: full width of column 2,
-     two equal wide columns (minmax(14rem, 1fr) each), compact square chooser buttons
+     two equal flexible lists with a dedicated chooser column, responsive stacking, and high-contrast controls
    - Phase 1: fieldsets, labels, inputs, select, textarea, checkbox/radio, file,
      help/errors, inline groups (tabular & stacked), RTL/LTR
    - Phase 2: submit-row (primary/secondary/delete) + delete-confirmation card
    - Kept Persian accents: gold shamsa beside focused field label + pure-CSS
      saffron sweep on focus. Reduced-motion disables animations.
-   - Only var(--ara-*) tokens; logical properties; no !important
+   - Only var(--ara-*) tokens and logical properties; no priority overrides
    ========================================================================== */
 
 :root {
@@ -550,7 +550,28 @@ body:not(.login) #content div.form-row input[type="file"]::file-selector-button 
 
 /* Row containing selector: 2-col grid same as other rows */
 body:not(.login) #content div.form-row:has(.selector) {
-  grid-template-columns: var(--ara-form-label-width) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.45rem;
+}
+
+/* The selector is a wide, standalone form control: label/help above it. */
+body:not(.login) #content div.form-row:has(.selector) > label,
+body:not(.login) #content div.form-row:has(.selector) .flex-container > label,
+body:not(.login) #content div.form-row:has(.selector) > div > .flex-container > label {
+  grid-column: 1;
+  grid-row: 1;
+  max-inline-size: 100%;
+}
+
+body:not(.login) #content div.form-row:has(.selector) > .help,
+body:not(.login) #content div.form-row:has(.selector) > .helptext,
+body:not(.login) #content div.form-row:has(.selector) .flex-container > .help,
+body:not(.login) #content div.form-row:has(.selector) .flex-container > .helptext,
+body:not(.login) #content div.form-row:has(.selector) > div > .flex-container > .help,
+body:not(.login) #content div.form-row:has(.selector) > div > .flex-container > .helptext {
+  grid-column: 1;
+  grid-row: 2;
+  max-inline-size: 100%;
 }
 
 /* Flatten wrappers between form-row and related-widget-wrapper */
@@ -561,10 +582,10 @@ body:not(.login) #content div.form-row:has(.selector) .flex-container {
   display: contents;
 }
 
-/* .related-widget-wrapper: grid [selector | + button], fills column 2 */
+/* .related-widget-wrapper: full-width selector plus a reserved + button column */
 body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper {
-  grid-column: 2;
-  grid-row: 1;
+  grid-column: 1;
+  grid-row: 3;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 2.1rem;
   gap: 0.5rem;
@@ -600,8 +621,8 @@ body:not(.login) #content div.form-row:has(.selector) .selector-chosen {
   box-sizing: border-box;
 }
 
-body:not(.login) #content div.form-row:has(.selector) .selector-available h2,
-body:not(.login) #content div.form-row:has(.selector) .selector-chosen h2 {
+body:not(.login) #content div.form-row:has(.selector) .selector-available-title,
+body:not(.login) #content div.form-row:has(.selector) .selector-chosen-title {
   margin: 0;
   padding: 0.35rem 0.55rem;
   font-size: 0.8rem;
@@ -609,14 +630,9 @@ body:not(.login) #content div.form-row:has(.selector) .selector-chosen h2 {
   line-height: 1.35;
   white-space: normal;
   color: var(--ara-primary-soft-fg);
-  -webkit-text-fill-color: #0B3B45;
   background: var(--ara-surface-alt);
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
-}
-
-body:not(.login) #content div.form-row:has(.selector) .selector-chosen h2 {
-  color: var(--ara-primary-soft-fg);
 }
 
 /* Filter row */
@@ -681,7 +697,7 @@ body:not(.login) #content div.form-row:has(.selector) .selector select[multiple]
   block-size: 14rem;
   min-block-size: 14rem;
   padding: 0.35rem 0.45rem;
-  color: var(--ara-text) !important;
+  color: var(--ara-text);
   background-color: var(--ara-form-control-bg);
   border: 1px solid var(--ara-form-control-border);
   border-radius: var(--ara-radius-sm);
@@ -789,7 +805,7 @@ body:not(.login) #content div.form-row:has(.selector) .selector .selector-choose
 /* Choose all / clear all links */
 body:not(.login) #content div.form-row:has(.selector) .selector-chooseall,
 body:not(.login) #content div.form-row:has(.selector) .selector-clearall {
-  color: white !important;
+  color: var(--ara-link);
   font-size: 0.74rem;
   font-weight: 600;
   text-decoration: none;
@@ -805,6 +821,8 @@ body:not(.login) #content div.form-row:has(.selector) .selector-clearall:hover {
 body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper-link {
   grid-column: 2;
   grid-row: 1;
+  justify-self: start;
+  align-self: start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -953,7 +971,8 @@ body:not(.login) #content div.form-row textarea::placeholder {
 body:not(.login) #content div.form-row input:-webkit-autofill,
 body:not(.login) #content div.form-row input:-webkit-autofill:hover,
 body:not(.login) #content div.form-row input:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--ara-text);
+  color: var(--ara-text);
+  caret-color: var(--ara-text);
   box-shadow: 0 0 0 1000px var(--ara-form-control-bg) inset;
   transition: background-color 5000s ease-in-out 0s;
 }
@@ -1483,11 +1502,29 @@ body:not(.login).delete-confirmation #content .submit-row .cancel-link {
     min-inline-size: 34rem;
   }
 
+  body:not(.login) #content div.form-row:has(.selector) > label,
+  body:not(.login) #content div.form-row:has(.selector) .flex-container > label,
+  body:not(.login) #content div.form-row:has(.selector) > div > .flex-container > label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body:not(.login) #content div.form-row:has(.selector) > .help,
+  body:not(.login) #content div.form-row:has(.selector) > .helptext,
+  body:not(.login) #content div.form-row:has(.selector) .flex-container > .help,
+  body:not(.login) #content div.form-row:has(.selector) .flex-container > .helptext,
+  body:not(.login) #content div.form-row:has(.selector) > div > .flex-container > .help,
+  body:not(.login) #content div.form-row:has(.selector) > div > .flex-container > .helptext {
+    grid-column: 1;
+    grid-row: 2;
+    max-inline-size: 100%;
+  }
+
   /* Django 6.1 selector: stack the chooser and put the related (+) action
      on its own row so it cannot cover the first selector column heading. */
   body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 3;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
@@ -1616,5 +1653,369 @@ body:not(.login).delete-confirmation #content .submit-row .cancel-link {
     scroll-behavior: auto;
     transition-duration: 0.01ms;
     animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. DJANGO FILTERED SELECTOR — SINGLE AUTHORITATIVE LAYOUT
+   Covers filter_horizontal and filter_vertical widgets on Django 5.2/6.1.
+   Explicit grid placement prevents float/auto-placement from collapsing Chosen.
+   Every rule is excluded from the login page.
+   -------------------------------------------------------------------------- */
+
+/* The selector field gets a full-width row: label, help, errors, then widget. */
+body:not(.login) #content div.form-row:has(.selector) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.45rem;
+  min-inline-size: 0;
+}
+
+/* Flatten only neutral Django field wrappers so their children can use the rows. */
+body:not(.login) #content div.form-row:has(.selector) > div:not(.related-widget-wrapper):not(.fieldBox),
+body:not(.login) #content div.form-row:has(.selector) > div:not(.related-widget-wrapper):not(.fieldBox) > div:not(.related-widget-wrapper):not(.fieldBox),
+body:not(.login) #content div.form-row:has(.selector) > .flex-container,
+body:not(.login) #content div.form-row:has(.selector) > div > .flex-container,
+body:not(.login) #content div.form-row:has(.selector) > div > div > .flex-container {
+  display: contents;
+}
+
+body:not(.login) #content div.form-row:has(.selector) > label,
+body:not(.login) #content div.form-row:has(.selector) .flex-container > label,
+body:not(.login) #content div.form-row:has(.selector) > div > label {
+  grid-column: 1;
+  grid-row: 1;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+body:not(.login) #content div.form-row:has(.selector) > .help,
+body:not(.login) #content div.form-row:has(.selector) > .helptext,
+body:not(.login) #content div.form-row:has(.selector) .flex-container > .help,
+body:not(.login) #content div.form-row:has(.selector) .flex-container > .helptext,
+body:not(.login) #content div.form-row:has(.selector) > div > .help,
+body:not(.login) #content div.form-row:has(.selector) > div > .helptext {
+  grid-column: 1;
+  grid-row: 2;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+body:not(.login) #content div.form-row:has(.selector) > .errorlist,
+body:not(.login) #content div.form-row:has(.selector) > ul.errorlist,
+body:not(.login) #content div.form-row:has(.selector) .flex-container > .errorlist,
+body:not(.login) #content div.form-row:has(.selector) .flex-container > ul.errorlist {
+  grid-column: 1;
+  grid-row: 3;
+  max-inline-size: 100%;
+}
+
+/* The field row and intermediate wrappers must not constrain the widget. */
+
+body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  gap: 0.55rem;
+  align-items: start;
+  inline-size: 100%;
+  max-inline-size: none;
+  min-inline-size: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Desktop: Available | transfer controls | Chosen. */
+body:not(.login) #content .selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
+  grid-template-rows: auto;
+  column-gap: 0.65rem;
+  row-gap: 0.5rem;
+  align-items: start;
+  float: none;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content .selector .selector-available,
+body:not(.login) #content .selector .selector-chosen {
+  display: flex;
+  flex-direction: column;
+  grid-row: 1;
+  float: none;
+  inline-size: 100%;
+  max-inline-size: none;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content .selector .selector-available {
+  grid-column: 1;
+}
+
+body:not(.login) #content .selector .selector-chosen {
+  grid-column: 3;
+}
+
+/* Django renders these headings as divs, not h2 elements. */
+body:not(.login) #content .selector .selector-available-title,
+body:not(.login) #content .selector .selector-chosen-title {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0 0 0.4rem;
+  padding: 0.55rem 0.7rem;
+  color: var(--ara-primary-soft-fg, #123b45);
+  background: var(--ara-primary-soft, #d9f3f0);
+  border: 1px solid var(--ara-border, #9bb9b8);
+  border-radius: var(--ara-radius-sm, 6px);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: break-word;
+  opacity: 1;
+  text-shadow: none;
+  box-sizing: border-box;
+}
+
+/* Filter label/input and both native multi-select lists stay inside their cells. */
+body:not(.login) #content .selector .selector-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content .selector .selector-filter label {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+body:not(.login) #content .selector .selector-filter input,
+body:not(.login) #content .selector select[multiple] {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--ara-text, #17343a);
+  background: var(--ara-surface, #ffffff);
+  border: 1px solid var(--ara-border, #9bb9b8);
+  border-radius: var(--ara-radius-sm, 6px);
+  box-sizing: border-box;
+}
+
+body:not(.login) #content .selector select[multiple] {
+  min-block-size: 15rem;
+  block-size: 15rem;
+  padding: 0.25rem;
+  color-scheme: light;
+}
+
+body:not(.login) #content .selector select[multiple] option {
+  color: var(--ara-text, #17343a);
+  background: var(--ara-surface, #ffffff);
+  padding: 0.2rem 0.35rem;
+}
+
+body:not(.login) #content .selector select[multiple] option:checked {
+  color: var(--ara-primary-soft-fg, #123b45);
+  background: var(--ara-primary-soft, #d9f3f0);
+}
+
+/* Explicitly reserve the center column for Django's transfer-arrow list. */
+body:not(.login) #content .selector ul.selector-chooser,
+body:not(.login) #content .selector .selector-chooser {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  float: none;
+  inline-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  max-inline-size: 2.75rem;
+  margin: 2.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content .selector .selector-chooser li {
+  display: block;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Strong contrast for the transfer controls; preserve Django's icon artwork. */
+body:not(.login) #content .selector .selector-chooser a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin: 0;
+  padding: 0;
+  color: #ffffff;
+  background-color: #087f8c;
+  border: 1px solid #075f69;
+  border-radius: 0.45rem;
+  opacity: 1;
+  filter: none;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+  box-sizing: border-box;
+}
+
+body:not(.login) #content .selector .selector-chooser a:hover {
+  color: #ffffff;
+  background-color: #075f69;
+  border-color: #064b53;
+  opacity: 1;
+}
+
+body:not(.login) #content .selector .selector-chooser a:focus-visible {
+  outline: 3px solid var(--ara-gold, #e0ad35);
+  outline-offset: 2px;
+}
+
+body:not(.login) #content .selector .selector-chooser a:active {
+  background-color: #064b53;
+}
+
+/* Related (+), change, and view controls beside relational fields. */
+body:not(.login) #content .related-widget-wrapper:has(.selector) > .related-widget-wrapper-link,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.add-related,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.change-related,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.view-related,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.delete-related {
+  display: inline-flex;
+  grid-column: 1;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  inline-size: 2.35rem;
+  min-inline-size: 2.35rem;
+  max-inline-size: 2.35rem;
+  block-size: 2.35rem;
+  margin: 0;
+  padding: 0.35rem;
+  color: #ffffff;
+  background-color: #087f8c;
+  border: 1px solid #075f69;
+  border-radius: 0.45rem;
+  opacity: 1;
+  filter: none;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+body:not(.login) #content .related-widget-wrapper:has(.selector) > .related-widget-wrapper-link:hover,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.add-related:hover,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.change-related:hover,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.view-related:hover,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.delete-related:hover {
+  color: #ffffff;
+  background-color: #075f69;
+  border-color: #064b53;
+}
+
+body:not(.login) #content .related-widget-wrapper:has(.selector) > .related-widget-wrapper-link:focus-visible,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.add-related:focus-visible,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.change-related:focus-visible,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.view-related:focus-visible,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a.delete-related:focus-visible {
+  outline: 3px solid var(--ara-gold, #e0ad35);
+  outline-offset: 2px;
+}
+
+body:not(.login) #content .related-widget-wrapper:has(.selector) > .related-widget-wrapper-link img,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > .related-widget-wrapper-link svg,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a:is(.add-related, .change-related, .view-related, .delete-related) img,
+body:not(.login) #content .related-widget-wrapper:has(.selector) > a:is(.add-related, .change-related, .view-related, .delete-related) svg {
+  display: block;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  max-inline-size: 1.1rem;
+  max-block-size: 1.1rem;
+  opacity: 1;
+}
+
+/* Keep Chosen copy and helper text legible regardless of inherited theme rules. */
+body:not(.login) #content .selector .selector-chosen,
+body:not(.login) #content .selector .selector-chosen :is(p, span, label, small, strong, em),
+body:not(.login) #content .selector :is(.help, .helptext, p) {
+  color: var(--ara-text, #17343a);
+  opacity: 1;
+}
+
+/* Tablet/mobile: stack the two lists; keep transfer buttons horizontal. */
+@media (max-width: 900px) {
+  body:not(.login) #content .selector {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: 0.55rem;
+  }
+
+  body:not(.login) #content .selector .selector-available,
+  body:not(.login) #content .selector .selector-chosen {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  body:not(.login) #content .selector ul.selector-chooser,
+  body:not(.login) #content .selector .selector-chooser {
+    grid-column: 1;
+    grid-row: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    inline-size: auto;
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin: 0;
+  }
+
+  body:not(.login) #content .selector select[multiple] {
+    block-size: 12rem;
+    min-block-size: 12rem;
+  }
+}
+
+/* Narrow screens: prevent the selector from forcing horizontal page overflow. */
+@media (max-width: 480px) {
+  body:not(.login) #content .selector .selector-chooser a {
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+
+  body:not(.login) #content .selector .selector-chooser li {
+    inline-size: 2rem;
+    block-size: 2rem;
   }
 }
