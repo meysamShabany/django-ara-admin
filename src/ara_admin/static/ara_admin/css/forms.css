@@ -1596,9 +1596,6 @@ body:not(.login).delete-confirmation #content .submit-row .cancel-link {
     max-block-size: 0.95rem;
   }
 
-
-
-
   body:not(.login) #content div.form-row:has(.selector) .related-widget-wrapper .selector {
     grid-column: 1;
     grid-template-columns: minmax(0, 1fr);
@@ -1777,10 +1774,10 @@ body:not(.login) #content .selector .selector-chosen-title {
   min-inline-size: 0;
   margin: 0 0 0.4rem;
   padding: 0.55rem 0.7rem;
-  color: var(--ara-primary-soft-fg, #123b45);
-  background: var(--ara-primary-soft, #d9f3f0);
-  border: 1px solid var(--ara-border, #9bb9b8);
-  border-radius: var(--ara-radius-sm, 6px);
+  color: var(--ara-primary-soft-fg);
+  background: var(--ara-primary-soft);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.45;
@@ -1819,10 +1816,10 @@ body:not(.login) #content .selector select[multiple] {
   inline-size: 100%;
   max-inline-size: 100%;
   min-inline-size: 0;
-  color: var(--ara-text, #17343a);
-  background: var(--ara-surface, #ffffff);
-  border: 1px solid var(--ara-border, #9bb9b8);
-  border-radius: var(--ara-radius-sm, 6px);
+  color: var(--ara-text);
+  background: var(--ara-surface);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
   box-sizing: border-box;
 }
 
@@ -1834,14 +1831,14 @@ body:not(.login) #content .selector select[multiple] {
 }
 
 body:not(.login) #content .selector select[multiple] option {
-  color: var(--ara-text, #17343a);
-  background: var(--ara-surface, #ffffff);
+  color: var(--ara-text);
+  background: var(--ara-surface);
   padding: 0.2rem 0.35rem;
 }
 
 body:not(.login) #content .selector select[multiple] option:checked {
-  color: var(--ara-primary-soft-fg, #123b45);
-  background: var(--ara-primary-soft, #d9f3f0);
+  color: var(--ara-primary-soft-fg);
+  background: var(--ara-primary-soft);
 }
 
 /* Explicitly reserve the center column for Django's transfer-arrow list. */
@@ -1873,7 +1870,7 @@ body:not(.login) #content .selector .selector-chooser li {
   list-style: none;
 }
 
-/* Strong contrast for the transfer controls; preserve Django's icon artwork. */
+/* Transfer-arrow buttons — primary color, token-based hover/active. */
 body:not(.login) #content .selector .selector-chooser a {
   display: flex;
   align-items: center;
@@ -1882,31 +1879,31 @@ body:not(.login) #content .selector .selector-chooser a {
   block-size: 2.25rem;
   margin: 0;
   padding: 0;
-  color: #ffffff;
-  background-color: #087f8c;
-  border: 1px solid #075f69;
+  color: var(--ara-primary-fg);
+  background-color: var(--ara-primary);
+  border: 1px solid var(--ara-primary);
   border-radius: 0.45rem;
   opacity: 1;
   filter: none;
   text-decoration: none;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ara-frame) 20%, transparent);
   box-sizing: border-box;
 }
 
 body:not(.login) #content .selector .selector-chooser a:hover {
-  color: #ffffff;
-  background-color: #075f69;
-  border-color: #064b53;
+  color: var(--ara-primary-fg);
+  background-color: color-mix(in srgb, var(--ara-primary) 88%, var(--ara-frame));
+  border-color: color-mix(in srgb, var(--ara-primary) 88%, var(--ara-frame));
   opacity: 1;
 }
 
 body:not(.login) #content .selector .selector-chooser a:focus-visible {
-  outline: 3px solid var(--ara-gold, #e0ad35);
+  outline: 3px solid var(--ara-gold);
   outline-offset: 2px;
 }
 
 body:not(.login) #content .selector .selector-chooser a:active {
-  background-color: #064b53;
+  background-color: color-mix(in srgb, var(--ara-primary) 78%, var(--ara-frame));
 }
 
 /* Related (+), change, and view controls beside relational fields. */
@@ -1926,9 +1923,9 @@ body:not(.login) #content .related-widget-wrapper:has(.selector) > a.delete-rela
   block-size: 2.35rem;
   margin: 0;
   padding: 0.35rem;
-  color: #ffffff;
-  background-color: #087f8c;
-  border: 1px solid #075f69;
+  color: var(--ara-primary-fg);
+  background-color: var(--ara-primary);
+  border: 1px solid var(--ara-primary);
   border-radius: 0.45rem;
   opacity: 1;
   filter: none;
@@ -1941,9 +1938,9 @@ body:not(.login) #content .related-widget-wrapper:has(.selector) > a.add-related
 body:not(.login) #content .related-widget-wrapper:has(.selector) > a.change-related:hover,
 body:not(.login) #content .related-widget-wrapper:has(.selector) > a.view-related:hover,
 body:not(.login) #content .related-widget-wrapper:has(.selector) > a.delete-related:hover {
-  color: #ffffff;
-  background-color: #075f69;
-  border-color: #064b53;
+  color: var(--ara-primary-fg);
+  background-color: color-mix(in srgb, var(--ara-primary) 88%, var(--ara-frame));
+  border-color: color-mix(in srgb, var(--ara-primary) 88%, var(--ara-frame));
 }
 
 body:not(.login) #content .related-widget-wrapper:has(.selector) > .related-widget-wrapper-link:focus-visible,
@@ -1951,7 +1948,7 @@ body:not(.login) #content .related-widget-wrapper:has(.selector) > a.add-related
 body:not(.login) #content .related-widget-wrapper:has(.selector) > a.change-related:focus-visible,
 body:not(.login) #content .related-widget-wrapper:has(.selector) > a.view-related:focus-visible,
 body:not(.login) #content .related-widget-wrapper:has(.selector) > a.delete-related:focus-visible {
-  outline: 3px solid var(--ara-gold, #e0ad35);
+  outline: 3px solid var(--ara-gold);
   outline-offset: 2px;
 }
 
@@ -1971,7 +1968,7 @@ body:not(.login) #content .related-widget-wrapper:has(.selector) > a:is(.add-rel
 body:not(.login) #content .selector .selector-chosen,
 body:not(.login) #content .selector .selector-chosen :is(p, span, label, small, strong, em),
 body:not(.login) #content .selector :is(.help, .helptext, p) {
-  color: var(--ara-text, #17343a);
+  color: var(--ara-text);
   opacity: 1;
 }
 
