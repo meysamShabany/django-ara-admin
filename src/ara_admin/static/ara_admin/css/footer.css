@@ -44,18 +44,11 @@ body.popup .ara-footer {
   box-sizing: border-box;
   margin-inline-start: var(--ara-footer-toggle);
   border-inline: 1px solid var(--ara-hairline);
-  background:
-    linear-gradient(
-      to bottom,
-      var(--ara-surface-alt) 0%,
-      color-mix(in srgb, var(--ara-surface-alt) 65%, transparent) 45%,
-      transparent 100%
-    ) top / 100% 75px no-repeat,
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--ara-primary-soft) 35%, transparent),
-      color-mix(in srgb, var(--ara-primary-soft) 90%, transparent)
-    );
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ara-primary-soft) 35%, transparent),
+    color-mix(in srgb, var(--ara-primary-soft) 90%, transparent)
+  );
 }
 
 #container:has(> .main.shifted > #nav-sidebar) .ara-footer__panel {
