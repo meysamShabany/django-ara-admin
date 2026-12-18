@@ -410,3 +410,218 @@
   font-size: 12px;
   list-style: none;
 }
+
+/* ==========================================================
+   ARA ADMIN STAGE 2
+   Filters, date hierarchy and pagination
+   ========================================================== */
+
+/* Filter sidebar */
+#changelist-filter {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius);
+  background: var(--ara-surface);
+  color: var(--ara-text);
+  font-family: var(--ara-font);
+  overflow-wrap: anywhere;
+}
+
+#changelist-filter h2 {
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius) var(--ara-radius) 0 0;
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+  font-family: var(--ara-font);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#changelist-filter details {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ara-hairline);
+}
+
+#changelist-filter details:last-child {
+  border-bottom: 0;
+}
+
+#changelist-filter summary {
+  padding: 11px 14px;
+  color: var(--ara-text);
+  font-family: var(--ara-font);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+#changelist-filter summary:hover {
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+}
+
+#changelist-filter summary:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--ara-focus);
+}
+
+#changelist-filter ul {
+  margin: 0;
+  padding: 4px 10px 10px;
+  list-style: none;
+}
+
+#changelist-filter li {
+  margin: 2px 0;
+  padding: 0;
+  border-radius: var(--ara-radius-sm);
+  overflow-wrap: anywhere;
+}
+
+#changelist-filter li a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--ara-radius-sm);
+  color: var(--ara-link);
+  font-family: var(--ara-font);
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#changelist-filter li a:hover {
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+}
+
+#changelist-filter li.selected,
+#changelist-filter li.selected a {
+  border-radius: var(--ara-radius-sm);
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+  font-weight: 700;
+}
+
+#changelist-filter li a:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--ara-focus);
+}
+
+/* Date hierarchy */
+#changelist .date-hierarchy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius);
+  background: var(--ara-surface);
+  color: var(--ara-text-quiet);
+  font-family: var(--ara-font);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#changelist .date-hierarchy a {
+  color: var(--ara-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#changelist .date-hierarchy a:hover {
+  color: var(--ara-primary);
+  text-decoration: underline;
+}
+
+#changelist .date-hierarchy a:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--ara-focus);
+}
+
+/* Pagination */
+#changelist .paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius);
+  background: var(--ara-surface);
+  color: var(--ara-text-quiet);
+  font-family: var(--ara-font);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#changelist .paginator a,
+#changelist .paginator .this-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
+  background: var(--ara-surface);
+  color: var(--ara-link);
+  font-family: var(--ara-font);
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+#changelist .paginator a:hover {
+  border-color: var(--ara-primary);
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+}
+
+#changelist .paginator a:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--ara-focus);
+}
+
+#changelist .paginator .this-page {
+  border-color: var(--ara-primary);
+  background: var(--ara-primary);
+  color: var(--ara-primary-fg);
+  font-weight: 700;
+  cursor: default;
+}
+
+#changelist .paginator .showall {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 4px;
+  color: var(--ara-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#changelist .paginator .showall:hover {
+  color: var(--ara-primary);
+  text-decoration: underline;
+}
+
+#changelist .paginator .showall:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--ara-focus);
+}

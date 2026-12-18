@@ -1,0 +1,214 @@
+/* ============================================================
+   Ara Admin — Footer
+   A Persian city skyline at the bottom of every admin page,
+   with Persepolis (Takht-e Jamshid) as its centrepiece.
+   Under the open sidebar an arch panel lines up with the menu,
+   and a turquoise band with a gold medallion closes the page.
+   Every layer is a single-colour SVG used as a mask, so the
+   colours come from the --ara-* tokens and follow dark mode.
+   ============================================================ */
+
+.ara-footer {
+  --ara-footer-toggle: 23px;  /* Django's sidebar toggle column */
+  --ara-footer-side: 276px;   /* sidebar width + its border */
+  --ara-footer-scene: 128px;
+  --ara-footer-band: 30px;
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The login page has its own design, popups have no room. */
+body.login .ara-footer,
+body.popup .ara-footer {
+  display: none;
+}
+
+.ara-footer span {
+  display: block;
+}
+
+/* ---------- scene: arch panel + skyline ---------- */
+.ara-footer__scene {
+  position: relative;
+  display: flex;
+  block-size: var(--ara-footer-scene);
+  border-block-end: 1px solid color-mix(in srgb, var(--ara-primary) 22%, transparent);
+}
+
+/* ---------- arch panel (only under the open sidebar) ---------- */
+.ara-footer__panel {
+  display: none;
+  position: relative;
+  flex: 0 0 var(--ara-footer-side);
+  box-sizing: border-box;
+  margin-inline-start: var(--ara-footer-toggle);
+  border-inline: 1px solid var(--ara-hairline);
+  background:
+  linear-gradient(
+  to bottom,
+  var(--ara-surface-alt) 0%,
+  color-mix(in srgb, var(--ara-surface-alt) 65%, transparent) 45%,
+  transparent 100%
+  ) top / 100% 75px no-repeat,
+  linear-gradient(
+  180deg,
+  color-mix(in srgb, var(--ara-primary-soft) 35%, transparent),
+  color-mix(in srgb, var(--ara-primary-soft) 90%, transparent)
+  );
+}
+
+#container:has(> .main.shifted > #nav-sidebar) .ara-footer__panel {
+  display: block;
+}
+
+.ara-footer__lattice {
+  position: absolute;
+  inset-block: 28px 14px;
+  inline-size: 72px;
+  background: var(--ara-primary);
+  opacity: 0.2;
+  -webkit-mask: url("../img/footer-lattice.svg") repeat center / 24px 24px;
+  mask: url("../img/footer-lattice.svg") repeat center / 24px 24px;
+}
+
+.ara-footer__lattice--start {
+  inset-inline-start: 12px;
+}
+
+.ara-footer__lattice--end {
+  inset-inline-end: 12px;
+}
+
+.ara-footer__arch,
+.ara-footer__arch-line {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 124px;
+  block-size: 108px;
+}
+
+.ara-footer__arch {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ara-primary) 22%, var(--ara-surface)),
+    var(--ara-surface)
+  );
+  -webkit-mask: url("../img/footer-arch.svg") no-repeat center bottom / 100% 100%;
+  mask: url("../img/footer-arch.svg") no-repeat center bottom / 100% 100%;
+}
+
+.ara-footer__arch-line {
+  background: var(--ara-primary);
+  opacity: 0.45;
+  -webkit-mask: url("../img/footer-arch-line.svg") no-repeat center bottom / 100% 100%;
+  mask: url("../img/footer-arch-line.svg") no-repeat center bottom / 100% 100%;
+}
+
+.ara-footer__gold {
+  position: absolute;
+  inset-inline: 14px;
+  inset-block-end: 10px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ara-gold) 10%,
+    var(--ara-gold) 90%,
+    transparent
+  );
+}
+
+/* ---------- city skyline ---------- */
+.ara-footer__city {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.ara-footer__far,
+.ara-footer__near {
+  position: absolute;
+  inset: 0;
+  background: var(--ara-primary);
+}
+
+.ara-footer__far {
+  opacity: 0.07;
+  -webkit-mask: url("../img/skyline-far.svg") repeat-x 37% bottom / auto 64%;
+  mask: url("../img/skyline-far.svg") repeat-x 37% bottom / auto 64%;
+}
+
+.ara-footer__near {
+  opacity: 0.12;
+  -webkit-mask: url("../img/skyline.svg") repeat-x center bottom / auto 82%;
+  mask: url("../img/skyline.svg") repeat-x center bottom / auto 82%;
+}
+
+/* Persepolis: the largest and strongest shape, in the empty gap kept
+   in the middle of skyline.svg (both are centred). */
+.ara-footer__persepolis {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  block-size: calc(var(--ara-footer-scene) * 0.875);
+  inline-size: calc(var(--ara-footer-scene) * 0.875 * 500 / 110);
+  background: var(--ara-primary);
+  opacity: 0.22;
+  -webkit-mask: url("../img/persepolis.svg") no-repeat center bottom / 100% 100%;
+  mask: url("../img/persepolis.svg") no-repeat center bottom / 100% 100%;
+}
+
+/* ---------- turquoise band with gold medallion ---------- */
+.ara-footer__band {
+  position: relative;
+  block-size: var(--ara-footer-band);
+  margin-block-start: 3px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ara-primary) 55%, var(--ara-frame)),
+    var(--ara-frame)
+  );
+}
+
+[dir="rtl"] .ara-footer__band {
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--ara-primary) 55%, var(--ara-frame)),
+    var(--ara-frame)
+  );
+}
+
+.ara-footer__ornament {
+  position: absolute;
+  inset-block-start: -14px;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 96px;
+  block-size: 28px;
+  background: var(--ara-gold);
+  -webkit-mask: url("../img/footer-ornament.svg") no-repeat center / contain;
+  mask: url("../img/footer-ornament.svg") no-repeat center / contain;
+}
+
+/* ---------- small screens: Django hides the sidebar ---------- */
+@media (max-width: 767px) {
+  .ara-footer {
+    --ara-footer-scene: 96px;
+    --ara-footer-band: 24px;
+  }
+
+  #container:has(> .main.shifted > #nav-sidebar) .ara-footer__panel {
+    display: none;
+  }
+}
+
+@media print {
+  .ara-footer {
+    display: none;
+  }
+}

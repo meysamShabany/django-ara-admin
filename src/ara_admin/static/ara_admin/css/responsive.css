@@ -1,0 +1,109 @@
+/* Ara admin: mobile layout for the change list (phase 3).
+   Django's two breakpoints: 1024px and 767px. Every rule lives inside one of them. */
+
+@media (max-width: 1024px) {
+  #changelist {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  #changelist .changelist-form-container {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #changelist #changelist-form {
+    min-width: 0;
+  }
+  /* The filter panel goes below the table, full width, as wrapping chips. */
+  #changelist #changelist-filter {
+    flex: none;
+    width: auto;
+    max-width: none;
+  }
+  #changelist #changelist-filter details ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 767px) {
+  #content-main .object-tools {
+    justify-content: stretch;
+  }
+  #content-main .object-tools li {
+    flex: 1 1 auto;
+  }
+  #content-main .object-tools a,
+  #content-main .object-tools a:link,
+  #content-main .object-tools a:visited {
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Search: input and button each take a full row */
+  #changelist #toolbar #searchbar {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  #changelist #toolbar form input[type="submit"] {
+    flex: 1 1 100%;
+  }
+
+  /* Bulk actions stack */
+  #changelist div.actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  #changelist div.actions label {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  #changelist div.actions select {
+    width: 100%;
+    min-width: 0;
+  }
+  #changelist div.actions .button {
+    width: 100%;
+  }
+
+  /* The table keeps its natural width and scrolls sideways inside its card */
+  #changelist .results {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  #changelist #result_list {
+    width: max-content;
+    min-width: 100%;
+  }
+  #changelist #result_list tbody td,
+  #changelist #result_list tbody th {
+    padding: 10px 12px;
+  }
+
+  /* Larger tap targets */
+  #changelist #changelist-filter summary {
+    padding-block: 14px 8px;
+  }
+  #changelist #changelist-filter details li a {
+    padding: 8px 12px;
+  }
+  #changelist .paginator a:link,
+  #changelist .paginator a:visited,
+  #changelist .paginator .this-page {
+    min-width: 40px;
+    height: 40px;
+  }
+  #changelist .toplinks,
+  #changelist .toplinks ul {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  #changelist .toplinks {
+    overflow-x: auto;
+  }
+}
+/* ara:phase3 */
