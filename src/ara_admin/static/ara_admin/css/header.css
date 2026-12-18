@@ -1,4 +1,3 @@
-
 /* ========================================
    ARA Admin - Header and Breadcrumbs
    ======================================== */
@@ -21,8 +20,14 @@
     border-bottom: 0;
 }
 
+/* Keep internal pages header at the expected height */
+body:not(.login) #header {
+    height: auto;
+    min-height: 65px;
+}
+
 /* Subtle Girih pattern */
-#header::before {
+body:not(.login) #header::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -62,7 +67,7 @@
 }
 
 /* Shamseh beside site name */
-#site-name::before {
+body:not(.login) #site-name::before {
     content: "";
     display: inline-block;
     flex: 0 0 24px;
@@ -147,7 +152,8 @@
 #header .theme-toggle svg {
     width: 20px;
     height: 20px;
-    color: var(--ara-frame-fg);
+    color: var(--ara-frame);
+    fill: var(--ara-frame-fg);
 }
 
 #header .theme-toggle:hover {
@@ -161,7 +167,7 @@
 }
 
 /* Six-pixel Tile strip */
-#header::after {
+body:not(.login) #header::after {
     content: "";
     position: absolute;
     z-index: 2;
@@ -276,6 +282,7 @@ ol.breadcrumbs {
         padding-inline: 16px;
     }
 }
+
 /* User Avatar */
 .ara-user-avatar {
     display: inline-flex;
