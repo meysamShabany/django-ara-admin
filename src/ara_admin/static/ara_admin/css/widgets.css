@@ -4,39 +4,39 @@
 
 /* ---------- Calendar & Clock ---------- */
 
-.calendar table {
+.calendarbox .calendar table {
   background: var(--ara-surface);
 }
 
-.calendar caption,
+.calendarbox .calendar caption,
 .calendarbox h2 {
   color: var(--ara-text);
   background: var(--ara-primary-soft);
 }
 
-.calendarnav {
+.calendarbox .calendarnav {
   color: var(--ara-text-quiet);
 }
 
-.calendar td a:hover,
-.calendar td a:focus,
-.timelist a:hover,
-.timelist a:focus {
+.calendarbox .calendar td a:hover,
+.calendarbox .calendar td a:focus,
+.clockbox .timelist a:hover,
+.clockbox .timelist a:focus {
   color: var(--ara-primary-fg);
 }
 
-.calendar td a:active,
-.timelist a:active {
+.calendarbox .calendar td a:active,
+.clockbox .timelist a:active {
   color: var(--ara-primary-fg);
 }
 
 /* ---------- Selector (filter_horizontal) ---------- */
 
-.stacked ul.selector-chooser {
+.selector .stacked ul.selector-chooser {
   background-color: var(--ara-surface-alt);
 }
 
-.selector-chooser li {
+.selector .selector-chooser li {
   background: none;
 }
 
@@ -44,7 +44,8 @@
   color: var(--ara-text-quiet);
 }
 
-.selector-available-title {
+.selector .selector-available-title,
+.selector .selector-available-title label {
   background: var(--ara-bg);
   color: var(--ara-text-quiet);
 }
@@ -59,98 +60,98 @@
   color: var(--ara-primary-soft-fg);
 }
 
-.selector-chosen .list-footer-display {
+.selector .selector-chosen .list-footer-display {
   background: var(--ara-primary);
   color: var(--ara-primary-fg);
 }
 
 /* ---------- Autocomplete (select2) ---------- */
 
-.select2-container--default .select2-selection--single {
+.select2-container--default.select2-container--default .select2-selection--single {
   background-color: var(--ara-surface);
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
 }
 
-.select2-container--default .select2-selection--single .select2-selection__rendered {
+.select2-container--default.select2-container--default .select2-selection--single .select2-selection__rendered {
   color: var(--ara-text);
 }
 
-.select2-container--default .select2-selection--single .select2-selection__placeholder {
+.select2-container--default.select2-container--default .select2-selection--single .select2-selection__placeholder {
   color: var(--ara-text-quiet);
 }
 
-.select2-container--default .select2-selection--single .select2-selection__arrow b {
+.select2-container--default.select2-container--default .select2-selection--single .select2-selection__arrow b {
   border-color: var(--ara-text-quiet) transparent transparent transparent;
 }
 
-.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+.select2-container--default.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
   border-color: transparent transparent var(--ara-text-quiet) transparent;
 }
 
-.select2-dropdown {
+.select2-container .select2-dropdown {
   background-color: var(--ara-surface);
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
 }
 
-.select2-container--default .select2-results__option {
+.select2-container--default.select2-container--default .select2-results__option {
   color: var(--ara-text);
 }
 
-.select2-container--default .select2-results__option[aria-selected="true"] {
+.select2-container--default.select2-container--default .select2-results__option[aria-selected="true"] {
   background-color: var(--ara-selected);
   color: var(--ara-text);
 }
 
-.select2-container--default .select2-results__option--highlighted[aria-selected] {
+.select2-container--default.select2-container--default .select2-results__option--highlighted[aria-selected] {
   background-color: var(--ara-primary);
   color: var(--ara-primary-fg);
 }
 
-.select2-container--default .select2-search--dropdown .select2-search__field {
+.select2-container--default.select2-container--default .select2-search--dropdown .select2-search__field {
   background-color: var(--ara-bg);
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
   color: var(--ara-text);
 }
 
-.select2-container--default .select2-selection--multiple {
+.select2-container--default.select2-container--default .select2-selection--multiple {
   background-color: var(--ara-surface);
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
 }
 
-.select2-container--default .select2-selection--multiple .select2-selection__choice {
+.select2-container--default.select2-container--default .select2-selection--multiple .select2-selection__choice {
   background-color: var(--ara-primary-soft);
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
   color: var(--ara-primary-soft-fg);
 }
 
-.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+.select2-container--default.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
   color: var(--ara-text-quiet);
 }
 
-.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+.select2-container--default.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
   color: var(--ara-danger);
 }
 
 /* ---------- Related widget wrapper ---------- */
 
-.related-widget-wrapper-link {
+.related-widget-wrapper .related-widget-wrapper-link {
   opacity: 0.8;
   filter: none;
   color: var(--ara-link);
 }
 
-.related-widget-wrapper-link:hover,
-.related-widget-wrapper-link:focus {
+.related-widget-wrapper .related-widget-wrapper-link:hover,
+.related-widget-wrapper .related-widget-wrapper-link:focus {
   opacity: 1;
   color: var(--ara-primary);
 }
 
-.related-widget-wrapper-link:focus-visible {
+.related-widget-wrapper .related-widget-wrapper-link:focus-visible {
   outline: 2px solid transparent;
   box-shadow: var(--ara-focus);
   border-radius: var(--ara-radius-sm);
@@ -169,12 +170,12 @@
   color: var(--ara-danger-hover);
 }
 
-input[type="file"] {
+.form-row input[type="file"] {
   color: var(--ara-text);
   font-family: var(--ara-font);
 }
 
-input[type="file"]::file-selector-button {
+.form-row input[type="file"]::file-selector-button {
   background: var(--ara-surface-alt);
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
@@ -183,7 +184,7 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
 }
 
-input[type="file"]::file-selector-button:hover {
+.form-row input[type="file"]::file-selector-button:hover {
   background: var(--ara-primary-soft);
   color: var(--ara-primary-soft-fg);
 }
