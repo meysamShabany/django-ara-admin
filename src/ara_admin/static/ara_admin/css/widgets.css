@@ -32,7 +32,7 @@
 
 /* ---------- Selector (filter_horizontal) ---------- */
 
-.selector .stacked ul.selector-chooser {
+.selector.stacked ul.selector-chooser {
   background-color: var(--ara-surface-alt);
 }
 
@@ -82,11 +82,17 @@
 }
 
 .select2-container--default.select2-container--default .select2-selection--single .select2-selection__arrow b {
-  border-color: var(--ara-text-quiet) transparent transparent transparent;
+  border-top-color: var(--ara-text-quiet);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: transparent;
 }
 
 .select2-container--default.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
-  border-color: transparent transparent var(--ara-text-quiet) transparent;
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-bottom-color: var(--ara-text-quiet);
+  border-left-color: transparent;
 }
 
 .select2-container .select2-dropdown {
@@ -187,4 +193,17 @@
 .form-row input[type="file"]::file-selector-button:hover {
   background: var(--ara-primary-soft);
   color: var(--ara-primary-soft-fg);
+}
+
+/* Calendar nav arrows in dark mode */
+[data-theme="dark"] .calendarbox .calendarnav-previous,
+[data-theme="dark"] .calendarbox .calendarnav-next {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .calendarbox .calendarnav-previous,
+  :root:not([data-theme="light"]) .calendarbox .calendarnav-next {
+    filter: invert(1);
+  }
 }
