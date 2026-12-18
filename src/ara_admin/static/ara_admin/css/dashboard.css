@@ -1,0 +1,382 @@
+/* =========================================================
+   01. SCOPE & BASE
+   Dashboard only.
+   ========================================================= */
+
+body.dashboard #content {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  width: auto;
+  min-width: 0;
+  float: none;
+}
+
+body.dashboard #content > h1,
+body.dashboard #content > p {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+body.dashboard #content-main,
+body.dashboard #content-related {
+  float: none;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.dashboard #content-main {
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+body.dashboard #content-related {
+  grid-column: 2;
+  grid-row: auto;
+}
+
+/* =========================================================
+   02. APP CARDS
+   ========================================================= */
+
+body.dashboard #content-main .module {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ara-surface);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius);
+  box-shadow: none;
+}
+
+body.dashboard #content-main .module table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+/* =========================================================
+   03. APP CAPTION
+   ========================================================= */
+
+body.dashboard #content-main .module caption {
+  box-sizing: border-box;
+  width: 100%;
+  padding-block: 0.8rem;
+  padding-inline: 1rem;
+  margin: 0;
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+  border: 0;
+  border-block-end: 1px solid var(--ara-border);
+  border-radius: 0;
+  font-family: var(--ara-font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  caption-side: top;
+}
+
+body.dashboard #content-main .module caption a.section {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  color: inherit;
+  font-family: var(--ara-font);
+  font-weight: inherit;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+body.dashboard #content-main .module caption a.section::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  background-color: var(--ara-gold);
+  -webkit-mask-image: url("../img/shamseh.svg");
+  mask-image: url("../img/shamseh.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* =========================================================
+   04. MODEL ROWS
+   ========================================================= */
+
+body.dashboard #content-main .module table tbody tr {
+  border-block-end: 1px solid var(--ara-hairline);
+}
+
+body.dashboard #content-main .module table tbody tr:last-child {
+  border-block-end: 0;
+}
+
+body.dashboard #content-main .module table tbody th,
+body.dashboard #content-main .module table tbody td {
+  box-sizing: border-box;
+  padding-block: 0.65rem;
+  padding-inline: 0.5rem;
+  vertical-align: middle;
+  font-family: var(--ara-font);
+}
+
+body.dashboard #content-main .module table tbody th {
+  width: auto;
+  min-width: 0;
+  padding-inline-start: 1rem;
+  text-align: start;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+body.dashboard #content-main .module table tbody th a {
+  color: var(--ara-text);
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+body.dashboard #content-main .module table tbody th a:hover {
+  color: var(--ara-primary);
+}
+
+body.dashboard #content-main .module table tbody td {
+  width: 1%;
+  text-align: end;
+  white-space: nowrap;
+}
+
+body.dashboard #content-main .module table tbody td:last-child {
+  padding-inline-end: 1rem;
+}
+
+/* =========================================================
+   05. ADD / CHANGE BUTTONS
+   ========================================================= */
+
+body.dashboard #content-main .module table tbody td a.addlink,
+body.dashboard #content-main .module table tbody td a.changelink {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-block: 0.35rem;
+  padding-inline: 0.65rem;
+  border: 1px solid transparent;
+  border-radius: var(--ara-radius-sm);
+  background-image: none;
+  font-family: var(--ara-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+body.dashboard #content-main .module table tbody td a.addlink {
+  background-color: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+}
+
+body.dashboard #content-main .module table tbody td a.addlink::before {
+  content: "+";
+  font-weight: 700;
+}
+
+body.dashboard #content-main .module table tbody td a.changelink {
+  background-color: var(--ara-surface-alt);
+  color: var(--ara-text-quiet);
+}
+
+body.dashboard #content-main .module table tbody td a.addlink:hover,
+body.dashboard #content-main .module table tbody td a.changelink:hover {
+  background-color: var(--ara-primary);
+  border-color: var(--ara-primary);
+  color: var(--ara-primary-fg);
+}
+
+/* =========================================================
+   06. RECENT ACTIONS CARD
+   ========================================================= */
+
+body.dashboard #content-related #recent-actions-module,
+body.dashboard #content > #recent-actions-module {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ara-surface);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius);
+  box-shadow: none;
+}
+
+body.dashboard #recent-actions-module h2 {
+  margin: 0;
+  padding-block: 1rem;
+  padding-inline: 1rem;
+  border-block-end: 1px solid var(--ara-border);
+  color: var(--ara-text);
+  font-family: var(--ara-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+body.dashboard #recent-actions-module h3 {
+  margin: 0;
+  padding-block: 0.6rem;
+  padding-inline: 1rem;
+  color: var(--ara-text-quiet);
+  font-family: var(--ara-font);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+body.dashboard #recent-actions-module ul.actionlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.dashboard #recent-actions-module ul.actionlist li {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.8rem;
+  padding-inline: 1rem;
+  border-block-end: 1px solid var(--ara-hairline);
+  background-image: none;
+  color: var(--ara-text);
+  font-family: var(--ara-font);
+}
+
+body.dashboard #recent-actions-module ul.actionlist li:last-child {
+  border-block-end: 0;
+}
+
+body.dashboard #recent-actions-module ul.actionlist li::before {
+  content: "";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border-radius: var(--ara-radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.dashboard #recent-actions-module ul.actionlist li.addlink::before {
+  content: "+";
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary);
+}
+
+body.dashboard #recent-actions-module ul.actionlist li.changelink::before {
+  content: "✎";
+  background: var(--ara-surface-alt);
+  color: var(--ara-gold);
+}
+
+body.dashboard #recent-actions-module ul.actionlist li.deletelink::before {
+  content: "×";
+  background: var(--ara-danger-soft);
+  color: var(--ara-danger);
+}
+
+body.dashboard #recent-actions-module ul.actionlist li a {
+  color: var(--ara-link);
+  text-decoration: none;
+}
+
+body.dashboard #recent-actions-module ul.actionlist li a:hover {
+  color: var(--ara-primary);
+}
+
+/* =========================================================
+   07. RESPONSIVE LAYOUT
+   ========================================================= */
+
+@media (max-width: 900px) {
+  body.dashboard #content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.dashboard #content-main {
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.dashboard #content-related {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  body.dashboard #content-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =========================================================
+   08. FOCUS & REDUCED MOTION
+   ========================================================= */
+
+body.dashboard #content-main .module caption a.section:focus-visible,
+body.dashboard #content-main .module table tbody th a:focus-visible,
+body.dashboard #content-main .module table tbody td a.addlink:focus-visible,
+body.dashboard #content-main .module table tbody td a.changelink:focus-visible,
+body.dashboard #recent-actions-module ul.actionlist li a:focus-visible {
+  outline: none;
+  box-shadow: var(--ara-focus);
+  border-radius: var(--ara-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.dashboard #content-main .module table tbody td a.addlink,
+  body.dashboard #content-main .module table tbody td a.changelink {
+    transition: none;
+  }
+}
