@@ -1,25 +1,23 @@
 
 /*
  * django-ara-admin
- * sidebar.css
+ * Navigation Sidebar — Stage 2
  *
- * Stage 2 — Navigation Sidebar
- *
- * Design identity:
- * - Inspired by refined Iranian architectural geometry
- * - Restrained turquoise framing
- * - Subtle saffron Shamsa
+ * Design:
+ * - Refined Iranian architectural identity
+ * - Restrained turquoise accents
+ * - Subtle saffron Shamsa indicator
  * - Consistent 8px corner system
- * - Calm and elegant interaction states
+ * - Calm interaction states
  *
  * Compatibility:
  * - Django 5.2 / 6.0 / 6.1
- * - Light / Dark / Auto
- * - RTL / LTR
+ * - Light / Dark / Auto themes
+ * - RTL / LTR layouts
  *
- * Rules:
+ * Guidelines:
  * - Ara design tokens only
- * - Logical CSS properties only
+ * - Logical CSS properties
  * - No !important
  * - No external dependencies
  * - No Django template overrides
@@ -37,7 +35,6 @@
 #nav-sidebar {
   box-sizing: border-box;
 
-  min-block-size: 100vh;
   align-self: stretch;
 
   padding-block: 0.75rem 1.5rem;
@@ -61,11 +58,6 @@
 /* =========================================================
    02. CONSISTENT CORNER SYSTEM
    ========================================================= */
-
-/*
- * All small interactive surfaces use the same
- * design-token radius as Ara buttons and fields.
- */
 
 #nav-sidebar button,
 #nav-sidebar .button,
@@ -104,41 +96,27 @@
 
 
 /* =========================================================
-   04. ARCHITECTURAL APP CAPTIONS
+   04. APP CAPTIONS
    ========================================================= */
 
-/*
- * Inspired by the restrained framing of Iranian architecture.
- *
- * The inline accent acts as a subtle architectural border.
- * No repetitive decorative patterns are used.
- *
- * Light:
- * - Soft turquoise surface
- * - Balanced foreground contrast
- *
- * Dark:
- * - Clearly visible framed surface
- * - Controlled contrast
- */
+/* Base caption */
 
 #nav-sidebar .module caption {
   padding-block: 0.5rem;
   padding-inline: 0.65rem;
 
-  background: var(--ara-primary-soft);
+  background: transparent;
   color: var(--ara-primary-soft-fg);
 
   border: 1px solid var(--ara-border);
   border-inline-start: 3px solid var(--ara-primary);
-
   border-radius: var(--ara-radius-sm);
 
   font-family: var(--ara-font);
   font-size: 0.84rem;
   font-weight: 700;
 
-  letter-spacing: 0.035em;
+  letter-spacing: normal;
   line-height: 1.5;
 
   text-align: start;
@@ -154,7 +132,7 @@
 
 #nav-sidebar .module:has(tr.current-model) caption {
   border: 1px solid var(--ara-border);
-  border-inline-start: 3px solid var(--ara-gold);
+  border-inline-start: 3.5px solid var(--ara-gold);
   border-radius: var(--ara-radius-sm);
 
   transition:
@@ -162,17 +140,33 @@
     background-color 160ms ease,
     border-color 160ms ease;
 }
+/* Letter spacing for LTR captions only */
+
+[dir="ltr"] #nav-sidebar .module caption {
+  letter-spacing: 0.035em;
+}
+/* Current application */
+
+#nav-sidebar .module.current-app caption {
+  border-inline-start-color: var(--ara-gold);
+}
+
+/* Caption hover */
+
+#nav-sidebar .module caption:hover {
+  background: var(--ara-surface);
+  border-color: var(--ara-primary);
+}
 
 /* Active caption hover */
 
 #nav-sidebar .module:has(tr.current-model) caption:hover {
-  border-color: var(--ara-gold);
-  border-inline-start-color: var(--ara-gold);
-
   background: var(--ara-surface);
   color: var(--ara-primary-soft-fg);
-}
 
+  border-color: var(--ara-gold);
+  border-inline-start-color: var(--ara-gold);
+}
 
 
 /* Caption links */
@@ -207,18 +201,10 @@
   text-align: start;
   text-decoration: none;
 
-  transition:
-    color 160ms ease;
+  transition: color 160ms ease;
 }
 
-
-/* Caption hover:
-   Calm surface transition, without chip-like appearance. */
-
-#nav-sidebar .module caption:hover {
-  background: var(--ara-surface);
-  border-color: var(--ara-primary);
-}
+/* Caption link hover */
 
 #nav-sidebar .module caption a:hover,
 #nav-sidebar .module caption a.section:hover {
@@ -227,7 +213,6 @@
 
   text-decoration: none;
 }
-
 
 /* Caption keyboard focus */
 
@@ -240,13 +225,6 @@
   box-shadow: var(--ara-focus);
 
   border-radius: var(--ara-radius-sm);
-}
-
-
-/* Current application */
-
-#nav-sidebar .module.current-app caption {
-  border-inline-start-color: var(--ara-gold);
 }
 
 
@@ -268,6 +246,8 @@
    06. MODEL ROW STRUCTURE
    ========================================================= */
 
+/* Table cells */
+
 #nav-sidebar .module table tbody tr th,
 #nav-sidebar .module table tbody tr td {
   padding-block: 0.55rem;
@@ -280,8 +260,7 @@
   border-block-end: 1px solid var(--ara-hairline);
 }
 
-
-/* Model name */
+/* Model name cell */
 
 #nav-sidebar .module table tbody tr th {
   inline-size: 100%;
@@ -292,14 +271,12 @@
   word-break: normal;
 }
 
-
 /* Action cell */
 
 #nav-sidebar .module table tbody tr td {
   text-align: end;
   white-space: nowrap;
 }
-
 
 /* Model links */
 
@@ -321,15 +298,12 @@
   line-height: 1.45;
 
   text-decoration: none;
-
   overflow-wrap: anywhere;
 
   border-radius: var(--ara-radius-sm);
 
-  transition:
-    color 140ms ease;
+  transition: color 140ms ease;
 }
-
 
 /* Model link hover */
 
@@ -342,24 +316,28 @@
    07. MODEL HOVER
    ========================================================= */
 
-/*
- * A continuous row highlight rather than separate pills.
- */
+/* Continuous row highlight */
 
 #nav-sidebar .module table tbody tr:not(.current-model):hover th,
 #nav-sidebar .module table tbody tr:not(.current-model):hover td {
   background: var(--ara-primary-soft);
 }
 
+/* Leading corners */
+
 #nav-sidebar .module table tbody tr:not(.current-model):hover th {
   border-start-start-radius: var(--ara-radius-sm);
   border-end-start-radius: var(--ara-radius-sm);
 }
 
+/* Trailing corners */
+
 #nav-sidebar .module table tbody tr:not(.current-model):hover td {
   border-start-end-radius: var(--ara-radius-sm);
   border-end-end-radius: var(--ara-radius-sm);
 }
+
+/* Hovered model link */
 
 #nav-sidebar .module table tbody tr:not(.current-model):hover th a {
   color: var(--ara-primary);
@@ -370,6 +348,8 @@
    08. KEYBOARD ACCESSIBILITY
    ========================================================= */
 
+/* Visible focus indicator */
+
 #nav-sidebar .module table tbody tr th a:focus-visible,
 #nav-sidebar .module table tbody tr td a:focus-visible {
   outline: none;
@@ -379,7 +359,6 @@
   box-shadow: var(--ara-focus);
 }
 
-
 /* Focused row */
 
 #nav-sidebar .module table tbody tr:not(.current-model):focus-within th,
@@ -387,15 +366,21 @@
   background: var(--ara-primary-soft);
 }
 
+/* Focused row leading corners */
+
 #nav-sidebar .module table tbody tr:not(.current-model):focus-within th {
   border-start-start-radius: var(--ara-radius-sm);
   border-end-start-radius: var(--ara-radius-sm);
 }
 
+/* Focused row trailing corners */
+
 #nav-sidebar .module table tbody tr:not(.current-model):focus-within td {
   border-start-end-radius: var(--ara-radius-sm);
   border-end-end-radius: var(--ara-radius-sm);
 }
+
+/* Focused model link */
 
 #nav-sidebar .module table tbody tr:not(.current-model):focus-within th a {
   color: var(--ara-primary-soft-fg);
@@ -406,19 +391,12 @@
    09. CURRENT MODEL
    ========================================================= */
 
-/*
- * Current model:
- * - Soft turquoise surface
- * - Consistent corner geometry
- * - Clear foreground
- * - Saffron Shamsa
- */
+/* Active model surface */
 
 #nav-sidebar .module table tbody tr.current-model th,
 #nav-sidebar .module table tbody tr.current-model td {
   background: var(--ara-primary-soft);
 }
-
 
 /* Leading corners */
 
@@ -427,7 +405,6 @@
   border-end-start-radius: var(--ara-radius-sm);
 }
 
-
 /* Trailing corners */
 
 #nav-sidebar .module table tbody tr.current-model td {
@@ -435,14 +412,12 @@
   border-end-end-radius: var(--ara-radius-sm);
 }
 
-
 /* Active model label */
 
 #nav-sidebar .module table tbody tr.current-model th a {
   color: var(--ara-primary-soft-fg);
   font-weight: 600;
 }
-
 
 /* Active model focus */
 
@@ -459,18 +434,12 @@
    10. SHAMSA INDICATOR
    ========================================================= */
 
-/*
- * Local eight-pointed Shamsa.
- * Used only for the active model.
- *
- * Saffron remains an accent, never a text color.
- */
+/* Saffron eight-pointed Shamsa for the active model */
 
 #nav-sidebar .module table tbody tr.current-model th a::before {
   content: "";
 
   display: inline-block;
-
   flex: 0 0 auto;
 
   inline-size: 0.8rem;
@@ -533,7 +502,6 @@
     border-color 140ms ease;
 }
 
-
 /* Plus sign */
 
 #nav-sidebar .module table tbody tr td a.addlink::before {
@@ -549,8 +517,7 @@
   line-height: 1;
 }
 
-
-/* Add hover */
+/* Add button hover */
 
 #nav-sidebar .module table tbody tr td a.addlink:hover {
   background: var(--ara-primary);
@@ -559,8 +526,7 @@
   border-color: var(--ara-primary);
 }
 
-
-/* Add focus */
+/* Add button focus */
 
 #nav-sidebar .module table tbody tr td a.addlink:focus-visible {
   background: var(--ara-primary);
@@ -574,7 +540,7 @@
 
 
 /* =========================================================
-   12. ADD BUTTON ON CURRENT MODEL
+   12. ADD BUTTON — CURRENT MODEL
    ========================================================= */
 
 #nav-sidebar .module table tbody tr.current-model td a.addlink {
@@ -583,6 +549,8 @@
 
   border-color: var(--ara-border);
 }
+
+/* Active model add button hover and focus */
 
 #nav-sidebar .module table tbody tr.current-model td a.addlink:hover,
 #nav-sidebar .module table tbody tr.current-model td a.addlink:focus-visible {
@@ -597,6 +565,8 @@
    13. TABLE DIVIDERS
    ========================================================= */
 
+/* Remove divider from active and final rows */
+
 #nav-sidebar .module table tbody tr.current-model th,
 #nav-sidebar .module table tbody tr.current-model td,
 #nav-sidebar .module table tbody tr:last-child th,
@@ -604,6 +574,10 @@
   border-block-end: 0;
 }
 
+#nav-sidebar .module table tbody tr:has(+ tr.current-model) th,
+#nav-sidebar .module table tbody tr:has(+ tr.current-model) td {
+  border-block-end: 0;
+}
 
 /* =========================================================
    14. NAVIGATION FILTER
@@ -638,7 +612,6 @@
     box-shadow 140ms ease;
 }
 
-
 /* Placeholder */
 
 #nav-sidebar #nav-filter::placeholder {
@@ -646,13 +619,11 @@
   opacity: 1;
 }
 
-
 /* Filter hover */
 
 #nav-sidebar #nav-filter:hover {
   border-color: var(--ara-primary);
 }
-
 
 /* Filter focus */
 
@@ -665,20 +636,19 @@
 
 
 /* =========================================================
-   15. COLLAPSE / EXPAND BUTTON
+   15. SIDEBAR COLLAPSE / EXPAND BUTTON
    ========================================================= */
 
 /*
  * Django places this button outside #nav-sidebar.
  *
  * Preserve Django's original:
- * - Width
- * - Flex basis
+ * - Width and flex basis
  * - Positioning
  * - Arrow behavior
  * - JavaScript interactions
  *
- * Only appearance is customized.
+ * Only visual appearance is customized.
  */
 
 #toggle-nav-sidebar {
@@ -699,7 +669,6 @@
     box-shadow 140ms ease;
 }
 
-
 /* Toggle hover */
 
 #toggle-nav-sidebar:hover {
@@ -708,7 +677,6 @@
 
   border-color: var(--ara-primary);
 }
-
 
 /* Toggle focus */
 
@@ -735,35 +703,4 @@
     transition-duration: 0.01ms;
   }
 }
-
-/* Persian architectural decoration
-
-#nav-sidebar::after {
-  content: "";
-  display: block;
-
-  inline-size: 100%;
-  max-inline-size: 100%;
-  block-size: 8rem;
-
-  margin-block-start: 1.25rem;
-
-  background-color: var(--ara-primary);
-  opacity: 0.13;
-
-  -webkit-mask: url("../img/sidebar-architecture.svg")
-    center bottom / contain no-repeat;
-
-  mask: url("../img/sidebar-architecture.svg")
-    center bottom / contain no-repeat;
-
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  #nav-sidebar::after {
-    block-size: 5rem;
-    margin-block-start: 0.75rem;
-  }
-} */
 
