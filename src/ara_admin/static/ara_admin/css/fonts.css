@@ -5,11 +5,3 @@
     font-weight: 100 900;
     font-display: swap;
 }
-
-html, body {
-    font-family: "Vazirmatn", sans-serif;
-}
-
-button, input, select, textarea {
-    font-family: inherit;
-}
