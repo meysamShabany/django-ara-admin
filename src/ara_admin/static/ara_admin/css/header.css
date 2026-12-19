@@ -6,21 +6,21 @@
 #header {
     box-sizing: border-box;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px 24px;
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+    overflow: visible;
     padding-block: 12px 18px;
     padding-inline: clamp(16px, 3vw, 40px);
     background-color: var(--ara-frame);
     color: var(--ara-frame-fg);
     border-bottom: 0;
+    z-index: 20;
 }
 
-/* Keep internal pages header at the expected height */
 body:not(.login) #header {
     height: auto;
     min-height: 65px;
@@ -52,7 +52,7 @@ body:not(.login) #header::before {
 }
 
 #branding {
-    flex: 1 1 16rem;
+    flex: 1 1 auto;
     min-width: 0;
 }
 
@@ -64,6 +64,7 @@ body:not(.login) #header::before {
     margin: 0;
     font-size: 21px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 /* Shamseh beside site name */
@@ -94,50 +95,84 @@ body:not(.login) #site-name::before {
     text-decoration: underline;
 }
 
-/* User tools */
+/* User tools container */
 #user-tools {
+    position: relative;
     flex: 0 1 auto;
-    max-width: 100%;
     min-width: 0;
+    max-width: 100%;
     margin-inline-start: auto;
     color: var(--ara-frame-fg);
     font-size: 13px;
     text-align: end;
-    overflow-wrap: anywhere;
 }
 
-#user-tools a {
+/* Inline tools */
+.ara-tools-inline {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 12px;
+    width: max-content;
+    white-space: nowrap;
+}
+
+.ara-welcome {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* User avatar */
+.ara-user-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--ara-primary);
+    color: var(--ara-primary-fg);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
+/* User links */
+.ara-tools-inline a {
     display: inline-block;
-    margin-inline-start: 12px;
     color: var(--ara-frame-fg);
 }
 
-#user-tools form {
-    display: inline-block;
+.ara-tools-inline form {
+    display: inline-flex;
     margin: 0;
-    vertical-align: middle;
 }
 
-#user-tools form button,
-#user-tools form input[type="submit"] {
+.ara-tools-inline form button,
+.ara-tools-inline form input[type="submit"] {
     padding: 0;
     border: 0;
-    background-color: var(--ara-frame);
+    background: transparent;
     color: var(--ara-frame-fg);
     font: inherit;
     cursor: pointer;
 }
 
-#user-tools form button:hover,
-#user-tools form input[type="submit"]:hover {
+.ara-tools-inline form button:hover,
+.ara-tools-inline form input[type="submit"]:hover {
     text-decoration: underline;
 }
 
-/* Django theme toggle */
+/* Theme toggle */
 #header .theme-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 36px;
     width: 36px;
     height: 36px;
     padding: 7px;
@@ -164,6 +199,72 @@ body:not(.login) #site-name::before {
 #header .theme-toggle:focus-visible {
     outline: 2px solid var(--ara-frame-fg);
     outline-offset: 3px;
+}
+
+/* Hamburger button: hidden in normal layout */
+.ara-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--ara-frame-fg);
+    border-radius: 8px;
+    background: var(--ara-frame);
+    color: var(--ara-frame-fg);
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Collapsed layout */
+#user-tools.ara-menu-collapsed .ara-menu-toggle {
+    display: inline-flex;
+}
+
+#user-tools.ara-menu-collapsed .ara-tools-inline {
+    display: none;
+}
+
+/* Open hamburger menu */
+#user-tools.ara-menu-collapsed.ara-menu-open .ara-tools-inline {
+    position: absolute;
+    top: calc(100% + 10px);
+    inset-inline-end: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 16px;
+    border: 1px solid var(--ara-frame-fg);
+    border-radius: 10px;
+    background-color: var(--ara-frame);
+    color: var(--ara-frame-fg);
+    text-align: start;
+    white-space: normal;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+#user-tools.ara-menu-collapsed.ara-menu-open .ara-welcome {
+    flex-wrap: wrap;
+}
+
+#user-tools.ara-menu-collapsed.ara-menu-open .ara-tools-inline a,
+#user-tools.ara-menu-collapsed.ara-menu-open .ara-tools-inline form {
+    display: block;
+    margin: 0;
+}
+
+#user-tools.ara-menu-collapsed.ara-menu-open .ara-tools-inline .theme-toggle {
+    display: inline-flex;
 }
 
 /* Six-pixel Tile strip */
@@ -197,7 +298,6 @@ body:not(.login) #header::after {
     overflow-wrap: anywhere;
 }
 
-/* Support ordered-list breadcrumbs */
 .breadcrumbs ol,
 ol.breadcrumbs {
     display: flex;
@@ -218,12 +318,7 @@ ol.breadcrumbs {
     align-items: center;
 }
 
-.breadcrumbs li + li::before {
-    content: "›";
-    margin-inline: 7px;
-    color: var(--ara-text-quiet);
-}
-
+/* Django 6.1 already supplies breadcrumb separators */
 .breadcrumbs a {
     color: var(--ara-link);
     text-decoration: none;
@@ -233,71 +328,31 @@ ol.breadcrumbs {
     text-decoration: underline;
 }
 
-/* Mobile responsive layout */
 @media (max-width: 767px) {
     #header {
-        align-items: flex-start;
         padding-block: 12px 18px;
         padding-inline: 16px;
-    }
-
-    #branding {
-        flex-basis: 100%;
     }
 
     #site-name {
         font-size: 18px;
     }
-
-    #user-tools {
-        flex-basis: 100%;
-        max-width: 100%;
-        margin-inline-start: 0;
-        font-size: 13px;
-        text-align: start;
-    }
-
-    #user-tools a {
-        max-width: 100%;
-        margin-block: 6px;
-        margin-inline-start: 0;
-    }
-
-    #user-tools form {
-        margin-block: 6px;
-    }
-
-    #user-tools .theme-toggle {
-        margin-block: 6px;
-    }
-
-    .breadcrumbs {
-        padding-block: 10px;
-        padding-inline: 16px;
-        font-size: 13px;
-    }
-
-    ol.breadcrumbs {
-        padding-block: 10px;
-        padding-inline: 16px;
-    }
+}
+/* Keep hamburger button inside the header */
+#user-tools.ara-menu-collapsed {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    align-self: center;
+    margin-inline-start: auto;
+    padding: 0;
 }
 
-/* User Avatar */
-.ara-user-avatar {
+#user-tools.ara-menu-collapsed .ara-menu-toggle {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 32px;
-    width: 32px;
-    height: 32px;
-    margin-inline-end: 8px;
-    border-radius: 50%;
-    background-color: var(--ara-primary);
-    color: var(--ara-primary-fg);
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1;
-    vertical-align: middle;
-    text-align: center;
+    margin: 0;
+    z-index: 3;
 }
