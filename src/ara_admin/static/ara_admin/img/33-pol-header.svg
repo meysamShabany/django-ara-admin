@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 220" preserveAspectRatio="none" role="img" aria-labelledby="title desc">
+  <title id="title">شب سی‌وسه‌پل</title>
+  <desc id="desc">نمای شبانه‌ی برداری سی‌وسه‌پل با قوس‌های نورانی طلایی، آسمان فیروزه‌ای تیره و انعکاس چراغ‌ها روی آب.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#087b78"/>
+      <stop offset=".38" stop-color="#075b5b"/>
+      <stop offset="1" stop-color="#032c32"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07505a" stop-opacity=".92"/>
+      <stop offset=".38" stop-color="#063c46" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#021d28"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5b6"/>
+      <stop offset=".35" stop-color="#ffd66f"/>
+      <stop offset=".72" stop-color="#d99a37"/>
+      <stop offset="1" stop-color="#8b5926"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9c65e" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#20b8b0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="50%" cy="72%" r="58%">
+      <stop offset="0" stop-color="#26c6b7" stop-opacity=".25"/>
+      <stop offset=".55" stop-color="#0c918d" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#042a31" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-30%" y="-50%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="lampGlow" x="-250%" y="-250%" width="600%" height="600%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="smallArches" width="27" height="39" patternUnits="userSpaceOnUse">
+      <path d="M1 38 V23 Q13.5 2 26 23 V38" fill="none" stroke="#e9bb62" stroke-width="1.35" opacity=".8"/>
+      <path d="M4 38 V24 Q13.5 8 23 24 V38" fill="none" stroke="#fff0ad" stroke-width=".65" opacity=".6"/>
+      <path d="M0 38 H27" fill="none" stroke="#ffd77b" stroke-width="1" opacity=".7"/>
+      <path d="M13.5 4 V0" stroke="#ffd77b" stroke-width="1" opacity=".7"/>
+    </pattern>
+    <pattern id="mainArches" width="54" height="77" patternUnits="userSpaceOnUse">
+      <path d="M1 76 V49 Q27 1 53 49 V76" fill="none" stroke="#f3c36a" stroke-width="2.05"/>
+      <path d="M6 76 V51 Q27 13 48 51 V76" fill="none" stroke="#ffe4a0" stroke-width=".9" opacity=".78"/>
+      <path d="M0 76 H54" stroke="#f4c56f" stroke-width="2"/>
+      <path d="M2 5 V76 M52 5 V76" stroke="#e8b65a" stroke-width="1.2" opacity=".8"/>
+      <path d="M8 76 V69 H46 V76" fill="none" stroke="#ffdf92" stroke-width=".7" opacity=".65"/>
+    </pattern>
+    <pattern id="waterRipples" width="160" height="42" patternUnits="userSpaceOnUse">
+      <path d="M8 8 Q30 5 54 8 T104 8" fill="none" stroke="#65d4cb" stroke-width=".8" opacity=".22"/>
+      <path d="M70 18 Q92 15 118 18 T155 18" fill="none" stroke="#f2c56b" stroke-width=".9" opacity=".25"/>
+      <path d="M0 31 Q18 28 39 31 T80 31" fill="none" stroke="#36b9b2" stroke-width=".7" opacity=".25"/>
+    </pattern>
+    <g id="tree" fill="#032f34" stroke="#0d7773" stroke-width="1" opacity=".8">
+      <path d="M0 0 L-13 29 H-6 L-19 48 H19 L6 29 H13 Z"/>
+      <path d="M0 47 V65" stroke-width="3"/>
+    </g>
+    <g id="lamp">
+      <path d="M0 0 V-10 M-4 -10 H4 L2 -15 H-2 Z" fill="#f5cb70" stroke="#f5cb70" stroke-width="1"/>
+      <circle cy="-10" r="3" fill="#fff1b1" filter="url(#lampGlow)"/>
+    </g>
+  </defs>
+
+  <!-- Night sky and teal atmosphere -->
+  <rect width="1920" height="220" fill="url(#sky)"/>
+  <rect width="1920" height="220" fill="url(#horizonGlow)"/>
+  <path d="M0 48 Q230 10 450 40 T900 34 T1380 36 T1920 20 V0 H0Z" fill="#0a9b91" opacity=".12"/>
+  <g fill="#d5f3d9" opacity=".55">
+    <circle cx="105" cy="28" r="1.1"/><circle cx="232" cy="51" r=".8"/><circle cx="380" cy="21" r="1"/>
+    <circle cx="544" cy="39" r=".8"/><circle cx="714" cy="17" r="1"/><circle cx="1190" cy="29" r=".9"/>
+    <circle cx="1475" cy="17" r="1"/><circle cx="1624" cy="48" r=".8"/><circle cx="1810" cy="26" r="1"/>
+  </g>
+  <circle cx="1668" cy="35" r="14" fill="#ffe6a1" opacity=".12" filter="url(#softGlow)"/>
+  <circle cx="1668" cy="35" r="8.5" fill="#f7e7b5" opacity=".72"/>
+  <circle cx="1665" cy="32" r="8.5" fill="#087b78" opacity=".5"/>
+
+  <!-- Distant foliage and Persian garden silhouettes -->
+  <g opacity=".7">
+    <use xlink:href="#tree" transform="translate(24 42) scale(1.05)"/>
+    <use xlink:href="#tree" transform="translate(68 47) scale(.8)"/>
+    <use xlink:href="#tree" transform="translate(124 44) scale(1.15)"/>
+    <use xlink:href="#tree" transform="translate(180 48) scale(.72)"/>
+    <use xlink:href="#tree" transform="translate(1744 45) scale(.85)"/>
+    <use xlink:href="#tree" transform="translate(1802 41) scale(1.15)"/>
+    <use xlink:href="#tree" transform="translate(1864 48) scale(.86)"/>
+    <use xlink:href="#tree" transform="translate(1900 43) scale(1.05)"/>
+  </g>
+  <path d="M0 85 Q45 65 84 83 T168 82 T252 85 T336 80 T420 86 T504 80 T588 86 T672 82 T756 85 T840 80 T924 84 T1008 80 T1092 85 T1176 80 T1260 86 T1344 80 T1428 85 T1512 80 T1596 85 T1680 80 T1764 86 T1848 80 T1920 84 V110 H0Z" fill="#032d33" opacity=".6"/>
+
+  <!-- Water plane behind the bridge -->
+  <rect x="0" y="150" width="1920" height="70" fill="url(#water)"/>
+  <rect x="0" y="151" width="1920" height="69" fill="url(#waterRipples)" opacity=".9"/>
+
+  <!-- Golden bridge glow -->
+  <g filter="url(#softGlow)" opacity=".65">
+    <path d="M68 79 H1852 V159 H68Z" fill="none" stroke="#f0b94f" stroke-width="5"/>
+    <path d="M68 83 H1852" stroke="#fff0ad" stroke-width="3"/>
+  </g>
+
+  <!-- Bridge body: exactly 33 lower bays across the span -->
+  <g>
+    <rect x="69" y="83" width="1782" height="78" fill="#07383a" opacity=".87"/>
+    <rect x="69" y="84" width="1782" height="77" fill="url(#mainArches)"/>
+    <rect x="69" y="83" width="1782" height="39" fill="url(#smallArches)"/>
+    <path d="M66 83 H1854 M66 121 H1854 M66 159 H1854" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+    <path d="M70 87 H1850 M70 155 H1850" fill="none" stroke="#fff0b0" stroke-width=".9" opacity=".76"/>
+    <path d="M69 83 V161 M1851 83 V161" stroke="#f2c66f" stroke-width="3"/>
+  </g>
+
+  <!-- Central raised pavilion / gateway -->
+  <g filter="url(#softGlow)">
+    <path d="M917 83 V56 H1003 V83" fill="#0a4847" stroke="#ffdc8a" stroke-width="2.8"/>
+    <path d="M928 83 V64 H992 V83" fill="none" stroke="#fff0b2" stroke-width="1.4"/>
+    <path d="M939 83 V72 Q960 39 981 72 V83" fill="#082f35" stroke="#ffcf70" stroke-width="2.2"/>
+    <path d="M912 56 H1008 L1001 49 H919Z" fill="#e3ac51" stroke="#fff0b3" stroke-width="1.4"/>
+    <path d="M955 49 L960 38 L965 49" fill="#ffd978"/>
+  </g>
+
+  <!-- Individual warm lamps along both levels -->
+  <g filter="url(#lampGlow)">
+    <use xlink:href="#lamp" transform="translate(86 83)"/><use xlink:href="#lamp" transform="translate(140 83)"/>
+    <use xlink:href="#lamp" transform="translate(194 83)"/><use xlink:href="#lamp" transform="translate(248 83)"/>
+    <use xlink:href="#lamp" transform="translate(302 83)"/><use xlink:href="#lamp" transform="translate(356 83)"/>
+    <use xlink:href="#lamp" transform="translate(410 83)"/><use xlink:href="#lamp" transform="translate(464 83)"/>
+    <use xlink:href="#lamp" transform="translate(518 83)"/><use xlink:href="#lamp" transform="translate(572 83)"/>
+    <use xlink:href="#lamp" transform="translate(626 83)"/><use xlink:href="#lamp" transform="translate(680 83)"/>
+    <use xlink:href="#lamp" transform="translate(734 83)"/><use xlink:href="#lamp" transform="translate(788 83)"/>
+    <use xlink:href="#lamp" transform="translate(842 83)"/><use xlink:href="#lamp" transform="translate(896 83)"/>
+    <use xlink:href="#lamp" transform="translate(1024 83)"/><use xlink:href="#lamp" transform="translate(1078 83)"/>
+    <use xlink:href="#lamp" transform="translate(1132 83)"/><use xlink:href="#lamp" transform="translate(1186 83)"/>
+    <use xlink:href="#lamp" transform="translate(1240 83)"/><use xlink:href="#lamp" transform="translate(1294 83)"/>
+    <use xlink:href="#lamp" transform="translate(1348 83)"/><use xlink:href="#lamp" transform="translate(1402 83)"/>
+    <use xlink:href="#lamp" transform="translate(1456 83)"/><use xlink:href="#lamp" transform="translate(1510 83)"/>
+    <use xlink:href="#lamp" transform="translate(1564 83)"/><use xlink:href="#lamp" transform="translate(1618 83)"/>
+    <use xlink:href="#lamp" transform="translate(1672 83)"/><use xlink:href="#lamp" transform="translate(1726 83)"/>
+    <use xlink:href="#lamp" transform="translate(1780 83)"/><use xlink:href="#lamp" transform="translate(1834 83)"/>
+  </g>
+
+  <!-- Reflected bridge lights on the water -->
+  <g opacity=".62">
+    <path d="M69 163 H1851" stroke="#eab75b" stroke-width="1.3" opacity=".8"/>
+    <path d="M69 166 H1851" stroke="#55c9bd" stroke-width="1" opacity=".32"/>
+    <path d="M69 168 H1851" stroke="#f4c66d" stroke-width=".8" opacity=".45"/>
+    <path d="M78 164 V184 M132 164 V194 M186 164 V180 M240 164 V198 M294 164 V185 M348 164 V193 M402 164 V179 M456 164 V196 M510 164 V184 M564 164 V198 M618 164 V183 M672 164 V193 M726 164 V181 M780 164 V198 M834 164 V184 M888 164 V193 M1032 164 V188 M1086 164 V198 M1140 164 V181 M1194 164 V195 M1248 164 V182 M1302 164 V198 M1356 164 V184 M1410 164 V193 M1464 164 V180 M1518 164 V198 M1572 164 V184 M1626 164 V194 M1680 164 V182 M1734 164 V198 M1788 164 V185 M1842 164 V194" stroke="url(#reflection)" stroke-width="3.2"/>
+    <path d="M85 174 H114 M150 182 H174 M206 171 H230 M260 187 H281 M316 176 H337 M370 183 H392 M424 172 H446 M478 188 H499 M532 176 H554 M586 184 H608 M640 171 H662 M694 188 H716 M748 176 H770 M802 183 H824 M856 172 H878 M910 188 H932 M988 178 H1010 M1042 186 H1064 M1096 173 H1118 M1150 188 H1172 M1204 176 H1226 M1258 185 H1280 M1312 172 H1334 M1366 188 H1388 M1420 176 H1442 M1474 185 H1496 M1528 172 H1550 M1582 188 H1604 M1636 176 H1658 M1690 185 H1712 M1744 172 H1766 M1798 188 H1820" stroke="#f3c66e" stroke-width="1.2" opacity=".48"/>
+  </g>
+
+  <!-- Fine shoreline glint -->
+  <path d="M0 218 Q210 215 420 218 T840 218 T1260 218 T1680 218 T1920 218" fill="none" stroke="#28a9a2" stroke-width="2" opacity=".48"/>
+  <path d="M0 220 H1920" stroke="#f0c66f" stroke-width="1" opacity=".45"/>
+</svg>

@@ -1,22 +1,21 @@
-
 /* ========================================
    ARA Admin - Header and Breadcrumbs
    ======================================== */
 
-/* Main header */
+/* Main header - cinematic 33 Pol night scene */
 #header {
     box-sizing: border-box;
     display: flex;
     flex-wrap: nowrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 12px 24px;
     position: relative;
     isolation: isolate;
     overflow: visible;
-    padding-block: 12px 18px;
+    padding-block: 12px 68px;
     padding-inline: clamp(16px, 3vw, 40px);
-    background-color: var(--ara-frame);
+    background-color: #06464a;
     color: var(--ara-frame-fg);
     border-bottom: 0;
     z-index: 20;
@@ -24,27 +23,23 @@
 
 body:not(.login) #header {
     height: auto;
-    min-height: 65px;
+    min-height: 144px;
 }
 
-/* Subtle Girih pattern */
+/* Full-width vector scene behind the live Django header controls */
 body:not(.login) #header::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-color: var(--ara-gold);
-    -webkit-mask-image: url("../img/girih.svg");
-    mask-image: url("../img/girih.svg");
-    -webkit-mask-repeat: repeat;
-    mask-repeat: repeat;
-    -webkit-mask-size: 48px 48px;
-    mask-size: 48px 48px;
-    opacity: 0.09;
+    background-image: url("../img/33-pol-header.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
 }
 
-/* Keep header content above the pattern */
+/* Keep header content above the illustration */
 #branding,
 #user-tools,
 #nav-global {
@@ -269,24 +264,6 @@ body:not(.login) #site-name::before {
     display: inline-flex;
 }
 
-/* Six-pixel Tile strip */
-body:not(.login) #header::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    inset-inline: 0;
-    inset-block-end: 0;
-    height: 6px;
-    background-color: var(--ara-gold);
-    -webkit-mask-image: url("../img/tile.svg");
-    mask-image: url("../img/tile.svg");
-    -webkit-mask-repeat: repeat-x;
-    mask-repeat: repeat-x;
-    -webkit-mask-size: 18px 6px;
-    mask-size: 18px 6px;
-    pointer-events: none;
-}
-
 /* Breadcrumbs */
 .breadcrumbs {
     box-sizing: border-box;
@@ -332,12 +309,47 @@ ol.breadcrumbs {
 
 @media (max-width: 767px) {
     #header {
-        padding-block: 12px 18px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        min-height: 190px;
+        padding-block: 12px 76px;
         padding-inline: 16px;
     }
 
+    body:not(.login) #header::before {
+        background-size: auto 100%;
+        background-position: center bottom;
+    }
+
+    #branding {
+        flex: 0 0 auto;
+        width: 100%;
+        text-align: center;
+    }
+
     #site-name {
+        justify-content: center;
         font-size: 18px;
+    }
+
+    #user-tools.ara-menu-collapsed {
+        width: 100%;
+        justify-content: center;
+        align-self: center;
+        margin-inline-start: 0;
+        text-align: center;
+    }
+
+    #user-tools.ara-menu-collapsed .ara-menu-toggle {
+        margin-inline: auto;
+    }
+
+    #user-tools.ara-menu-collapsed.ara-menu-open .ara-tools-inline {
+        inset-inline-end: auto;
+        left: 50%;
+        transform: translateX(-50%);
     }
 }
 
@@ -358,4 +370,18 @@ ol.breadcrumbs {
     justify-content: center;
     margin: 0;
     z-index: 3;
+}
+
+/* Mobile alignment overrides must follow the general collapsed-menu rules. */
+@media (max-width: 767px) {
+    #user-tools.ara-menu-collapsed {
+        width: 100%;
+        justify-content: center;
+        align-self: center;
+        margin-inline-start: 0;
+    }
+
+    #user-tools.ara-menu-collapsed .ara-menu-toggle {
+        margin-inline: auto;
+    }
 }
