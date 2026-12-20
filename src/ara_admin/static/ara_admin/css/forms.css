@@ -986,7 +986,9 @@ body:not(.login) #content div.form-row > .helptext,
 body:not(.login) #content div.form-row .flex-container > .help,
 body:not(.login) #content div.form-row .flex-container > .helptext,
 body:not(.login) #content div.form-row > div > .flex-container > .help,
-body:not(.login) #content div.form-row > div > .flex-container > .helptext {
+body:not(.login) #content div.form-row > div > .flex-container > .helptext,
+body:not(.login) #content div.form-row > div > .help,
+body:not(.login) #content div.form-row > div > .helptext {
   grid-column: 2;
   grid-row: 2;
   display: block;

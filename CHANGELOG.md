@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.1] - 2026-12-20
+
+- Fix: on change and add forms, the help text under a single field was squeezed into a narrow column, one word per line
+  (for example the username and password help on the "Add user" page). It now sits under the field at full width, in
+  left-to-right and right-to-left pages.
+
 ## [1.0.0] - 2026-12-20
 
 First stable release. Every part of the admin is themed except the index (dashboard) page.
