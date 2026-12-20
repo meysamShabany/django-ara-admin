@@ -1,177 +1,402 @@
+
 /* =========================================================
-   01. SCOPE & BASE
-   Dashboard only.
+   ARA ADMIN — DASHBOARD
+   Premium dashboard styling
+   Scope: Dashboard only
+   ========================================================= */
+
+
+/* =========================================================
+   01. DASHBOARD LAYOUT
    ========================================================= */
 
 body.dashboard #content {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 0.95fr);
   align-items: start;
+  gap: 1.5rem;
+
   width: auto;
   min-width: 0;
+  margin-inline: 0;
   float: none;
 }
 
+/* Full-width heading and title tools */
+
 body.dashboard #content > h1,
-body.dashboard #content > p {
+body.dashboard #content > p,
+body.dashboard #content > .titles-and-tools {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
 body.dashboard #content-main,
 body.dashboard #content-related {
-  float: none;
+  box-sizing: border-box;
   width: auto;
   min-width: 0;
   max-width: 100%;
   margin: 0;
   padding: 0;
+  float: none;
 }
 
 body.dashboard #content-main {
-  grid-column: 1;
   display: grid;
+  grid-column: 1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
   align-items: start;
+  gap: 1.1rem;
 }
 
 body.dashboard #content-related {
   grid-column: 2;
   grid-row: auto;
+  background: transparent;
 }
 
+
 /* =========================================================
-   02. APP CARDS
+   02. DASHBOARD HEADING
+   ========================================================= */
+
+body.dashboard #content > h1,
+body.dashboard #content .titles-and-tools .titles > h1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  margin: 0;
+  padding-block: 0.3rem 1rem;
+
+  border: 0;
+  color: var(--ara-text);
+
+  font-family: var(--ara-font);
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: normal;
+
+  text-align: start;
+  text-transform: none;
+}
+
+/* Shamseh icon */
+
+body.dashboard #content > h1::before,
+body.dashboard #content .titles-and-tools .titles > h1::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+
+  background-color: var(--ara-gold);
+
+  -webkit-mask-image: url("../img/shamseh.svg");
+  mask-image: url("../img/shamseh.svg");
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Optional dashboard description */
+
+body.dashboard #content > p {
+  margin: -0.45rem 0 0.5rem;
+
+  color: var(--ara-text-quiet);
+
+  font-family: var(--ara-font);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   03. BREADCRUMBS
+   ========================================================= */
+
+body.dashboard .breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  min-height: 2.5rem;
+  margin: 0;
+  padding-block: 0.45rem;
+  padding-inline: 1.25rem;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--ara-text-quiet);
+
+  font-family: var(--ara-font);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+body.dashboard .breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--ara-primary);
+
+  font-family: var(--ara-font);
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: color 160ms ease;
+}
+
+body.dashboard .breadcrumbs a:hover {
+  color: var(--ara-primary-soft-fg);
+}
+
+
+/* =========================================================
+   04. APPLICATION CARDS
    ========================================================= */
 
 body.dashboard #content-main .module {
+  position: relative;
   box-sizing: border-box;
   display: block;
+
   width: 100%;
   min-width: 0;
   max-width: 100%;
+
   margin: 0;
   padding: 0;
+
   overflow: hidden;
-  background: var(--ara-surface);
+
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius);
-  box-shadow: none;
+
+  background: var(--ara-surface);
+
+  box-shadow: 0 2px 8px color-mix(
+    in srgb,
+    var(--ara-border) 32%,
+    transparent
+  );
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+body.dashboard #content-main .module:hover {
+  border-color: var(--ara-primary);
+
+  box-shadow: 0 5px 18px color-mix(
+    in srgb,
+    var(--ara-border) 45%,
+    transparent
+  );
 }
 
 body.dashboard #content-main .module table {
   width: 100%;
   min-width: 0;
   max-width: 100%;
+
   margin: 0;
+
   border-collapse: collapse;
   border-spacing: 0;
+
   table-layout: auto;
 }
 
+
 /* =========================================================
-   03. APP CAPTION
+   05. APPLICATION CAPTIONS
    ========================================================= */
 
 body.dashboard #content-main .module caption {
   box-sizing: border-box;
+
   width: 100%;
-  padding-block: 0.8rem;
-  padding-inline: 1rem;
   margin: 0;
+  padding-block: 1rem;
+  padding-inline: 1.1rem;
+
+  border: 0;
+  border-block-end: 1px solid color-mix(
+    in srgb,
+    var(--ara-primary) 32%,
+    var(--ara-border)
+  );
+
+  border-radius: 0;
+
   background: var(--ara-primary-soft);
   color: var(--ara-primary-soft-fg);
-  border: 0;
-  border-block-end: 1px solid var(--ara-border);
-  border-radius: 0;
+
   font-family: var(--ara-font);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.93rem;
+  font-weight: 750;
   letter-spacing: normal;
+
   text-align: start;
   text-transform: none;
+
   caption-side: top;
 }
 
 body.dashboard #content-main .module caption a.section {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
+
   max-width: 100%;
+
   color: inherit;
+
   font-family: var(--ara-font);
   font-weight: inherit;
+  line-height: 1.5;
+
   text-decoration: none;
+
   white-space: normal;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   word-break: normal;
+
+  transition: color 160ms ease;
 }
+
+/* Shamseh icon */
 
 body.dashboard #content-main .module caption a.section::before {
   content: "";
   display: inline-block;
   flex: 0 0 auto;
-  inline-size: 0.85rem;
-  block-size: 0.85rem;
+
+  inline-size: 1rem;
+  block-size: 1rem;
+
   background-color: var(--ara-gold);
+
   -webkit-mask-image: url("../img/shamseh.svg");
   mask-image: url("../img/shamseh.svg");
+
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+
   -webkit-mask-position: center;
   mask-position: center;
+
   -webkit-mask-size: contain;
   mask-size: contain;
 }
 
+/* Application name hover */
+
+body.dashboard #content-main .module caption a.section:hover {
+  color: var(--ara-primary);
+}
+
+
 /* =========================================================
-   04. MODEL ROWS
+   06. MODEL ROWS
    ========================================================= */
+
+/* Row structure */
 
 body.dashboard #content-main .module table tbody tr {
   border-block-end: 1px solid var(--ara-hairline);
+  transition: background-color 150ms ease;
 }
 
 body.dashboard #content-main .module table tbody tr:last-child {
   border-block-end: 0;
 }
 
+/* Table cells */
+
 body.dashboard #content-main .module table tbody th,
 body.dashboard #content-main .module table tbody td {
   box-sizing: border-box;
-  padding-block: 0.65rem;
-  padding-inline: 0.5rem;
+
+  padding-block: 0.8rem;
+  padding-inline: 0.55rem;
+
   vertical-align: middle;
+
   font-family: var(--ara-font);
+  font-size: 0.87rem;
 }
+
+/* Model name */
 
 body.dashboard #content-main .module table tbody th {
   width: auto;
   min-width: 0;
+
+  padding-block: 0;
   padding-inline-start: 1rem;
-  text-align: start;
+
   font-weight: 600;
+  text-align: start;
+
   white-space: normal;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   word-break: normal;
 }
 
 body.dashboard #content-main .module table tbody th a {
+  display: flex;
+  align-items: center;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  padding-block: 0.65rem;
+
   color: var(--ara-text);
+
   text-decoration: none;
+
   white-space: normal;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   word-break: normal;
+
+  transition: color 150ms ease;
 }
 
 body.dashboard #content-main .module table tbody th a:hover {
   color: var(--ara-primary);
 }
 
+/* Action columns */
+
 body.dashboard #content-main .module table tbody td {
   width: 1%;
+
   text-align: end;
   white-space: nowrap;
 }
@@ -180,165 +405,410 @@ body.dashboard #content-main .module table tbody td:last-child {
   padding-inline-end: 1rem;
 }
 
+/* Uniform row backgrounds */
+
+body.dashboard #content-main .module table tbody tr,
+body.dashboard #content-main .module table tbody tr.row1,
+body.dashboard #content-main .module table tbody tr.row2,
+body.dashboard #content-main .module table tbody tr th,
+body.dashboard #content-main .module table tbody tr td {
+  background-color: var(--ara-surface);
+}
+
+/* Row hover */
+
+body.dashboard #content-main .module table tbody tr:hover,
+body.dashboard #content-main .module table tbody tr:hover th,
+body.dashboard #content-main .module table tbody tr:hover td {
+  background-color: var(--ara-primary-soft);
+}
+
+
 /* =========================================================
-   05. ADD / CHANGE BUTTONS
+   07. ADD / CHANGE ACTION BUTTONS
    ========================================================= */
+
+/* Shared button structure */
 
 body.dashboard #content-main .module table tbody td a.addlink,
 body.dashboard #content-main .module table tbody td a.changelink {
   box-sizing: border-box;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
+  gap: 0.3rem;
+
+  min-height: 2rem;
   padding-block: 0.35rem;
   padding-inline: 0.65rem;
-  border: 1px solid transparent;
+
+  border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius-sm);
+
   background-image: none;
+
   font-family: var(--ara-font);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.4;
+
   text-decoration: none;
+
   transition:
     background-color 160ms ease,
     color 160ms ease,
-    border-color 160ms ease;
+    border-color 160ms ease,
+    transform 160ms ease;
 }
 
+/* Change icon */
+
+body.dashboard #content-main .module table tbody td a.changelink::before {
+  content: "\270E";
+  display: inline-block;
+  flex: 0 0 auto;
+
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Add — Turquoise */
+
 body.dashboard #content-main .module table tbody td a.addlink {
+  border-color: var(--ara-border);
+
   background-color: var(--ara-primary-soft);
   color: var(--ara-primary-soft-fg);
 }
 
 body.dashboard #content-main .module table tbody td a.addlink::before {
   content: "+";
-  font-weight: 700;
+  font-weight: 800;
 }
 
-body.dashboard #content-main .module table tbody td a.changelink {
-  background-color: var(--ara-surface-alt);
-  color: var(--ara-text-quiet);
-}
-
-body.dashboard #content-main .module table tbody td a.addlink:hover,
-body.dashboard #content-main .module table tbody td a.changelink:hover {
-  background-color: var(--ara-primary);
+body.dashboard #content-main .module table tbody td a.addlink:hover {
   border-color: var(--ara-primary);
+
+  background-color: var(--ara-primary);
   color: var(--ara-primary-fg);
 }
 
+/* Change — Gold */
+
+body.dashboard #content-main .module table tbody td a.changelink {
+  border-color: var(--ara-border);
+
+  background-color: color-mix(
+    in srgb,
+    var(--ara-gold) 18%,
+    var(--ara-surface)
+  );
+
+  color: var(--ara-gold);
+}
+
+body.dashboard #content-main .module table tbody td a.changelink:hover {
+  border-color: var(--ara-border);
+
+  background-color: var(--ara-gold);
+  color: var(--ara-surface);
+}
+
+/* Active state */
+
+body.dashboard #content-main .module table tbody td a.addlink:active,
+body.dashboard #content-main .module table tbody td a.changelink:active {
+  transform: translateY(1px);
+}
+
+
 /* =========================================================
-   06. RECENT ACTIONS CARD
+   08. RECENT ACTIONS
    ========================================================= */
+
+/* Main card */
 
 body.dashboard #content-related #recent-actions-module,
 body.dashboard #content > #recent-actions-module {
   box-sizing: border-box;
   display: block;
+
   width: 100%;
   min-width: 0;
   max-width: 100%;
+
   margin: 0;
   padding: 0;
+
   overflow: hidden;
-  background: var(--ara-surface);
+
   border: 1px solid var(--ara-border);
   border-radius: var(--ara-radius);
-  box-shadow: none;
+
+  background: var(--ara-surface);
+
+  box-shadow: 0 2px 8px color-mix(
+    in srgb,
+    var(--ara-border) 32%,
+    transparent
+  );
 }
+
+/* Card hover */
+
+body.dashboard #content-related #recent-actions-module:hover,
+body.dashboard #content > #recent-actions-module:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--ara-primary) 35%,
+    var(--ara-border)
+  );
+
+  box-shadow: 0 4px 12px color-mix(
+    in srgb,
+    var(--ara-border) 40%,
+    transparent
+  );
+}
+
+
+/* ---------------------------------------------------------
+   08.1. HEADER
+   --------------------------------------------------------- */
 
 body.dashboard #recent-actions-module h2 {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
   margin: 0;
   padding-block: 1rem;
-  padding-inline: 1rem;
-  border-block-end: 1px solid var(--ara-border);
+  padding-inline: 1.1rem;
+
+  border: 0;
+  border-block-end: 1px solid var(--ara-hairline);
+
+  background: var(--ara-surface);
   color: var(--ara-text);
+
   font-family: var(--ara-font);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.93rem;
+  font-weight: 750;
+  line-height: 1.5;
 }
+
+
+/* ---------------------------------------------------------
+   08.2. SUBTITLE
+   --------------------------------------------------------- */
 
 body.dashboard #recent-actions-module h3 {
+  box-sizing: border-box;
+  display: block;
+
   margin: 0;
-  padding-block: 0.6rem;
-  padding-inline: 1rem;
+  padding-block: 0.75rem;
+  padding-inline: 1.1rem;
+
+  border: 0;
+  border-radius: 0;
+
+  background: var(--ara-surface);
   color: var(--ara-text-quiet);
+
   font-family: var(--ara-font);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.6;
 }
 
+
+/* ---------------------------------------------------------
+   08.3. ACTION LIST
+   --------------------------------------------------------- */
+
 body.dashboard #recent-actions-module ul.actionlist {
+  box-sizing: border-box;
+
+  width: 100%;
   margin: 0;
   padding: 0;
+
+  border-radius: 0;
+
+  background: var(--ara-surface);
+
   list-style: none;
 }
 
 body.dashboard #recent-actions-module ul.actionlist li {
   box-sizing: border-box;
+
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding-block: 0.8rem;
-  padding-inline: 1rem;
+  gap: 0.8rem;
+
+  min-width: 0;
+  margin: 0;
+  padding-block: 0.85rem;
+  padding-inline: 1.1rem;
+
+  border: 0;
   border-block-end: 1px solid var(--ara-hairline);
+
+  background: var(--ara-surface);
   background-image: none;
+
   color: var(--ara-text);
+
   font-family: var(--ara-font);
+  font-size: 0.85rem;
+  line-height: 1.7;
 }
+
+/* Last item divider */
 
 body.dashboard #recent-actions-module ul.actionlist li:last-child {
   border-block-end: 0;
 }
 
+
+/* ---------------------------------------------------------
+   08.4. ACTION MARKERS
+   --------------------------------------------------------- */
+
 body.dashboard #recent-actions-module ul.actionlist li::before {
   content: "";
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   flex: 0 0 auto;
-  inline-size: 1.8rem;
-  block-size: 1.8rem;
+
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+
   border-radius: var(--ara-radius-sm);
+
+  font-family: var(--ara-font);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
 }
 
+/* Add marker — Turquoise */
+
 body.dashboard #recent-actions-module ul.actionlist li.addlink::before {
   content: "+";
+
   background: var(--ara-primary-soft);
   color: var(--ara-primary);
 }
 
+/* Change marker — Gold */
+
 body.dashboard #recent-actions-module ul.actionlist li.changelink::before {
-  content: "✎";
-  background: var(--ara-surface-alt);
+  content: "\270E";
+
+  background: color-mix(
+    in srgb,
+    var(--ara-gold) 14%,
+    var(--ara-surface)
+  );
+
   color: var(--ara-gold);
 }
 
+/* Delete marker — Red */
+
 body.dashboard #recent-actions-module ul.actionlist li.deletelink::before {
-  content: "×";
+  content: "\00D7";
+
   background: var(--ara-danger-soft);
   color: var(--ara-danger);
 }
 
+
+/* ---------------------------------------------------------
+   08.5. ACTION LINKS
+   --------------------------------------------------------- */
+
+/* Base link */
+
 body.dashboard #recent-actions-module ul.actionlist li a {
-  color: var(--ara-link);
+  display: inline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  color: var(--ara-text);
+
   text-decoration: none;
+  text-underline-offset: 0.2em;
+
+  transition: color 160ms ease;
 }
 
-body.dashboard #recent-actions-module ul.actionlist li a:hover {
+/* Add hover */
+
+body.dashboard #recent-actions-module ul.actionlist li.addlink a:hover,
+body.dashboard #recent-actions-module ul.actionlist li.changelink a:hover,
+body.dashboard #recent-actions-module ul.actionlist li.deletelink a:hover {
   color: var(--ara-primary);
 }
 
+
+/* ---------------------------------------------------------
+   08.6. EMPTY STATE
+   --------------------------------------------------------- */
+
+body.dashboard #recent-actions-module > p {
+  box-sizing: border-box;
+  display: block;
+
+  width: 100%;
+  margin: 0;
+  padding-block: 1.1rem;
+  padding-inline: 1.1rem;
+
+  border: 0;
+  border-radius: 0;
+
+  background: var(--ara-surface);
+  color: var(--ara-text-quiet);
+
+  font-family: var(--ara-font);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+
 /* =========================================================
-   07. RESPONSIVE LAYOUT
+   09. FOCUS ACCESSIBILITY
    ========================================================= */
 
-@media (max-width: 900px) {
+body.dashboard .breadcrumbs a:focus-visible,
+body.dashboard #content-main .module caption a.section:focus-visible,
+body.dashboard #content-main .module table tbody th a:focus-visible,
+body.dashboard #content-main .module table tbody td a.addlink:focus-visible,
+body.dashboard #content-main .module table tbody td a.changelink:focus-visible,
+body.dashboard #recent-actions-module ul.actionlist li a:focus-visible {
+  outline: none;
+
+  border-radius: var(--ara-radius-sm);
+  box-shadow: var(--ara-focus);
+}
+
+
+/* =========================================================
+   10. RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
   body.dashboard #content {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -354,29 +824,74 @@ body.dashboard #recent-actions-module ul.actionlist li a:hover {
   }
 }
 
-@media (max-width: 600px) {
+
+/* =========================================================
+   11. RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+  body.dashboard #content {
+    gap: 1rem;
+  }
+
   body.dashboard #content-main {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  body.dashboard #content > h1,
+  body.dashboard #content .titles-and-tools .titles > h1 {
+    gap: 0.6rem;
+    font-size: 1.3rem;
+  }
+
+  body.dashboard #content > h1::before,
+  body.dashboard #content .titles-and-tools .titles > h1::before {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+  }
+
+  body.dashboard .breadcrumbs {
+    padding-inline: 0.85rem;
+  }
+
+  body.dashboard #content-main .module caption {
+    padding-inline: 0.9rem;
+  }
+
+  body.dashboard #content-main .module table tbody th {
+    padding-inline-start: 0.85rem;
+  }
+
+  body.dashboard #content-main .module table tbody td:last-child {
+    padding-inline-end: 0.75rem;
+  }
+
+  body.dashboard #content-main .module table tbody td a.addlink,
+  body.dashboard #content-main .module table tbody td a.changelink {
+    padding-inline: 0.55rem;
+    font-size: 0.76rem;
   }
 }
 
+
 /* =========================================================
-   08. FOCUS & REDUCED MOTION
+   12. REDUCED MOTION
    ========================================================= */
 
-body.dashboard #content-main .module caption a.section:focus-visible,
-body.dashboard #content-main .module table tbody th a:focus-visible,
-body.dashboard #content-main .module table tbody td a.addlink:focus-visible,
-body.dashboard #content-main .module table tbody td a.changelink:focus-visible,
-body.dashboard #recent-actions-module ul.actionlist li a:focus-visible {
-  outline: none;
-  box-shadow: var(--ara-focus);
-  border-radius: var(--ara-radius-sm);
-}
-
 @media (prefers-reduced-motion: reduce) {
+  body.dashboard #content-main .module,
+  body.dashboard #content-main .module table tbody tr,
+  body.dashboard #content-main .module table tbody th a,
   body.dashboard #content-main .module table tbody td a.addlink,
-  body.dashboard #content-main .module table tbody td a.changelink {
+  body.dashboard #content-main .module table tbody td a.changelink,
+  body.dashboard .breadcrumbs a,
+  body.dashboard #recent-actions-module ul.actionlist li a {
     transition: none;
+  }
+
+  body.dashboard #content-main .module table tbody td a.addlink:active,
+  body.dashboard #content-main .module table tbody td a.changelink:active {
+    transform: none;
   }
 }
