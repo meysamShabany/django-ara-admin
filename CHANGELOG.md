@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0] - 2026-12-21
+
+Every page of the admin is now themed.
+
+- Dashboard: app groups as cards with a turquoise header and a gold shamseh, quick "Add" and "Change" buttons, and a recent actions card; in light, dark and right-to-left pages and on phones.
+- README: new screenshots of the dashboard, dark mode and the phone layout.
+
 ## [1.0.1] - 2026-12-20
 
 - Fix: on change and add forms, the help text under a single field was squeezed into a narrow column, one word per line

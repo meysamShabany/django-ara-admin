@@ -7,7 +7,7 @@ and a footer with a city skyline around Persepolis (Takht-e Jamshid).
 It changes only how the admin looks. Your models, admin classes and URLs stay
 as they are.
 
-![Change list](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/change-list.png)
+![Admin dashboard](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/dashboard.png)
 
 ## Installation
 
@@ -33,6 +33,8 @@ python manage.py collectstatic --noinput
 
 ## What it styles
 
+- **Dashboard:** app groups as cards with quick "Add" and "Change" buttons, and
+  a recent actions card.
 - **Header:** site name with a shamseh, user avatar, theme switch, and a menu
   button on small screens.
 - **Sidebar:** app groups, the current page, quick "Add" links and the filter.
@@ -49,15 +51,19 @@ Light, dark and automatic modes follow Django's own theme switch. Every colour
 comes from `--ara-*` CSS variables, and pages work with a strict Content
 Security Policy (no inline styles or `data:` URIs).
 
-The admin index (dashboard) keeps Django's default look for now.
-
 ## Screenshots
 
-| Login | Dark mode |
+| Login | Change list |
 |---|---|
-| ![Login](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/login.png) | ![Change form in dark mode](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/change-form-dark.png) |
+| ![Login](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/login.png) | ![Change list](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/change-list.png) |
+| **Dark mode** | **Change form (dark)** |
+| ![Dashboard in dark mode](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/dashboard-dark.png) | ![Change form in dark mode](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/change-form-dark.png) |
 | **Persian (RTL)** | **Footer** |
 | ![Persian change list](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/persian-rtl.png) | ![Footer](https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/footer.png) |
+
+On a phone:
+
+<img src="https://raw.githubusercontent.com/meysamShabany/django-ara-admin/main/docs/screenshots/mobile.png" alt="Change list on a phone" width="300">
 
 ## Compatibility
 
@@ -90,7 +96,7 @@ Built by the students of the PyCourse Django course
 - [@fatemeamerian](https://github.com/fatemeamerian): colour tokens and the Vazirmatn font
 - [@mohammad-salimi007](https://github.com/mohammad-salimi007): dark mode and form widgets
 - [@NEXEN-FORGE](https://github.com/NEXEN-FORGE): Persian images and the header
-- [@pourya-shahrabady](https://github.com/pourya-shahrabady): example project and the sidebar
+- [@pourya-shahrabady](https://github.com/pourya-shahrabady): example project, the sidebar and the dashboard
 - [@ReyhaneNaemi](https://github.com/ReyhaneNaemi): forms and the login page
 - [@Toni618](https://github.com/Toni618): change lists and the mobile layout
 
