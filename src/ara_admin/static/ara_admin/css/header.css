@@ -1,3 +1,4 @@
+
 /* ========================================
    ARA Admin - Header and Breadcrumbs
    ======================================== */
@@ -159,6 +160,7 @@ body:not(.login) #site-name::before {
     background: transparent;
     color: var(--ara-frame-fg);
     font: inherit;
+    font-size: inherit;
     cursor: pointer;
 }
 
@@ -250,7 +252,7 @@ body:not(.login) #site-name::before {
     color: var(--ara-frame-fg);
     text-align: start;
     white-space: normal;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--ara-frame) 35%, transparent);
 }
 
 #user-tools.ara-menu-collapsed.ara-menu-open .ara-welcome {
@@ -338,6 +340,7 @@ ol.breadcrumbs {
         font-size: 18px;
     }
 }
+
 /* Keep hamburger button inside the header */
 #user-tools.ara-menu-collapsed {
     display: flex;
