@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.0] - 2026-12-20
+
+First stable release. Every part of the admin is themed except the index (dashboard) page.
+
+- Header: site name with a shamseh, user avatar, theme switch, girih pattern and tile band; a menu button on small screens.
+- Sidebar: app groups, the current page marked with a shamseh, quick "Add" links and the filter field.
+- Forms: fieldsets, fields, inlines and the submit row.
+- Login page: a lapis arch with a gold edge on a girih background.
+- Font: Vazirmatn (variable font) for Persian and Latin text.
+- Change lists on phones: full-width search and actions, and a table that scrolls inside its card.
+- Form widgets: autocomplete fields, the stacked two-column selector and the selected calendar day now follow the theme in light and dark mode.
+- README with screenshots, and a contributing guide.
+
 ## [0.1.2] - 2026-12-18
 
 - Fix: the title of the chosen column in the two-column selector was white on a light background and could not be read.
