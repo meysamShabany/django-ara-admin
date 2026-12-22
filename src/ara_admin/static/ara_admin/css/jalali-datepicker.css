@@ -1,0 +1,84 @@
+.ara-jdp {
+  position: absolute;
+  z-index: 10000;
+  min-inline-size: 16rem;
+  padding: 0.5rem;
+  background: var(--ara-surface);
+  color: var(--ara-text);
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ara-frame) 22%, transparent);
+  font-family: var(--ara-font);
+  font-size: 0.85rem;
+  direction: rtl;
+}
+.ara-jdp-head { display: flex; align-items: center; gap: 0.25rem; margin-block-end: 0.5rem; }
+.ara-jdp-nav {
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--ara-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--ara-radius-sm);
+  cursor: pointer;
+}
+.ara-jdp-nav:hover { background: var(--ara-primary-soft); color: var(--ara-primary-soft-fg); }
+.ara-jdp-title { flex: 1; text-align: center; font-weight: 700; }
+.ara-jdp-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  padding-block: 0.25rem;
+  margin-block-end: 0.25rem;
+  color: var(--ara-text-quiet);
+  font-size: 0.75rem;
+  text-align: center;
+  border-block-end: 1px solid var(--ara-hairline);
+}
+.ara-jdp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.ara-jdp-empty, .ara-jdp-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2rem;
+  font-size: 0.85rem;
+  color: var(--ara-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--ara-radius-sm);
+  font-family: inherit;
+}
+.ara-jdp-day { cursor: pointer; }
+.ara-jdp-day:hover { background: var(--ara-primary-soft); color: var(--ara-primary-soft-fg); }
+.ara-jdp-day.ara-jdp-today { border-color: var(--ara-gold); font-weight: 700; }
+.ara-jdp-day.ara-jdp-selected {
+  background: var(--ara-primary);
+  color: var(--ara-primary-fg);
+  font-weight: 700;
+}
+.ara-jdp-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 0.5rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--ara-hairline);
+}
+.ara-jdp-btn {
+  padding: 0.3rem 0.6rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--ara-text);
+  background: transparent;
+  border: 1px solid var(--ara-border);
+  border-radius: var(--ara-radius-sm);
+  cursor: pointer;
+}
+.ara-jdp-btn:hover {
+  background: var(--ara-primary-soft);
+  color: var(--ara-primary-soft-fg);
+  border-color: var(--ara-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ara-jdp, .ara-jdp * { transition: none; }
+}
